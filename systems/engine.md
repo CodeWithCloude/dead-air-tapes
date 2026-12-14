@@ -35,3 +35,6 @@ Text speed (slow / fast / instant), auto-advance, skip (only lines read before, 
 
 ## Storage keys
 `dat.prefs`, `dat.progress.<id>`, `dat.save.<id>`. A save is dropped when the game's `rev` changes.
+
+## Hosting
+Public repo, GitHub Pages at https://codewithcloude.github.io/dead-air-tapes/. Every push to `main` runs `.github/workflows/pages.yml` (check, build, deploy `dist/`). Limits to stay under: 100 MB per file, about 1 GB for the repo and for the published site. Keep art as webp and audio as ogg/mp3; if one tape needs more, host its media elsewhere rather than in git.
