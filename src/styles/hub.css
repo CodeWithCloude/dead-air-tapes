@@ -1,0 +1,383 @@
+/* Shelf (home) and back-of-box (brief) pages. */
+.site {
+  width: min(100% - 2.5rem, 68rem);
+  margin-inline: auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.site > main {
+  flex: 1;
+}
+
+.site-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font: 700 0.95rem/1 var(--f-display);
+  letter-spacing: 0.18em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.rec {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--red);
+  animation: rec 2.4s steps(1) infinite;
+}
+
+@keyframes rec {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.intro {
+  padding: clamp(2.5rem, 8vw, 5.5rem) 0 clamp(2rem, 5vw, 3.5rem);
+  max-width: 44rem;
+}
+
+.intro h1 {
+  font: 700 clamp(2.6rem, 9vw, 5.6rem) / 0.92 var(--f-display);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  /* Misregistered colour, as on a worn tape. */
+  text-shadow: 0.035em 0 rgba(200, 55, 31, 0.75), -0.035em 0 rgba(70, 150, 170, 0.6);
+}
+
+.intro p {
+  margin-top: 1.5rem;
+  max-width: 34rem;
+  font-size: 1.1rem;
+  color: var(--dim);
+}
+
+.shelf-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+}
+
+.shelf-head h2 {
+  font: 700 0.85rem/1 var(--f-display);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.shelf-head p {
+  font: 400 1.15rem/1 var(--f-osd);
+  color: var(--dim);
+}
+
+.shelf-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  gap: 2rem 1.5rem;
+  padding: 1.5rem 0 0;
+  /* The board the tapes stand on. */
+  border-bottom: 10px solid #1c1a17;
+  box-shadow: 0 1px 0 #2e2a24;
+}
+
+.tape {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none;
+  transition: transform 0.18s ease-out;
+}
+
+a.tape:hover,
+a.tape:focus-visible {
+  transform: translateY(-10px);
+}
+
+.sleeve {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #101315;
+  border: 1px solid #000;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), inset 6px 0 0 rgba(0, 0, 0, 0.35);
+}
+
+.sleeve img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.8) contrast(1.05);
+}
+
+/* Scan lines over the cover art. */
+.sleeve::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.25) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+}
+
+.sleeve-no {
+  position: absolute;
+  z-index: 1;
+  top: 0.6rem;
+  left: 0.9rem;
+  font: 400 1.25rem/1 var(--f-osd);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #eef2ea;
+  text-shadow: 1px 0 rgba(200, 55, 31, 0.7);
+}
+
+.sleeve-flag {
+  position: absolute;
+  z-index: 1;
+  right: 0.6rem;
+  bottom: 0.7rem;
+  padding: 0.3rem 0.6rem;
+  background: var(--red);
+  color: #fff;
+  font: 700 0.7rem/1 var(--f-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+}
+
+/* The rental sticker under each sleeve. */
+.label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.75rem 0.85rem 0.85rem;
+  background: var(--paper);
+  color: var(--paper-ink);
+  border-top: 5px solid var(--red);
+}
+
+.label h3 {
+  font: 700 1.25rem/1.15 var(--f-display);
+  text-transform: uppercase;
+}
+
+.label-tag {
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.label-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 0.6rem;
+  font: 400 1.1rem/1 var(--f-osd);
+  text-transform: uppercase;
+}
+
+.marks {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.marks i {
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--paper-ink);
+  border-radius: 50%;
+}
+
+.marks i.on {
+  background: var(--paper-ink);
+}
+
+.label-open {
+  font: 500 0.75rem/1 var(--f-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.tape-blank .sleeve {
+  background: none;
+  border: 1px dashed var(--line);
+  box-shadow: none;
+}
+
+.tape-blank .sleeve::after {
+  display: none;
+}
+
+.tape-blank .sleeve-no {
+  color: var(--dim);
+  text-shadow: none;
+}
+
+.tape-blank .label {
+  flex: none;
+  background: none;
+  color: var(--dim);
+  border-top: 1px dashed var(--line);
+}
+
+.site-foot {
+  margin-top: 4rem;
+  padding: 1.25rem 0 2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+  color: var(--dim);
+}
+
+/* ---- back of the box ---- */
+.back {
+  display: inline-block;
+  margin: 1.5rem 0;
+  font: 500 0.85rem/1 var(--f-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--dim);
+}
+
+.back:hover {
+  color: var(--text);
+}
+
+.brief-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.sleeve-big {
+  position: sticky;
+  top: 1.5rem;
+}
+
+.box-back h1 {
+  font: 700 clamp(2.2rem, 6vw, 3.8rem) / 1 var(--f-display);
+  text-transform: uppercase;
+  text-shadow: 0.03em 0 rgba(200, 55, 31, 0.7), -0.03em 0 rgba(70, 150, 170, 0.55);
+}
+
+.box-tag {
+  margin-top: 0.75rem;
+  font-size: 1.1rem;
+  color: var(--phosphor);
+}
+
+.box-back h2 {
+  margin: 2.25rem 0 0.6rem;
+  font: 700 0.8rem/1 var(--f-display);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.box-synopsis {
+  max-width: 38rem;
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.box-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  border-top: 1px solid var(--line);
+}
+
+.facts div {
+  padding: 0.75rem 1rem 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.facts dt {
+  font-size: 0.8rem;
+  color: var(--dim);
+}
+
+.facts div:last-child {
+  grid-column: 1 / -1;
+}
+
+.howto {
+  max-width: 38rem;
+  counter-reset: step;
+}
+
+.howto li {
+  position: relative;
+  padding: 0.3rem 0 0.3rem 2.25rem;
+  counter-increment: step;
+}
+
+.howto li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  font: 400 1.2rem/1.5 var(--f-osd);
+  color: var(--red);
+}
+
+.endings li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px dotted var(--line);
+  color: var(--dim);
+}
+
+.endings b {
+  font-weight: 400;
+}
+
+.endings .found {
+  color: var(--text);
+}
+
+.endings .found b {
+  font: 700 0.95rem/1.6 var(--f-display);
+  text-transform: uppercase;
+  color: var(--phosphor);
+}
+
+.missing {
+  display: grid;
+  place-content: center;
+  justify-items: start;
+  gap: 1rem;
+}
+
+@media (max-width: 44rem) {
+  .brief-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sleeve-big {
+    position: static;
+    max-width: 14rem;
+  }
+}

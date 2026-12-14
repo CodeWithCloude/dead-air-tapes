@@ -1,0 +1,27 @@
+# dead-air-tapes
+
+Web anthology of short analog-horror games (visual novel + point and click). One site, many tapes; each tape is one self-contained story with four endings.
+
+## Start here
+- Read `systems/INDEX.md` first, then only the file it points to.
+- Stack: Vite + TypeScript, no framework. `npm run dev` (port 5183), `npm run build`, `npm run check`.
+- Skills in `.claude/skills/`: use `visual-novel` for script, routes, saves and reader tools; `game-ui-ux` for HUD and menus.
+
+## Rules for every tape
+- One folder per game: `games/<id>/` with `CLAUDE.md`, `game.ts`, `text.ts`, `assets/`. The engine (`src/engine/`) is shared; never copy it into a game.
+- **Ask before building a new tape.** Run the questions in `systems/new-game.md`, write the answers to `games/<id>/CLAUDE.md`, and only then write `game.ts`. No exceptions: no sample, demo or drafted story either. Design with the user first, build second.
+- Story and solution come from the user's StoryFlow board (MCP `storyflow`, see `.mcp.json`). Read the board; do not invent plot the board already decides.
+- Art and audio are made with GeminiBridge (MCP `gemini`). On an error or no image, press ↻ up to 3 times in the same chat before opening a new one.
+- Core loop is fixed: collect items, solve puzzles to move on, beat the clock.
+- Endings are judged by the engine, never by the game script:
+  - good = every puzzle solved **and** every key item found
+  - normal = one of the two
+  - bad = neither
+  - game over = a deadline's condition was not met in time
+- Two languages: write Thai first, add the English row in the same table (`text.ts`, or `src/i18n.ts` for the interface). English is the default; the switch is saved in prefs. Numbers and names go through `{placeholders}`. Logic never reads text off the screen.
+- `npm run check` must pass before finishing: it proves text coverage and that all four endings are reachable.
+
+## Web quality bar
+- Hand-built look: VHS rental shelf. No stock gradients, glass cards, emoji icons or filler sections. Every element on a page has a job.
+- Keyboard and touch both work; targets are 44px; `prefers-reduced-motion` is honoured; no hard flashing.
+- Docs change in the same turn as the code (`systems/`, `todo.md`, `roadmap.md`).

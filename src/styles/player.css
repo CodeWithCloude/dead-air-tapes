@@ -1,0 +1,620 @@
+/* The tape player. The stage is a 4:3 picture; everything on it is sized in
+   container units so it scales as one piece from phone to desktop. */
+body[data-page='play'] {
+  background: #050506;
+}
+
+.player {
+  --stage-w: min(100vw - 1.5rem, (100dvh - 11.5rem) * 4 / 3, 72rem);
+  width: var(--stage-w);
+  min-width: min(100vw - 1.5rem, 20rem);
+  margin-inline: auto;
+  padding: 0.5rem 0 1rem;
+}
+
+.deck {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+}
+
+.deck-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: 700 0.9rem/1 var(--f-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.deck-title span {
+  margin-right: 0.6rem;
+  font: 400 1.1rem/1 var(--f-osd);
+  color: var(--red);
+}
+
+.deck-tools {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.deck-btn {
+  min-height: 36px;
+  padding: 0 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: none;
+  color: var(--dim);
+  font: 500 0.75rem/1 var(--f-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.deck-btn:hover {
+  color: var(--text);
+}
+
+.deck-btn[aria-pressed='true'] {
+  border-color: var(--phosphor);
+  color: var(--phosphor);
+}
+
+.deck-menu {
+  border-color: var(--line);
+  color: var(--text);
+}
+
+/* ---- stage ---- */
+.stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  container-type: inline-size;
+  background: #000;
+  border-radius: 1.2cqw;
+  user-select: none;
+  --mx: 50%;
+  --my: 45%;
+}
+
+.stage[data-mode='say'] {
+  cursor: pointer;
+}
+
+.art,
+.dark,
+.hotspots,
+.fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.art {
+  object-fit: cover;
+  filter: saturate(0.85) contrast(1.06) blur(0.3px);
+}
+
+.dark,
+.fx {
+  pointer-events: none;
+}
+
+/* No light yet: the whole room is dim. With one, it follows the pointer. */
+.dark {
+  background: rgba(2, 4, 5, 0.62);
+}
+
+.stage.lit .dark {
+  background: radial-gradient(circle at var(--mx) var(--my), transparent 0 11%, rgba(2, 4, 5, 0.5) 26%, rgba(2, 4, 5, 0.74) 46%);
+}
+
+.fx-noise {
+  opacity: 0.16;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
+  mix-blend-mode: screen;
+  animation: grain 0.6s steps(5) infinite;
+}
+
+@keyframes grain {
+  20% { background-position: 37px 91px; }
+  40% { background-position: 118px 14px; }
+  60% { background-position: 71px 153px; }
+  80% { background-position: 9px 66px; }
+}
+
+.fx-scan {
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0 1px, transparent 1px 3px);
+}
+
+/* Slow tracking band rolling down the picture. */
+.fx-scan::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -12%;
+  height: 9%;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.05) 45%, rgba(255, 255, 255, 0.09) 50%, transparent);
+  animation: roll 9s linear infinite;
+}
+
+@keyframes roll {
+  to { top: 112%; }
+}
+
+.fx-vignette {
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.6) 100%);
+}
+
+.hotspot {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  outline: 1px dashed transparent;
+  outline-offset: -1px;
+}
+
+.hotspot:hover,
+.hotspot:focus-visible,
+.stage.scanning .hotspot {
+  outline-color: rgba(169, 196, 179, 0.75);
+  background: rgba(169, 196, 179, 0.06);
+}
+
+.exit {
+  position: absolute;
+  top: 50%;
+  width: max(44px, 7cqw);
+  height: max(44px, 14cqw);
+  transform: translateY(-50%);
+  border: 0;
+  background: none;
+  color: #eef2ea;
+  font: 400 max(20px, 3.6cqw) / 1 var(--f-osd);
+  opacity: 0.55;
+}
+
+.exit:hover,
+.exit:focus-visible {
+  opacity: 1;
+}
+
+.exit-left { left: 0; }
+.exit-right { right: 0; }
+
+.stage:not([data-mode='explore']) .exit {
+  display: none;
+}
+
+/* On-screen display, as a camcorder burns it into the picture. */
+.osd {
+  position: absolute;
+  z-index: 2;
+  font: 400 clamp(15px, 3.1cqw, 30px) / 1 var(--f-osd);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #eef2ea;
+  text-shadow: 0.08em 0 rgba(200, 55, 31, 0.65), -0.08em 0 rgba(70, 150, 170, 0.5);
+  pointer-events: none;
+}
+
+.osd-tl { top: 4.5%; left: 5%; }
+.osd-tr { top: 4.5%; right: 5%; font-variant-numeric: tabular-nums; }
+.osd-bl { bottom: 4.5%; left: 5%; }
+
+.stage:not([data-mode='explore']) .osd-bl {
+  display: none;
+}
+
+.notice {
+  position: absolute;
+  z-index: 2;
+  top: 13%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.3em 0.8em;
+  background: var(--red);
+  color: #fff;
+  font: 400 clamp(14px, 2.8cqw, 26px) / 1.1 var(--f-osd);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: notice 1.6s ease-in-out infinite;
+}
+
+@keyframes notice {
+  50% { opacity: 0.6; }
+}
+
+.toast {
+  position: absolute;
+  z-index: 3;
+  top: 4%;
+  left: 50%;
+  transform: translate(-50%, -8px);
+  padding: 0.35em 0.9em;
+  background: var(--paper);
+  color: var(--paper-ink);
+  font: 600 clamp(12px, 2.1cqw, 16px) / 1.3 var(--f-body);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+
+.toast.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---- caption (dialogue) ---- */
+.caption {
+  position: absolute;
+  z-index: 3;
+  left: 5%;
+  right: 5%;
+  bottom: 5%;
+  min-height: 22%;
+  padding: 2.4cqw 3cqw 3cqw;
+  background: rgba(0, 0, 0, 0.86);
+  border-left: 3px solid var(--paper);
+}
+
+.caption-who {
+  margin-bottom: 0.2em;
+  font: 400 clamp(14px, 2.5cqw, 22px) / 1 var(--f-osd);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.caption-text {
+  font-size: clamp(15px, 2.45cqw, 22px);
+  line-height: 1.6;
+  color: #f1efe8;
+}
+
+.caption-broadcast {
+  border-left-color: var(--red);
+}
+
+.caption-broadcast .caption-text {
+  font-family: var(--f-display);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--phosphor);
+}
+
+.tw-hidden {
+  visibility: hidden;
+}
+
+.caption-next {
+  position: absolute;
+  right: 2.2cqw;
+  bottom: 1.2cqw;
+  font-size: clamp(10px, 1.6cqw, 14px);
+  opacity: 0;
+}
+
+.caption.ready .caption-next {
+  opacity: 1;
+  animation: rec 1s steps(1) infinite;
+}
+
+.choices {
+  position: absolute;
+  z-index: 3;
+  left: 12%;
+  right: 12%;
+  bottom: 8%;
+  display: grid;
+  gap: 1.4cqw;
+}
+
+.choice {
+  min-height: 44px;
+  padding: 1.6cqw 2.4cqw;
+  border: 1px solid rgba(230, 223, 204, 0.5);
+  background: rgba(0, 0, 0, 0.88);
+  font-size: clamp(15px, 2.4cqw, 21px);
+  text-align: left;
+}
+
+.choice:hover,
+.choice:focus-visible {
+  border-color: var(--paper);
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+
+/* ---- keypad puzzle ---- */
+.puzzle {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  width: min(92%, 22rem);
+  max-height: 96%;
+  overflow: auto;
+  transform: translate(-50%, -50%);
+  padding: 1rem 1.1rem;
+  background: rgba(8, 9, 10, 0.95);
+  border: 1px solid var(--line);
+  text-align: center;
+}
+
+.puzzle.shake {
+  animation: shake 0.3s;
+}
+
+@keyframes shake {
+  25% { transform: translate(calc(-50% - 6px), -50%); }
+  75% { transform: translate(calc(-50% + 6px), -50%); }
+}
+
+.puzzle-name {
+  font: 700 0.8rem/1 var(--f-display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.puzzle-prompt {
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.code {
+  margin: 0.6rem 0;
+  padding: 0.35rem;
+  background: #000;
+  border: 1px solid var(--line);
+  font: 400 2.2rem/1 var(--f-osd);
+  letter-spacing: 0.1em;
+  color: var(--phosphor);
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.35rem;
+}
+
+.key {
+  min-height: 2.6rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--bg-raised);
+  font: 400 1.5rem/1 var(--f-osd);
+}
+
+.key:hover {
+  border-color: var(--dim);
+}
+
+.key:active {
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+
+.puzzle-msg {
+  min-height: 1.4em;
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: #e8715c;
+}
+
+.puzzle-leave {
+  min-height: 36px;
+  border: 0;
+  background: none;
+  color: var(--dim);
+  font-size: 0.9rem;
+  text-decoration: underline;
+}
+
+/* ---- ending card ---- */
+.ending {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.6cqw;
+  padding: 6cqw 9cqw;
+  overflow: auto;
+  background: rgba(0, 0, 0, 0.93);
+  animation: fade 1.2s ease-out;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+.ending-kind {
+  font: 400 clamp(15px, 3cqw, 28px) / 1 var(--f-osd);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--phosphor);
+}
+
+.ending[data-kind='bad'] .ending-kind,
+.ending[data-kind='gameover'] .ending-kind {
+  color: var(--red);
+}
+
+.ending-title {
+  font: 700 clamp(28px, 8cqw, 76px) / 1 var(--f-display);
+  text-transform: uppercase;
+  text-shadow: 0.03em 0 rgba(200, 55, 31, 0.7), -0.03em 0 rgba(70, 150, 170, 0.55);
+}
+
+.ending-lines {
+  display: grid;
+  gap: 0.6em;
+  max-width: 34em;
+  margin-top: 1cqw;
+  font-size: clamp(14px, 2.3cqw, 20px);
+  line-height: 1.6;
+}
+
+.ending-tally {
+  font: 400 clamp(14px, 2.4cqw, 22px) / 1.2 var(--f-osd);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.ending-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* ---- tray (inventory) ---- */
+.tray {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  padding-top: 0.75rem;
+}
+
+.tray-label {
+  font: 700 0.7rem/1 var(--f-display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.tray-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.slot {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--bg-raised);
+  color: var(--paper);
+}
+
+button.slot:hover {
+  border-color: var(--paper);
+}
+
+.slot-empty {
+  border-style: dashed;
+  background: none;
+}
+
+.tray-detail {
+  grid-column: 1 / -1;
+  min-height: 1.6em;
+  font-size: 0.9rem;
+  color: var(--dim);
+}
+
+/* ---- pause menu and log ---- */
+.sheet {
+  width: min(100% - 2rem, 24rem);
+  max-height: min(100dvh - 2rem, 40rem);
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #0d0e10;
+  color: var(--text);
+}
+
+.sheet[open] {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.sheet::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.sheet h2 {
+  font: 700 0.85rem/1 var(--f-display);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.field-label {
+  font-size: 0.9rem;
+}
+
+.sheet-log {
+  width: min(100% - 2rem, 36rem);
+}
+
+.log {
+  display: grid;
+  gap: 0.7rem;
+  max-height: 55dvh;
+  overflow: auto;
+  padding-right: 0.5rem;
+}
+
+.log b {
+  display: block;
+  font: 400 1rem/1.2 var(--f-osd);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+@media (max-width: 34rem) {
+  .player {
+    --stage-w: calc(100vw - 1rem);
+  }
+
+  .deck {
+    flex-wrap: wrap;
+    padding-bottom: 0.4rem;
+  }
+
+  .deck-tools {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  /* A 4:3 picture is too short on a phone for the keypad or an ending card. */
+  .stage[data-mode='puzzle'],
+  .stage[data-mode='end'] {
+    aspect-ratio: auto;
+    min-height: min(27rem, 100dvh - 12rem);
+  }
+
+  .ending {
+    justify-content: flex-start;
+    padding: 3.5rem 1.25rem 1.5rem;
+    gap: 0.6rem;
+  }
+}

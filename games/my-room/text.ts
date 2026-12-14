@@ -1,0 +1,136 @@
+// Every line of "My Room" in both languages. Written in Thai first; the English row
+// is the default the site opens in. Keys are stable ids: saves and "already read" use them.
+import type { TextTable } from '../../src/engine/types';
+
+export const text: TextTable = {
+  title: { en: 'My Room', th: 'ห้องของฉัน' },
+  tagline: {
+    en: 'Seven things prove it is yours.',
+    th: 'ของเจ็ดชิ้นที่ยืนยันว่าห้องนี้เป็นของคุณ',
+  },
+  synopsis: {
+    en: '02:47. The power is out, but the television is on. It is playing a recording of your bedroom, filmed tonight, from inside the closet. The tape wants seven things that prove this room is yours, and it wants the door locked before three.',
+    th: '02:47 น. ไฟดับทั้งบ้าน แต่โทรทัศน์ยังเปิดอยู่ มันกำลังฉายภาพห้องนอนของคุณ ที่ถ่ายคืนนี้ จากในตู้เสื้อผ้า เทปม้วนนั้นต้องการของเจ็ดชิ้นที่ยืนยันว่าห้องนี้เป็นของคุณ และต้องการให้ล็อกประตูก่อนตีสาม',
+  },
+  notes: {
+    en: 'Darkness, being watched, mild screen flicker. No jump scares.',
+    th: 'ความมืด การถูกจ้องมอง ภาพกะพริบเล็กน้อย ไม่มีฉากตกใจ',
+  },
+
+  'who.tv': { en: 'Television', th: 'โทรทัศน์' },
+
+  'scene.bed': { en: 'the bed', th: 'เตียง' },
+  'scene.desk': { en: 'the desk', th: 'โต๊ะ' },
+  'scene.door': { en: 'the door', th: 'ประตู' },
+
+  'intro.1': { en: '02:47. You are awake, and you do not know why.', th: '02:47 น. คุณตื่นขึ้นมาโดยไม่รู้ว่าทำไม' },
+  'intro.2': { en: 'The power is out. The television is on anyway.', th: 'ไฟดับ แต่โทรทัศน์ก็ยังเปิดอยู่' },
+  'intro.3': { en: 'THIS IS A RECORDING OF YOUR ROOM.', th: 'นี่คือภาพบันทึกห้องของคุณ' },
+  'intro.4': { en: 'FIND THE SEVEN THINGS THAT ARE YOURS.', th: 'จงหาของเจ็ดชิ้นที่เป็นของคุณ' },
+  'intro.5': { en: 'LOCK THE DOOR BEFORE 03:00.', th: 'ล็อกประตูก่อน 03:00 น.' },
+  'intro.6': {
+    en: 'The picture on the screen is your bed. You are in it. The camera is looking out from the closet.',
+    th: 'ภาพบนจอคือเตียงของคุณ มีคุณนอนอยู่บนนั้น กล้องมองออกมาจากในตู้เสื้อผ้า',
+  },
+
+  'hs.window': { en: 'Window', th: 'หน้าต่าง' },
+  'hs.nightstand': { en: 'Nightstand', th: 'โต๊ะหัวเตียง' },
+  'hs.bed': { en: 'Bed', th: 'เตียง' },
+  'hs.underbed': { en: 'Under the bed', th: 'ใต้เตียง' },
+  'hs.tv': { en: 'Television', th: 'โทรทัศน์' },
+  'hs.calendar': { en: 'Calendar', th: 'ปฏิทิน' },
+  'hs.drawer': { en: 'Desk drawer', th: 'ลิ้นชักโต๊ะ' },
+  'hs.shelf': { en: 'Shelf', th: 'ชั้นวางของ' },
+  'hs.coat': { en: 'Coat', th: 'เสื้อโค้ต' },
+  'hs.door': { en: 'Door', th: 'ประตู' },
+  'hs.closet': { en: 'Closet', th: 'ตู้เสื้อผ้า' },
+
+  'item.flashlight': { en: 'Flashlight', th: 'ไฟฉาย' },
+  'item.flashlight.d': { en: 'The batteries rattle. It works if you hold it just so.', th: 'ถ่านหลวมจนเขย่าแล้วมีเสียง ต้องจับให้ถูกมุมถึงจะติด' },
+  'item.key': { en: 'Door key', th: 'กุญแจประตู' },
+  'item.key.d': { en: 'A strip of tape on it says DOOR, in your handwriting.', th: 'มีเทปแปะไว้ว่า "ประตู" เป็นลายมือของคุณเอง' },
+  'item.musicbox': { en: 'Music box', th: 'กล่องดนตรี' },
+  'item.musicbox.d': { en: 'Three notes of a song your mother hummed. Then it stops.', th: 'เล่นได้สามโน้ตของเพลงที่แม่เคยฮัม แล้วก็เงียบ' },
+  'item.photo': { en: 'Framed photo', th: 'รูปใส่กรอบ' },
+  'item.photo.d': { en: 'You at seven, in this room. A hand rests on your shoulder.', th: 'คุณตอนเจ็ดขวบในห้องนี้ มีมือข้างหนึ่งวางอยู่บนไหล่' },
+  'item.diary': { en: 'Diary', th: 'ไดอารี่' },
+  'item.diary.d': { en: 'The last entry ends with a number: 2319.', th: 'หน้าสุดท้ายจบด้วยตัวเลข 2319' },
+  'item.tape': { en: 'Video tape', th: 'ม้วนวิดีโอ' },
+  'item.tape.d': { en: 'Still warm from the camcorder. The label says MY ROOM.', th: 'ยังอุ่นจากกล้องอยู่ ฉลากเขียนว่า "ห้องของฉัน"' },
+  'item.idcard': { en: 'School ID', th: 'บัตรนักเรียน' },
+  'item.idcard.d': { en: 'Your name. Your face. In the photo, your eyes are shut.', th: 'ชื่อของคุณ หน้าของคุณ แต่ในรูปคุณหลับตาอยู่' },
+
+  'ns.take': { en: 'A flashlight in the drawer. The batteries rattle, but it lights.', th: 'ในลิ้นชักมีไฟฉาย ถ่านหลวม แต่ยังติด' },
+  'ns.clock': {
+    en: 'The alarm clock blinks 12:00. It has blinked 12:00 for as long as you can remember.',
+    th: 'นาฬิกาปลุกกะพริบ 12:00 มันกะพริบ 12:00 มาตั้งแต่คุณจำความได้',
+  },
+  'ub.dark': { en: 'Too dark to see under there. You are not putting your hand in blind.', th: 'ข้างใต้มืดเกินไป คุณไม่คิดจะเอื้อมมือเข้าไปทั้งที่มองไม่เห็น' },
+  'ub.take': { en: 'The beam finds a key taped to a slat. The tape says DOOR, in your handwriting.', th: 'ลำแสงส่องเจอกุญแจที่แปะไว้กับไม้ระแนง บนเทปเขียนว่า "ประตู" ด้วยลายมือของคุณ' },
+  'ub.after': { en: 'Dust. And a clean patch the shape of someone lying down.', th: 'ฝุ่น และรอยสะอาดเป็นรูปคนนอนราบ' },
+  'win.take': { en: 'A music box on the sill. It plays three notes of a song your mother hummed, then stops.', th: 'บนขอบหน้าต่างมีกล่องดนตรี มันเล่นสามโน้ตของเพลงที่แม่เคยฮัม แล้วก็หยุด' },
+  'win.after': {
+    en: 'The street you grew up on. No streetlight is lit. One window across the road is, and it is this one.',
+    th: 'ถนนที่คุณโตมา ไฟถนนไม่ติดสักดวง มีหน้าต่างฝั่งตรงข้ามบานเดียวที่สว่าง และมันคือบานนี้',
+  },
+  'bed.notyet': { en: 'You cannot sleep with the door like that.', th: 'คุณนอนไม่ลงทั้งที่ประตูยังเป็นแบบนั้น' },
+  'bed.ask': { en: 'The sheets are still warm. You could lie down and let the night finish.', th: 'ผ้าปูยังอุ่นอยู่ คุณจะล้มตัวลงนอนแล้วปล่อยให้คืนนี้จบไปก็ได้' },
+  'bed.sleep': { en: 'Lie down and close your eyes', th: 'ล้มตัวลงนอนแล้วหลับตา' },
+  'bed.stay': { en: 'Not yet', th: 'ยังก่อน' },
+  'bed.stayed': { en: 'Not yet. There are things in this room you have not accounted for.', th: 'ยังก่อน ในห้องนี้ยังมีของที่คุณยังไม่ได้ตรวจดู' },
+
+  'tv.idle': { en: 'The screen shows your room. In the recording, the closet door is open a hand\'s width.', th: 'จอฉายภาพห้องของคุณ ในภาพบันทึก ประตูตู้เสื้อผ้าแง้มอยู่หนึ่งฝ่ามือ' },
+  'tv.insert': { en: 'You push the tape into the deck. The counter spins, stops, and waits for a number.', th: 'คุณดันเทปเข้าเครื่อง ตัวนับหมุน หยุด แล้วรอตัวเลข' },
+  'tv.after': { en: 'The screen shows the room as it is now. You do not look at how many people are in it.', th: 'จอฉายภาพห้องในตอนนี้ คุณไม่มองว่าในภาพมีกี่คน' },
+  'cal.look': { en: 'August. The 14th is circled twice in red. Beside it, in a child\'s letters: MY BIRTHDAY.', th: 'เดือนสิงหาคม วันที่ 14 ถูกวงสีแดงสองรอบ ข้างๆ เขียนด้วยลายมือเด็กว่า "วันเกิดฉัน"' },
+  'dr.empty': { en: 'Empty now.', th: 'ตอนนี้ว่างเปล่า' },
+  'dr.open': { en: 'The lock gives. Inside is your diary.', th: 'ตัวล็อกคลายออก ข้างในคือไดอารี่ของคุณ' },
+  'dr.read': {
+    en: 'The last entry: "It comes out when the tape counter reads 2319. I am in there too."',
+    th: 'หน้าสุดท้ายเขียนว่า "มันออกมาตอนตัวนับเทปขึ้นเลข 2319 ฉันก็อยู่ในนั้นด้วย"',
+  },
+  'sh.take': {
+    en: 'A framed photo: you at seven, in this room. Someone has a hand on your shoulder. The frame cuts off the rest of them.',
+    th: 'รูปใส่กรอบ คุณตอนเจ็ดขวบในห้องนี้ มีใครบางคนวางมือบนไหล่คุณ ส่วนที่เหลือของเขาถูกขอบกรอบตัดออกไป',
+  },
+  'sh.after': { en: 'A gap in the dust where the photo stood.', th: 'รอยว่างบนฝุ่นตรงที่รูปเคยตั้งอยู่' },
+
+  'coat.take': { en: 'Your school ID is in the pocket. Your name. Your face. In the photo, your eyes are shut.', th: 'ในกระเป๋าเสื้อมีบัตรนักเรียนของคุณ ชื่อของคุณ หน้าของคุณ แต่ในรูปคุณหลับตาอยู่' },
+  'coat.after': { en: 'The coat is your size. It has always been your size.', th: 'เสื้อตัวนี้พอดีตัวคุณ มันพอดีตัวคุณมาตลอด' },
+  'door.nokey': { en: 'The lock needs its key. The corridor beyond is darker than the room.', th: 'ต้องใช้กุญแจถึงจะล็อกได้ ทางเดินข้างนอกมืดกว่าในห้อง' },
+  'door.lock': { en: 'The key turns. The bolt slides home.', th: 'กุญแจหมุน กลอนเลื่อนเข้าที่' },
+  'door.locked': { en: 'Locked. On the other side, something tries the handle. Once. Politely.', th: 'ล็อกแล้ว อีกฝั่งหนึ่งมีบางอย่างลองบิดลูกบิด ครั้งเดียว อย่างสุภาพ' },
+  'cl.dark': { en: 'The closet is open a hand\'s width. You are not reaching in there blind.', th: 'ตู้เสื้อผ้าแง้มอยู่หนึ่งฝ่ามือ คุณจะไม่เอื้อมเข้าไปทั้งที่มองไม่เห็น' },
+  'cl.take': {
+    en: 'Behind the coats, a camcorder on a tripod, aimed at the bed. Still warm. The tape inside is labelled MY ROOM.',
+    th: 'หลังราวเสื้อมีกล้องวิดีโอตั้งบนขาตั้ง หันไปทางเตียง ตัวกล้องยังอุ่น เทปข้างในติดฉลากว่า "ห้องของฉัน"',
+  },
+  'cl.after': { en: 'The tripod left three dents in the carpet. There are older dents beside them.', th: 'ขาตั้งกล้องทิ้งรอยบุ๋มสามจุดไว้บนพรม ข้างๆ มีรอยที่เก่ากว่านั้น' },
+
+  'pz.drawer': { en: 'Desk drawer', th: 'ลิ้นชักโต๊ะ' },
+  'pz.drawer.p': { en: 'A four-digit lock. Scratched beside it: DAY, MONTH.', th: 'ตัวล็อกสี่หลัก ข้างๆ มีรอยขูดว่า "วัน เดือน"' },
+  'pz.vcr': { en: 'Tape counter', th: 'ตัวนับเทป' },
+  'pz.vcr.p': { en: 'The deck wants a counter number to wind to.', th: 'เครื่องเล่นรอเลขตัวนับที่จะกรอไป' },
+  'vcr.1': { en: 'The recording jumps to 23:19. The closet door opens. What steps out is wearing your pyjamas.', th: 'ภาพกระโดดไปที่ 23:19 น. ประตูตู้เสื้อผ้าเปิดออก สิ่งที่ก้าวออกมาใส่ชุดนอนของคุณ' },
+  'vcr.2': { en: 'It stands over the bed for a long time. Then it looks at the camera and mouths two words: MY ROOM.', th: 'มันยืนอยู่เหนือเตียงเป็นเวลานาน แล้วหันมามองกล้อง ขยับปากเป็นคำว่า "ห้องของฉัน"' },
+  'vcr.3': { en: 'So it has to prove it too. It will ask what is in this room. You had better be the one who knows.', th: 'แปลว่ามันก็ต้องพิสูจน์เหมือนกัน มันจะถามว่าในห้องนี้มีอะไรบ้าง คุณควรเป็นฝ่ายที่ตอบได้' },
+
+  'dl.door': { en: 'Lock the door before 03:00', th: 'ล็อกประตูก่อน 03:00 น.' },
+
+  'end.good.t': { en: 'Eject', th: 'เอาเทปออก' },
+  'end.good.1': { en: 'You have all seven, and you watched the tape to the end.', th: 'คุณมีครบทั้งเจ็ดชิ้น และดูเทปจนจบม้วน' },
+  'end.good.2': { en: 'It comes to the foot of the bed. You hold them up, one at a time. For each one it cannot name, it loses a little of your face.', th: 'มันมายืนที่ปลายเตียง คุณยกของขึ้นทีละชิ้น ทุกชิ้นที่มันเรียกชื่อไม่ได้ ใบหน้าของคุณบนตัวมันก็เลือนไปทีละน้อย' },
+  'end.good.3': { en: 'At 03:33 the television switches itself off. The closet is only a closet.', th: '03:33 น. โทรทัศน์ดับลงเอง ตู้เสื้อผ้ากลับเป็นแค่ตู้เสื้อผ้า' },
+  'end.good.4': { en: 'In the morning the tape is blank. You keep it anyway. This is your room.', th: 'ตอนเช้าเทปว่างเปล่า แต่คุณก็เก็บมันไว้ นี่คือห้องของคุณ' },
+  'end.normal.t': { en: 'Rewind', th: 'กรอเทป' },
+  'end.normal.1': { en: 'You sleep. Mostly.', th: 'คุณหลับ เกือบจะสนิท' },
+  'end.normal.2': { en: 'It asked, and you could answer for most of the room. Not all of it. It knows which part.', th: 'มันถาม และคุณตอบได้เกือบทั้งห้อง แต่ไม่ทั้งหมด มันรู้ว่าส่วนไหน' },
+  'end.normal.3': { en: 'In the morning the room is yours. The closet door is open a hand\'s width.', th: 'ตอนเช้าห้องนี้ยังเป็นของคุณ ประตูตู้เสื้อผ้าแง้มอยู่หนึ่งฝ่ามือ' },
+  'end.bad.t': { en: 'Recording', th: 'กำลังบันทึก' },
+  'end.bad.1': { en: 'You lie down with nothing to show that this is your room.', th: 'คุณล้มตัวลงนอนโดยไม่มีอะไรยืนยันว่านี่คือห้องของคุณ' },
+  'end.bad.2': { en: 'The television shows the bed. Someone is asleep in it. The camera is looking out from the closet.', th: 'โทรทัศน์ฉายภาพเตียง มีคนนอนหลับอยู่บนนั้น กล้องมองออกมาจากในตู้เสื้อผ้า' },
+  'end.bad.3': { en: 'You are holding the camcorder. The coats are close around you. You have always been in here.', th: 'คุณกำลังถือกล้องอยู่ เสื้อโค้ตเบียดอยู่รอบตัว คุณอยู่ในนี้มาตลอด' },
+  'end.over.t': { en: 'Dead Air', th: 'สัญญาณเงียบ' },
+  'end.over.1': { en: '03:00. You never locked it. The handle turns all the way.', th: '03:00 น. คุณไม่ได้ล็อกประตู ลูกบิดหมุนจนสุด' },
+  'end.over.2': { en: 'It is very polite about it. It says it is sorry to wake you. It says this is its room.', th: 'มันสุภาพมาก มันบอกว่าขอโทษที่ปลุก มันบอกว่านี่คือห้องของมัน' },
+};

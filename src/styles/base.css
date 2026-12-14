@@ -1,0 +1,151 @@
+:root {
+  --bg: #0b0c0e;
+  --bg-raised: #14161a;
+  --line: #2b2f34;
+  --text: #d8d5cb;
+  --dim: #8a8e91;
+  --paper: #e6dfcc;
+  --paper-ink: #19170f;
+  --red: #c8371f;
+  --phosphor: #a9c4b3;
+  --f-display: 'Chakra Petch', 'IBM Plex Sans Thai', system-ui, sans-serif;
+  --f-body: 'IBM Plex Sans Thai', system-ui, sans-serif;
+  --f-osd: 'VT323', 'Chakra Petch', 'IBM Plex Sans Thai', monospace;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1rem/1.6 var(--f-body);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--phosphor);
+  outline-offset: 3px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--bg-raised);
+  font: 500 0.95rem/1.2 var(--f-display);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.btn:hover {
+  border-color: var(--dim);
+}
+
+.btn-primary {
+  border-color: var(--paper);
+  background: var(--paper);
+  color: var(--paper-ink);
+  font-weight: 700;
+}
+
+.btn-primary:hover {
+  background: #fff;
+  border-color: #fff;
+}
+
+/* Two- or three-way switch (language, text speed, sound). */
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+.seg button {
+  min-width: 44px;
+  min-height: 36px;
+  padding: 0 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--dim);
+  font: 500 0.85rem/1 var(--f-display);
+  letter-spacing: 0.04em;
+}
+
+.seg button + button {
+  border-left: 1px solid var(--line);
+}
+
+.seg button[aria-pressed='true'] {
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+
+.icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

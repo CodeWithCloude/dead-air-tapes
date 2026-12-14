@@ -1,0 +1,119 @@
+// Site and player interface text. Story text lives in each game's own table.
+import type { Game, Lang, Row, TextTable } from './engine/types';
+import { prefs, setPref } from './prefs';
+
+export const ui = {
+  'site.name': { en: 'Dead Air Tapes', th: 'Dead Air Tapes' },
+  'site.lede': {
+    en: 'Short horror stories on tape. Each one plays in a single sitting and ends four different ways.',
+    th: 'เรื่องสั้นสยองขวัญในม้วนเทป แต่ละม้วนเล่นจบในรอบเดียว และจบได้สี่แบบ',
+  },
+  'site.shelf': { en: 'On the shelf', th: 'บนชั้นวาง' },
+  'site.count': { en: '{n} tape(s) in', th: 'มีเทป {n} ม้วน' },
+  'site.blank': { en: 'Not returned yet', th: 'ยังไม่มีคนเอามาคืน' },
+  'site.blankNote': { en: 'Tape {n} is still out.', th: 'ม้วนที่ {n} ยังไม่กลับมา' },
+  'site.foot': {
+    en: 'Best with headphones, in a dark room. Progress is kept in this browser only.',
+    th: 'แนะนำให้ใส่หูฟังและเล่นในห้องมืด ความคืบหน้าเก็บไว้ในเบราว์เซอร์นี้เท่านั้น',
+  },
+  'site.lang': { en: 'Language', th: 'ภาษา' },
+  'card.tape': { en: 'Tape {n}', th: 'ม้วนที่ {n}' },
+  'card.minutes': { en: 'about {n} min', th: 'ราว {n} นาที' },
+  'card.endings': { en: 'Endings {found}/{total}', th: 'ฉากจบ {found}/{total}' },
+  'card.open': { en: 'Read the back of the box', th: 'อ่านหลังกล่อง' },
+  'card.resume': { en: 'Paused', th: 'ค้างอยู่' },
+  'brief.back': { en: 'Back to the shelf', th: 'กลับไปที่ชั้นวาง' },
+  'brief.synopsis': { en: 'Synopsis', th: 'เรื่องย่อ' },
+  'brief.howto': { en: 'How it plays', th: 'วิธีเล่น' },
+  'brief.how1': {
+    en: 'Click things in the room to look, take, and use what you carry.',
+    th: 'คลิกสิ่งของในห้องเพื่อสำรวจ เก็บ และใช้ของที่ถืออยู่',
+  },
+  'brief.how2': {
+    en: 'The clock in the corner runs while you explore. Some things must be done before a set time.',
+    th: 'นาฬิกาที่มุมจอเดินตลอดเวลาที่สำรวจ บางอย่างต้องทำให้ทันเวลาที่กำหนด',
+  },
+  'brief.how3': {
+    en: 'How the tape ends depends on the puzzles you solve and the things you find.',
+    th: 'ฉากจบขึ้นอยู่กับปริศนาที่ไขได้และของที่หาเจอ',
+  },
+  'brief.facts': { en: 'On this tape', th: 'ในม้วนนี้' },
+  'brief.length': { en: 'Length', th: 'ความยาว' },
+  'brief.items': { en: 'Things to find', th: 'ของที่ต้องหา' },
+  'brief.puzzles': { en: 'Puzzles', th: 'ปริศนา' },
+  'brief.notes': { en: 'Content', th: 'เนื้อหา' },
+  'brief.endings': { en: 'Endings found', th: 'ฉากจบที่พบแล้ว' },
+  'brief.locked': { en: 'Not seen yet', th: 'ยังไม่เคยเห็น' },
+  'brief.start': { en: 'Insert tape', th: 'ใส่เทป' },
+  'brief.continue': { en: 'Continue from {time}', th: 'เล่นต่อจาก {time}' },
+  'brief.restart': { en: 'Start over', th: 'เริ่มใหม่' },
+  'brief.missing': { en: 'That tape is not on the shelf.', th: 'ไม่มีเทปม้วนนั้นบนชั้นวาง' },
+  'end.good': { en: 'Good ending', th: 'จบแบบดี' },
+  'end.normal': { en: 'Normal ending', th: 'จบแบบปกติ' },
+  'end.bad': { en: 'Bad ending', th: 'จบแบบเลวร้าย' },
+  'end.gameover': { en: 'Game over', th: 'เกมโอเวอร์' },
+  'end.tally': {
+    en: 'Found {found}/{items} · Solved {solved}/{puzzles} · Stopped at {time}',
+    th: 'เจอของ {found}/{items} · ไขปริศนา {solved}/{puzzles} · หยุดที่ {time}',
+  },
+  'end.again': { en: 'Rewind', th: 'กรอเทป' },
+  'end.eject': { en: 'Eject', th: 'เอาเทปออก' },
+  'play.menu': { en: 'Pause', th: 'หยุดชั่วคราว' },
+  'play.log': { en: 'Log', th: 'ย้อนอ่าน' },
+  'play.auto': { en: 'Auto', th: 'อัตโนมัติ' },
+  'play.skip': { en: 'Skip read', th: 'ข้ามที่อ่านแล้ว' },
+  'play.scan': { en: 'Tracking', th: 'ปรับภาพ' },
+  'play.scanHint': { en: 'Shows what can be clicked', th: 'แสดงจุดที่คลิกได้' },
+  'play.next': { en: 'Continue', th: 'ต่อไป' },
+  'play.goto': { en: 'Go to {name}', th: 'ไปที่{name}' },
+  'play.took': { en: 'Took: {name}', th: 'ได้รับ: {name}' },
+  'play.tray': { en: 'Carried', th: 'ของที่ถืออยู่' },
+  'play.empty': { en: 'Nothing yet.', th: 'ยังไม่มีอะไร' },
+  'play.paused': { en: 'Paused', th: 'หยุดชั่วคราว' },
+  'play.resume': { en: 'Resume', th: 'เล่นต่อ' },
+  'play.textSpeed': { en: 'Text speed', th: 'ความเร็วตัวอักษร' },
+  'play.slow': { en: 'Slow', th: 'ช้า' },
+  'play.fast': { en: 'Fast', th: 'เร็ว' },
+  'play.instant': { en: 'Instant', th: 'ทันที' },
+  'play.sound': { en: 'Sound', th: 'เสียง' },
+  'play.on': { en: 'On', th: 'เปิด' },
+  'play.off': { en: 'Off', th: 'ปิด' },
+  'play.restart': { en: 'Rewind to the start', th: 'กรอกลับไปต้นม้วน' },
+  'play.quit': { en: 'Eject and keep my place', th: 'เอาเทปออกและจำตำแหน่งไว้' },
+  'play.logEmpty': { en: 'Nothing has been said yet.', th: 'ยังไม่มีข้อความ' },
+  'play.close': { en: 'Close', th: 'ปิด' },
+  'puzzle.enter': { en: 'Enter', th: 'ยืนยัน' },
+  'puzzle.clear': { en: 'Delete', th: 'ลบ' },
+  'puzzle.leave': { en: 'Step away', th: 'ถอยออกมา' },
+  'puzzle.wrong': { en: 'Wrong. {n} seconds lost.', th: 'ผิด เสียเวลา {n} วินาที' },
+} satisfies TextTable;
+
+export type UiKey = keyof typeof ui;
+type Params = Record<string, string | number>;
+
+export const lang = (): Lang => prefs.lang;
+
+function fill(row: Row | undefined, key: string, params?: Params): string {
+  if (!row) return `[${key}]`;
+  const text = row[prefs.lang] || row.en;
+  return params ? text.replace(/\{(\w+)\}/g, (_, k: string) => String(params[k] ?? `{${k}}`)) : text;
+}
+
+/** Interface text. */
+export const t = (key: UiKey, params?: Params) => fill(ui[key], key, params);
+
+/** Story text from a game's own table. */
+export const gt = (game: Game, key: string, params?: Params) => fill(game.text[key], key, params);
+
+const listeners = new Set<() => void>();
+export function onLang(fn: () => void) {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+}
+
+export function setLang(next: Lang) {
+  if (next === prefs.lang) return;
+  setPref('lang', next);
+  document.documentElement.lang = next;
+  listeners.forEach((fn) => fn());
+}

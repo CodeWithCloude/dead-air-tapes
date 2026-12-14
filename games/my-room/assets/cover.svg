@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1214"/><stop offset="1" stop-color="#1a2327"/></linearGradient>
+    <radialGradient id="tv" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#c3d6c8"/><stop offset="1" stop-color="#5d7a70"/></radialGradient>
+  </defs>
+  <rect width="300" height="400" fill="url(#bg)"/>
+  <!-- the closet's view of the bed, through a door left ajar -->
+  <rect x="0" y="0" width="96" height="400" fill="#050707"/>
+  <rect x="236" y="0" width="64" height="400" fill="#050707"/>
+  <rect x="96" y="0" width="4" height="400" fill="#1d2427"/>
+  <rect x="100" y="250" width="136" height="150" fill="#0f1416"/>
+  <rect x="120" y="214" width="116" height="30" fill="#39464c"/><rect x="120" y="240" width="116" height="12" fill="#2c3539"/>
+  <path d="M120 214 q34 -16 60 -4 t56 0 v10 h-116z" fill="#465860"/>
+  <rect x="126" y="198" width="34" height="18" rx="6" fill="#6c7a7c"/>
+  <rect x="150" y="96" width="62" height="50" rx="4" fill="#23292b"/><rect x="156" y="101" width="50" height="40" rx="5" fill="url(#tv)"/>
+  <g stroke="#0d1211" opacity=".3"><path d="M156 110h50M156 119h50M156 128h50"/></g>
+  <circle cx="222" cy="34" r="3" fill="#b3261a"/>
+</svg>

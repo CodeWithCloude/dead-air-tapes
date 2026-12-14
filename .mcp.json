@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "storyflow": {
+      "command": "node",
+      "args": ["C:/Users/UsEr/Desktop/CodeWithCloude/story-flow/mcp/server.js"]
+    },
+    "gemini": {
+      "command": "node",
+      "args": ["C:/Users/UsEr/Desktop/CodeWithCloude/star-of-seoul-the-next-generation/tools/gemini-mcp/server.mjs"],
+      "env": { "GEMINI_CDP_PORT": "9333" }
+    }
+  }
+}
