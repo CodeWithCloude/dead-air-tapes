@@ -1,11 +1,63 @@
-// Synthesised placeholder sound: tape hiss, mains hum and a few cues. Nothing is
-// loaded from disk yet; swap `play` for sampled files once the real audio exists.
+// Sound. A game can bring recorded files (`useSounds`): looping beds and named cues.
+// Anything it does not bring, or that fails to load, falls back to the synth below.
 import { prefs } from '../prefs';
 import type { Sfx } from './types';
 
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
 let bed: { stop(): void } | null = null;
+
+type Sample = { buffer: AudioBuffer; volume: number };
+let pack: { bed: [string, number][]; sfx: Record<string, [string, number]> } | null = null;
+let cues: Record<string, Sample> = {};
+let beds: Sample[] = [];
+let loading = 0;
+
+/** Sets the recorded sounds of the game on screen (URLs). Pass null when leaving it. */
+export function useSounds(next: typeof pack) {
+  pack = next;
+  cues = {};
+  beds = [];
+  loading += 1;
+  if (bed) {
+    stopBed();
+    startBed();
+  } else if (pack) void load();
+}
+
+async function load() {
+  const c = ensure();
+  const mine = loading;
+  if (!c || !pack) return;
+  const fetchOne = async ([url, volume]: [string, number]): Promise<Sample | null> => {
+    try {
+      const data = await (await fetch(url)).arrayBuffer();
+      return { buffer: await c.decodeAudioData(data), volume };
+    } catch {
+      return null; // unsupported format or offline: the synth covers it
+    }
+  };
+  const names = Object.keys(pack.sfx);
+  const [bedList, cueList] = await Promise.all([Promise.all(pack.bed.map(fetchOne)), Promise.all(names.map((n) => fetchOne(pack!.sfx[n])))]);
+  if (mine !== loading) return;
+  beds = bedList.filter((s): s is Sample => !!s);
+  names.forEach((n, i) => cueList[i] && (cues[n] = cueList[i]!));
+  if (bed) {
+    stopBed();
+    startBed();
+  }
+}
+
+function sample(c: AudioContext, s: Sample, loop = false): AudioBufferSourceNode {
+  const src = c.createBufferSource();
+  src.buffer = s.buffer;
+  src.loop = loop;
+  const g = c.createGain();
+  g.gain.value = s.volume;
+  src.connect(g).connect(master!);
+  src.start();
+  return src;
+}
 
 function ensure(): AudioContext | null {
   if (!prefs.sound) return null;
@@ -70,6 +122,7 @@ function burst(c: AudioContext, freq: number, q: number, peak: number, length: n
 export function play(name: Sfx) {
   const c = ensure();
   if (!c) return;
+  if (cues[name]) return void sample(c, cues[name]);
   switch (name) {
     case 'click':
       burst(c, 2400, 2, 0.12, 0.04);
@@ -93,13 +146,36 @@ export function play(name: Sfx) {
       tone(c, 'sawtooth', 233, 55, 0.1, 2.4);
       burst(c, 900, 0.3, 0.1, 1.6);
       break;
+    case 'knock':
+      for (const d of [0, 0.28, 0.56]) {
+        tone(c, 'sine', 150, 70, 0.35, 0.12, d);
+      }
+      break;
+    case 'chime':
+      chime(c, 1318, 0);
+      chime(c, 1046, 0.35);
+      break;
   }
 }
+
+function chime(c: AudioContext, freq: number, delay: number, peak = 0.07) {
+  tone(c, 'sine', freq, freq * 0.995, peak, 1.6, delay);
+  tone(c, 'sine', freq * 2.76, freq * 2.74, peak * 0.25, 0.5, delay);
+}
+
+// A lullaby-like phrase with one note that is always a little flat.
+const TUNE = [659, 784, 880, 784, 659, 587, 523, 0, 587, 659, 587, 493, 523, 0, 0, 0];
 
 /** Room tone under the whole tape. Call from a user gesture. */
 export function startBed() {
   const c = ensure();
   if (!c || bed) return;
+  if (pack && !beds.length && !Object.keys(cues).length) void load();
+  if (beds.length) {
+    const loops = beds.map((s) => sample(c, s, true));
+    bed = { stop: () => loops.forEach((l) => l.stop()) };
+    return;
+  }
   const hiss = noise(c, 2);
   hiss.loop = true;
   const lowpass = c.createBiquadFilter();
@@ -115,10 +191,17 @@ export function startBed() {
   hum.connect(humGain).connect(master!);
   hiss.start();
   hum.start();
+  let beat = 0;
+  const music = window.setInterval(() => {
+    const note = TUNE[beat++ % TUNE.length];
+    if (note && ctx?.state === 'running') chime(c, note * (beat % 7 === 3 ? 0.972 : 1) * 0.5, 0, 0.022);
+    if (beat % 4 === 0) burst(c, 1800, 6, 0.012, 0.03); // wall clock
+  }, 1150);
   bed = {
     stop() {
       hiss.stop();
       hum.stop();
+      clearInterval(music);
     },
   };
 }

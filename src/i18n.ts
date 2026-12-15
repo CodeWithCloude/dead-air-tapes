@@ -30,8 +30,8 @@ export const ui = {
     th: 'คลิกสิ่งของในห้องเพื่อสำรวจ เก็บ และใช้ของที่ถืออยู่',
   },
   'brief.how2': {
-    en: 'The clock in the corner runs while you explore. Some things must be done before a set time.',
-    th: 'นาฬิกาที่มุมจอเดินตลอดเวลาที่สำรวจ บางอย่างต้องทำให้ทันเวลาที่กำหนด',
+    en: 'The clock in the corner runs while you explore. When it runs out, the night is over.',
+    th: 'นาฬิกาที่มุมจอเดินตลอดเวลาที่สำรวจ เมื่อเวลาหมด คืนนั้นก็จบลง',
   },
   'brief.how3': {
     en: 'How the tape ends depends on the puzzles you solve and the things you find.',
@@ -62,8 +62,7 @@ export const ui = {
   'play.log': { en: 'Log', th: 'ย้อนอ่าน' },
   'play.auto': { en: 'Auto', th: 'อัตโนมัติ' },
   'play.skip': { en: 'Skip read', th: 'ข้ามที่อ่านแล้ว' },
-  'play.scan': { en: 'Tracking', th: 'ปรับภาพ' },
-  'play.scanHint': { en: 'Shows what can be clicked', th: 'แสดงจุดที่คลิกได้' },
+  'play.night': { en: 'Night {n}', th: 'คืนที่ {n}' },
   'play.next': { en: 'Continue', th: 'ต่อไป' },
   'play.goto': { en: 'Go to {name}', th: 'ไปที่{name}' },
   'play.took': { en: 'Took: {name}', th: 'ได้รับ: {name}' },
@@ -85,6 +84,10 @@ export const ui = {
   'puzzle.enter': { en: 'Enter', th: 'ยืนยัน' },
   'puzzle.clear': { en: 'Delete', th: 'ลบ' },
   'puzzle.leave': { en: 'Step away', th: 'ถอยออกมา' },
+  'puzzle.piece': { en: 'Piece {n}, in place {slot}', th: 'ชิ้นที่ {n} อยู่ช่องที่ {slot}' },
+  'puzzle.swap': { en: 'Pick two pieces to swap them.', th: 'เลือกสองชิ้นเพื่อสลับที่กัน' },
+  'puzzle.up': { en: 'Move up', th: 'เลื่อนขึ้น' },
+  'puzzle.down': { en: 'Move down', th: 'เลื่อนลง' },
   'puzzle.wrong': { en: 'Wrong. {n} seconds lost.', th: 'ผิด เสียเวลา {n} วินาที' },
 } satisfies TextTable;
 

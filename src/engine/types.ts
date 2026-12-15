@@ -5,10 +5,10 @@ export type Lang = 'en' | 'th';
 export type Row = { en: string; th: string };
 export type TextTable = Record<string, Row>;
 
-/** "item:<id>" | "flag:<id>" | "solved:<puzzleId>", or a combination. */
+/** "item:<id>" | "flag:<id>" | "solved:<puzzleId>" | "night:<n>", or a combination. */
 export type Cond = string | { not: Cond } | { all: Cond[] } | { any: Cond[] };
 
-export type Sfx = 'click' | 'pick' | 'lock' | 'wrong' | 'static' | 'sting';
+export type Sfx = 'click' | 'pick' | 'lock' | 'wrong' | 'static' | 'sting' | 'knock' | 'chime';
 
 /** One beat of script. Steps are plain JSON so a save can hold the unread remainder. */
 export type Step =
@@ -19,6 +19,10 @@ export type Step =
   | { puzzle: string }
   | { choice: { text: string; then: Step[] }[] }
   | { sfx: Sfx }
+  /** Event picture (CG) over the scene until the script goes quiet; null takes it away early. */
+  | { cg: string | null }
+  /** Ends the night: the next one starts, or game over on the last night. */
+  | { sleep: true }
   | { end: true };
 
 export interface Rule {
@@ -32,6 +36,8 @@ export interface Hotspot {
   /** x, y, width, height in percent of the stage. */
   at: [number, number, number, number];
   show?: Cond;
+  /** Picture drawn inside the box, e.g. a character standing in the scene; a list gives one per night. */
+  art?: string | string[];
   /** The first rule whose condition holds runs. Keep a rule without `if` last. */
   rules: Rule[];
 }
@@ -39,8 +45,8 @@ export interface Hotspot {
 export interface Scene {
   id: string;
   name: string;
-  /** File name inside the game's assets folder. */
-  art: string;
+  /** File name inside the game's assets folder; a list gives one picture per night. */
+  art: string | string[];
   hotspots: Hotspot[];
   exits: { to: string; side: 'left' | 'right' }[];
 }
@@ -55,16 +61,23 @@ export interface Item {
   key?: boolean;
 }
 
-export interface Puzzle {
+interface PuzzleBase {
   id: string;
   name: string;
   prompt: string;
-  kind: 'code';
-  answer: string;
   /** In-game seconds lost on a wrong try. */
   penalty: number;
   solved: Step[];
 }
+
+export type Puzzle = PuzzleBase &
+  (
+    | { kind: 'code'; answer: string }
+    /** A picture cut into cols x rows tiles; swap tiles until it is whole. */
+    | { kind: 'pieces'; art: string; cols: number; rows: number }
+    /** Text cards listed here in the right order; shown shuffled. */
+    | { kind: 'order'; cards: string[] }
+  );
 
 export interface Deadline {
   id: string;
@@ -93,6 +106,16 @@ export interface Game {
   intro: Step[];
   /** Seconds of the day; `scale` in-game seconds pass per real second while exploring. */
   clock: { start: number; end: number; scale: number };
+  /**
+   * Several nights on one clock. When the clock ends (or on a `sleep` step) the `forced`
+   * lines play and the next night starts with `wake[night - 2]`. The last night ending
+   * that way is game over.
+   */
+  nights?: { count: number; forced: Step[]; wake: Step[][] };
+  /** Recorded sound. `bed` files loop under the whole tape; `sfx` replaces the synth cue of that name. `[file, volume]`. */
+  audio?: { bed?: [string, number][]; sfx?: Partial<Record<Sfx, [string, number]>> };
+  /** Speaker id (`who`) to the sprite shown while they talk; a list gives one per night. */
+  cast?: Record<string, string | string[]>;
   /** Item that works as a light source; without it scenes stay dim. */
   light?: string;
   items: Item[];
@@ -105,11 +128,15 @@ export interface Game {
 
 export interface State {
   rev: number;
+  /** 1-based. */
+  night: number;
   scene: string;
   items: string[];
   flags: string[];
   solved: string[];
   clock: number;
+  /** Event picture on screen, if any. */
+  cg?: string | null;
   /** Unread script. queue[0] is the line on screen, so a load resumes on it. */
   queue: Step[];
   warned: string[];

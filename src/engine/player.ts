@@ -4,8 +4,8 @@ import { h, icon } from '../dom';
 import { asset } from '../games';
 import { gt, lang, setLang, t } from '../i18n';
 import { clearSave, loadProgress, loadSave, prefs, saveProgress, setPref, writeSave, type TextSpeed } from '../prefs';
-import { play, startBed, stopBed } from './audio';
-import { applyInstant, formatClock, keyItems, missedDeadline, newState, pickRule, tally, test, verdict, visibleHotspots } from './core';
+import { play, startBed, stopBed, useSounds } from './audio';
+import { applyInstant, byNight, formatClock, keyItems, missedDeadline, newState, pickRule, sceneArt, shuffled, sleep, tally, test, verdict, visibleHotspots } from './core';
 import { type, type Typing } from './typewriter';
 import type { EndingId, Game, Puzzle, State, Step } from './types';
 
@@ -18,6 +18,9 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
   const seen = new Set(progress.seen);
   let state: State = (!fresh && loadSave(game.id, game.rev)) || newState(game);
   if (fresh) clearSave(game.id);
+
+  const url = ([file, volume]: [string, number]): [string, number] => [asset(game, file), volume];
+  useSounds(game.audio ? { bed: (game.audio.bed ?? []).map(url), sfx: Object.fromEntries(Object.entries(game.audio.sfx ?? {}).map(([k, v]) => [k, url(v)])) } : null);
 
   let mode: Mode = 'explore';
   let typing: Typing | null = null;
@@ -33,6 +36,8 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
   const art = h('img', { class: 'art', alt: '', draggable: 'false' });
   const hotspots = h('div', { class: 'hotspots' });
   const dark = h('div', { class: 'dark' });
+  const cg = h('img', { class: 'cg', alt: '', draggable: 'false', hidden: true });
+  const sprite = h('img', { class: 'sprite', alt: '', draggable: 'false', hidden: true });
   const osdState = h('span', { class: 'osd osd-tl' });
   const osdClock = h('span', { class: 'osd osd-tr', role: 'timer', 'aria-live': 'off' });
   const osdPlace = h('span', { class: 'osd osd-bl' });
@@ -50,9 +55,8 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     art,
     dark,
     hotspots,
-    h('div', { class: 'fx fx-noise' }),
-    h('div', { class: 'fx fx-scan' }),
-    h('div', { class: 'fx fx-vignette' }),
+    cg,
+    sprite,
     osdState,
     osdClock,
     osdPlace,
@@ -64,17 +68,16 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     ending,
   );
 
-  const toggle = (key: 'play.auto' | 'play.skip' | 'play.scan', on: () => void, title?: string) =>
-    h('button', { class: 'deck-btn', type: 'button', 'aria-pressed': 'false', title, onclick: on }, t(key));
+  const toggle = (key: 'play.auto' | 'play.skip', on: () => void) =>
+    h('button', { class: 'deck-btn', type: 'button', 'aria-pressed': 'false', onclick: on }, t(key));
   const autoBtn = toggle('play.auto', () => setAuto(!auto));
   const skipBtn = toggle('play.skip', () => setSkip(!skip));
-  const scanBtn = toggle('play.scan', scan, t('play.scanHint'));
   const deck = h(
     'header',
     { class: 'deck' },
     h('button', { class: 'deck-btn deck-menu', type: 'button', onclick: () => openMenu() }, '❚❚ ', t('play.menu')),
     h('p', { class: 'deck-title' }, h('span', {}, t('card.tape', { n: pad(game.tapeNo) })), gt(game, game.title)),
-    h('div', { class: 'deck-tools' }, h('button', { class: 'deck-btn', type: 'button', onclick: openLog }, t('play.log')), autoBtn, skipBtn, scanBtn),
+    h('div', { class: 'deck-tools' }, h('button', { class: 'deck-btn', type: 'button', onclick: openLog }, t('play.log')), autoBtn, skipBtn),
   );
 
   const slots = h('ul', { class: 'tray-slots' });
@@ -103,14 +106,23 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
 
   function drawScene() {
     const sc = scene();
-    const src = asset(game, sc.art);
+    cg.hidden = !state.cg;
+    stage.classList.toggle('has-cg', !!state.cg);
+    if (state.cg) {
+      const picture = asset(game, state.cg);
+      if (cg.getAttribute('src') !== picture) cg.src = picture;
+    }
+    const src = asset(game, sceneArt(sc, state));
     if (art.getAttribute('src') !== src) art.src = src;
     stage.classList.toggle('lit', hasLight());
     osdPlace.textContent = gt(game, sc.name);
     const buttons = visibleHotspots(game, state).map((spot) => {
       const [x, y, w, hgt] = spot.at;
       const name = gt(game, spot.name);
-      return h('button', {
+      const picture = spot.art ? h('img', { class: 'hotspot-art', alt: '', draggable: 'false', src: asset(game, byNight(spot.art, state)) }) : null;
+      return h(
+        'button',
+        {
         class: 'hotspot',
         type: 'button',
         'aria-label': name,
@@ -125,7 +137,9 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
           play('click');
           run(pickRule(spot, state));
         },
-      });
+        },
+        picture,
+      );
     });
     const exits = sc.exits.map((exit) => {
       const name = gt(game, game.scenes.find((s) => s.id === exit.to)!.name);
@@ -172,7 +186,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
 
   function drawClock() {
     osdClock.textContent = formatClock(state.clock);
-    osdState.textContent = mode === 'end' ? '■ STOP' : clockRuns() ? '▶ PLAY' : '❚❚ PAUSE';
+    osdState.textContent = game.nights && mode !== 'end' ? t('play.night', { n: state.night }) : '';
     const pending = game.deadlines.find((d) => state.clock >= d.at - d.warn && state.clock < d.at && !test(d.unless, state));
     notice.hidden = !pending || mode === 'end';
     if (pending) {
@@ -190,14 +204,6 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     toast.classList.add('on');
     clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => toast.classList.remove('on'), 2600);
-  }
-
-  let scanTimer = 0;
-  function scan() {
-    stage.classList.add('scanning');
-    play('static');
-    clearTimeout(scanTimer);
-    scanTimer = window.setTimeout(() => stage.classList.remove('scanning'), 1800);
   }
 
   // ---- script ------------------------------------------------------------
@@ -219,6 +225,13 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       if ('say' in step) return showLine(step);
       if ('choice' in step) return showChoice(step);
       if ('end' in step) return finish(verdict(game, state));
+      if ('sleep' in step) {
+        if (!sleep(game, state)) return finish('gameover');
+        play('static');
+        showToast(t('play.night', { n: state.night }));
+        sprite.hidden = true;
+        continue; // the queue is now the next night's opening
+      }
       if ('puzzle' in step) {
         const id = step.puzzle;
         if (!state.solved.includes(id)) return showPuzzle(game.puzzles.find((p) => p.id === id)!);
@@ -235,6 +248,9 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       state.queue.shift();
     }
     setSkip(false);
+    sprite.hidden = true;
+    state.cg = null;
+    stage.classList.remove('talking');
     setMode('explore');
     drawScene();
     drawTray();
@@ -259,6 +275,15 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       saveProgress(game.id, { ...progress, seen: [...seen] });
       setSkip(false); // skip only ever runs through text that was read before
     }
+    // The speaker stands in front of the scene; narration in between leaves them there, dimmed.
+    const pose = step.who && game.cast?.[step.who];
+    if (pose) {
+      const src = asset(game, byNight(pose, state));
+      if (sprite.getAttribute('src') !== src) sprite.src = src;
+      sprite.hidden = false;
+    }
+    sprite.classList.toggle('aside', !pose);
+    stage.classList.toggle('talking', !sprite.hidden);
     who.textContent = speaker;
     who.hidden = !speaker;
     caption.classList.toggle('caption-broadcast', !!step.who);
@@ -310,53 +335,128 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     typed = '';
     setMode('puzzle');
     save();
-    const cells = h('p', { class: 'code', 'aria-live': 'polite' });
+    puzzleBox.dataset.kind = puzzle.kind;
     const message = h('p', { class: 'puzzle-msg', role: 'status' });
+    const head = [h('p', { class: 'puzzle-name' }, gt(game, puzzle.name)), h('p', { class: 'puzzle-prompt' }, gt(game, puzzle.prompt))];
+    const leave = h('button', { class: 'puzzle-leave', type: 'button', onclick: leavePuzzle }, t('puzzle.leave'));
+    if (puzzle.kind === 'pieces') return showPieces(puzzle, head, message, leave);
+    if (puzzle.kind === 'order') return showOrder(puzzle, head, message, leave);
+    const cells = h('p', { class: 'code', 'aria-live': 'polite' });
     const key = (label: string, fn: () => void, cls = '') => h('button', { class: `key ${cls}`, type: 'button', onclick: fn }, label);
     const pad = h('div', { class: 'keys' });
     for (const d of '123456789') pad.append(key(d, () => press(d)));
     pad.append(key('⌫', () => press('back'), 'key-wide'), key('0', () => press('0')), key('OK', () => press('enter'), 'key-wide'));
     (pad.children[9] as HTMLElement).setAttribute('aria-label', t('puzzle.clear'));
     (pad.children[11] as HTMLElement).setAttribute('aria-label', t('puzzle.enter'));
-    puzzleBox.replaceChildren(
-      h('p', { class: 'puzzle-name' }, gt(game, puzzle.name)),
-      h('p', { class: 'puzzle-prompt' }, gt(game, puzzle.prompt)),
-      cells,
-      pad,
-      message,
-      h('button', { class: 'puzzle-leave', type: 'button', onclick: leavePuzzle }, t('puzzle.leave')),
-    );
+    puzzleBox.replaceChildren(...head, cells, pad, message, leave);
     drawCode();
     if (keyboard) (pad.children[0] as HTMLElement).focus();
   }
 
+  function solve(puzzle: Puzzle) {
+    state.solved.push(puzzle.id);
+    state.queue.shift();
+    state.queue.unshift(...structuredClone(puzzle.solved));
+    activePuzzle = null;
+    pump();
+  }
+
+  function wrong(puzzle: Puzzle) {
+    state.clock += puzzle.penalty;
+    play('wrong');
+    puzzleBox.classList.remove('shake');
+    void puzzleBox.offsetWidth;
+    puzzleBox.classList.add('shake');
+    puzzleBox.querySelector('.puzzle-msg')!.textContent = t('puzzle.wrong', { n: puzzle.penalty });
+    drawClock();
+  }
+
+  /** Tiles of one picture; pick two to swap. Whole picture = solved. */
+  function showPieces(puzzle: Extract<Puzzle, { kind: 'pieces' }>, head: HTMLElement[], message: HTMLElement, leave: HTMLElement) {
+    const count = puzzle.cols * puzzle.rows;
+    const order = shuffled(count, puzzle.id.length + count);
+    const src = asset(game, puzzle.art);
+    let picked = -1;
+    const grid = h('div', { class: 'pieces', style: `grid-template-columns:repeat(${puzzle.cols},1fr)` });
+    const draw = (focus = -1) => {
+      grid.replaceChildren(
+        ...order.map((piece, slot) => {
+          const x = puzzle.cols > 1 ? ((piece % puzzle.cols) / (puzzle.cols - 1)) * 100 : 0;
+          const y = puzzle.rows > 1 ? (Math.floor(piece / puzzle.cols) / (puzzle.rows - 1)) * 100 : 0;
+          return h('button', {
+            class: 'piece',
+            type: 'button',
+            'aria-label': t('puzzle.piece', { n: piece + 1, slot: slot + 1 }),
+            'aria-pressed': String(slot === picked),
+            style: `background-image:url("${src}");background-size:${puzzle.cols * 100}% ${puzzle.rows * 100}%;background-position:${x}% ${y}%`,
+            onclick: () => tap(slot),
+          });
+        }),
+      );
+      if (focus >= 0 && keyboard) (grid.children[focus] as HTMLElement).focus();
+    };
+    const tap = (slot: number) => {
+      play('click');
+      if (picked < 0) picked = slot;
+      else {
+        [order[picked], order[slot]] = [order[slot], order[picked]];
+        picked = -1;
+        if (order.every((v, i) => v === i)) return solve(puzzle);
+      }
+      draw(slot);
+    };
+    message.textContent = '';
+    puzzleBox.replaceChildren(...head, grid, h('p', { class: 'puzzle-hint' }, t('puzzle.swap')), message, leave);
+    draw(0);
+  }
+
+  /** Text cards to put in order with the arrows, then confirm. */
+  function showOrder(puzzle: Extract<Puzzle, { kind: 'order' }>, head: HTMLElement[], message: HTMLElement, leave: HTMLElement) {
+    const order = shuffled(puzzle.cards.length, puzzle.id.length + puzzle.cards.length);
+    const list = h('ol', { class: 'cards' });
+    const draw = (focus?: [number, 'up' | 'down']) => {
+      list.replaceChildren(
+        ...order.map((card, row) =>
+          h(
+            'li',
+            { class: 'card-row' },
+            h('p', {}, gt(game, puzzle.cards[card])),
+            h('button', { class: 'key', type: 'button', 'data-move': 'up', disabled: row === 0, 'aria-label': t('puzzle.up'), onclick: () => move(row, -1) }, '▲'),
+            h('button', { class: 'key', type: 'button', 'data-move': 'down', disabled: row === order.length - 1, 'aria-label': t('puzzle.down'), onclick: () => move(row, 1) }, '▼'),
+          ),
+        ),
+      );
+      if (focus && keyboard) {
+        const row = list.children[focus[0]];
+        (row.querySelector<HTMLButtonElement>(`[data-move="${focus[1]}"]:not(:disabled)`) ?? row.querySelector<HTMLButtonElement>('button:not(:disabled)'))?.focus();
+      }
+    };
+    const move = (row: number, by: number) => {
+      play('click');
+      [order[row], order[row + by]] = [order[row + by], order[row]];
+      draw([row + by, by < 0 ? 'up' : 'down']);
+    };
+    const ok = h('button', { class: 'key key-ok', type: 'button', onclick: () => (order.every((v, i) => v === i) ? solve(puzzle) : wrong(puzzle)) }, t('puzzle.enter'));
+    puzzleBox.replaceChildren(...head, list, ok, message, leave);
+    draw();
+    if (keyboard) list.querySelector<HTMLElement>('button:not(:disabled)')?.focus();
+  }
+
   function drawCode() {
     const cells = puzzleBox.querySelector('.code');
-    if (!cells || !activePuzzle) return;
+    if (!cells || activePuzzle?.kind !== 'code') return;
     cells.textContent = typed.padEnd(activePuzzle.answer.length, '–').split('').join(' ');
   }
 
   function press(what: string) {
     const puzzle = activePuzzle;
-    if (mode !== 'puzzle' || !puzzle) return;
+    if (mode !== 'puzzle' || puzzle?.kind !== 'code') return;
     if (what === 'back') typed = typed.slice(0, -1);
     else if (what === 'enter') {
       if (typed.length < puzzle.answer.length) return;
-      if (typed === puzzle.answer) {
-        state.solved.push(puzzle.id);
-        state.queue.shift();
-        state.queue.unshift(...structuredClone(puzzle.solved));
-        activePuzzle = null;
-        return pump();
-      }
+      if (typed === puzzle.answer) return solve(puzzle);
       typed = '';
-      state.clock += puzzle.penalty;
-      play('wrong');
-      puzzleBox.classList.remove('shake');
-      void puzzleBox.offsetWidth;
-      puzzleBox.classList.add('shake');
-      puzzleBox.querySelector('.puzzle-msg')!.textContent = t('puzzle.wrong', { n: puzzle.penalty });
-      drawClock();
+      wrong(puzzle);
     } else if (typed.length < puzzle.answer.length) {
       typed += what;
       play('click');
@@ -376,6 +476,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     const stats = tally(game, state);
     const stoppedAt = formatClock(state.clock).slice(0, 5);
     setMode('end');
+    sprite.hidden = true;
     clearSave(game.id);
     if (!progress.endings.includes(kind)) progress.endings.push(kind);
     saveProgress(game.id, { endings: progress.endings, seen: [...seen] });
@@ -521,7 +622,6 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       const side = e.key === 'ArrowLeft' ? 'left' : e.key === 'ArrowRight' ? 'right' : null;
       const exit = side && scene().exits.find((x) => x.side === side);
       if (exit) run([{ go: exit.to }]);
-      else if (e.key.toLowerCase() === 'h') scan();
     }
   };
   const onPointer = () => (keyboard = false);
@@ -543,7 +643,13 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     state.clock += dt * game.clock.scale;
     drawClock();
     if (missedDeadline(game, state)) return finish('gameover');
-    if (state.clock >= game.clock.end) return finish(verdict(game, state));
+    if (state.clock >= game.clock.end) {
+      if (!game.nights) return finish(verdict(game, state));
+      // Time is up: the night closes itself, whatever was open.
+      activePuzzle = null;
+      state.queue = [...structuredClone(game.nights.forced), { sleep: true }];
+      return pump();
+    }
     if ((sinceSave += dt) > 5) {
       sinceSave = 0;
       save();
@@ -557,9 +663,9 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     clearInterval(ticker);
     clearTimeout(lineTimer);
     clearTimeout(toastTimer);
-    clearTimeout(scanTimer);
     typing?.cancel();
     stopBed();
+    useSounds(null);
     document.removeEventListener('keydown', onKey);
     document.removeEventListener('pointerdown', onPointer);
   };

@@ -12,7 +12,7 @@
 ## Tapes
 | No | Folder | Title | State |
 |---|---|---|---|
-| 01 | `games/my-room` | My Room / ห้องของฉัน | Engine test sample only, built without the design step. Not a real tape: the user will restart it from the questions in `systems/new-game.md` |
+| 01 | `games/my-room` | My Room / ห้องของฉัน | Built from the user's answers: 3 nights, 6 scenes, 7 items, 5 puzzles. 8 event pictures. All sound is cut from Gemini recordings |
 
 ## Scripts
 | Command | Job |

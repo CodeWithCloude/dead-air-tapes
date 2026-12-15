@@ -10,6 +10,10 @@ Web anthology of short analog-horror games (visual novel + point and click). One
 ## Rules for every tape
 - One folder per game: `games/<id>/` with `CLAUDE.md`, `game.ts`, `text.ts`, `assets/`. The engine (`src/engine/`) is shared; never copy it into a game.
 - **Ask before building a new tape.** Run the questions in `systems/new-game.md`, write the answers to `games/<id>/CLAUDE.md`, and only then write `game.ts`. No exceptions: no sample, demo or drafted story either. Design with the user first, build second.
+- Never give characters Thai names on your own, and always ask where the story takes place (country, place) as part of the questions.
+- The player is a visual novel: anime character sprite in front of the scene, name plate and text box. No video-recording look in the player (no scan lines, grain, vignette or PLAY/REC overlay).
+- Story text reads like a novelist wrote it: natural spoken Thai, concrete detail, uneven rhythm. No AI-sounding or translated phrasing, no stock horror adjectives, no tidy three-part lists.
+- Never highlight items: no glow, outline, sparkle or marker on things the player can pick up.
 - Story and solution come from the user's StoryFlow board (MCP `storyflow`, see `.mcp.json`). Read the board; do not invent plot the board already decides.
 - Art and audio are made with GeminiBridge (MCP `gemini`). On an error or no image, press ↻ up to 3 times in the same chat before opening a new one.
 - Core loop is fixed: collect items, solve puzzles to move on, beat the clock.

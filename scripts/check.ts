@@ -3,12 +3,13 @@
 // 2. Structure: scenes, items, puzzles and hotspot boxes are valid.
 // 3. Reachability: walks every state of each game and proves that good, normal,
 //    bad and game over can all be reached, and every key item can be picked up.
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { join, resolve } from 'node:path';
-import { applyInstant, keyItems, newState, pickRule, test, verdict, visibleHotspots } from '../src/engine/core';
+import { applyInstant, keyItems, newState, pickRule, sleep, test, verdict, visibleHotspots } from '../src/engine/core';
 import type { Cond, Game, Row, State, Step } from '../src/engine/types';
 
+const root = resolve(import.meta.dirname, '..');
 const errors: string[] = [];
 const fail = (where: string, message: string) => errors.push(`${where}: ${message}`);
 
@@ -30,6 +31,7 @@ function stepsOf(game: Game): Step[] {
     }
   };
   walk(game.intro);
+  if (game.nights) [game.nights.forced, ...game.nights.wake].forEach(walk);
   game.scenes.forEach((s) => s.hotspots.forEach((h) => h.rules.forEach((r) => walk(r.do))));
   game.puzzles.forEach((p) => walk(p.solved));
   return out;
@@ -60,6 +62,9 @@ function checkStructure(game: Game) {
   const puzzleIds = new Set(game.puzzles.map((p) => p.id));
   const flagsSet = new Set(steps.flatMap((s) => ('set' in s ? [s.set] : [])));
 
+  const files = [game.cover, ...game.scenes.flatMap((s) => [s.art, ...s.hotspots.map((h) => h.art ?? [])].flat()), ...Object.values(game.cast ?? {}).flat(), ...(game.audio?.bed ?? []).map((b) => b[0]), ...Object.values(game.audio?.sfx ?? {}).map((b) => b[0])];
+  if (game.nights && game.nights.wake.length !== game.nights.count - 1) fail(where, 'nights.wake needs one opening for each night after the first');
+
   if (!sceneIds.has(game.start)) fail(where, `start scene "${game.start}" does not exist`);
   if (game.clock.end <= game.clock.start) fail(where, 'clock ends before it starts');
   if (!keyItems(game).length) fail(where, 'no key items');
@@ -68,7 +73,9 @@ function checkStructure(game: Game) {
   for (const item of game.items) used.add(item.name).add(item.desc);
   for (const puzzle of game.puzzles) {
     used.add(puzzle.name).add(puzzle.prompt);
-    if (!/^\d+$/.test(puzzle.answer)) fail(where, `puzzle "${puzzle.id}" answer must be digits`);
+    if (puzzle.kind === 'code' && !/^\d+$/.test(puzzle.answer)) fail(where, `puzzle "${puzzle.id}" answer must be digits`);
+    if (puzzle.kind === 'order') puzzle.cards.forEach((id) => used.add(id));
+    if (puzzle.kind === 'pieces') files.push(puzzle.art);
   }
   for (const d of game.deadlines) {
     used.add(d.notice);
@@ -89,6 +96,7 @@ function checkStructure(game: Game) {
   }
 
   for (const step of steps) {
+    if ('cg' in step && step.cg) files.push(step.cg);
     if ('say' in step) {
       used.add(step.say);
       if (step.who) used.add(step.who);
@@ -101,9 +109,12 @@ function checkStructure(game: Game) {
 
   for (const atom of condsOf(game).flatMap(atoms)) {
     const [kind, id] = atom.split(':');
-    const known = kind === 'item' ? itemIds.has(id) : kind === 'flag' ? flagsSet.has(id) : kind === 'solved' ? puzzleIds.has(id) : false;
+    const nightOk = kind === 'night' && Number(id) >= 1 && Number(id) <= (game.nights?.count ?? 0);
+    const known = kind === 'item' ? itemIds.has(id) : kind === 'flag' ? flagsSet.has(id) : kind === 'solved' ? puzzleIds.has(id) : nightOk;
     if (!known) fail(where, `condition "${atom}" refers to nothing that exists`);
   }
+
+  for (const file of new Set(files)) if (!existsSync(join(root, 'games', game.id, 'assets', file))) fail(where, `asset "${file}" is missing`);
 
   for (const id of used) if (!game.text[id]) fail(where, `text "${id}" is used but not in the table`);
   for (const id of Object.keys(game.text)) if (!used.has(id)) fail(where, `text "${id}" is never used`);
@@ -125,6 +136,12 @@ function settle(game: Game, start: State): { rest: State[]; ends: Set<string> } 
         branched = true;
         break;
       }
+      if ('sleep' in step) {
+        if (sleep(game, s)) continue;
+        ends.add('gameover');
+        branched = true;
+        break;
+      }
       if ('choice' in step) {
         for (const option of step.choice) todo.push({ ...structuredClone(s), queue: [...structuredClone(option.then), ...structuredClone(s.queue)] });
         branched = true;
@@ -143,7 +160,7 @@ function settle(game: Game, start: State): { rest: State[]; ends: Set<string> } 
   return { rest, ends };
 }
 
-const keyOf = (s: State) => [s.scene, [...s.items].sort(), [...s.flags].sort(), [...s.solved].sort()].join('|');
+const keyOf = (s: State) => [s.night, s.scene, [...s.items].sort(), [...s.flags].sort(), [...s.solved].sort()].join('|');
 
 function checkReach(game: Game) {
   const where = game.id;
@@ -168,12 +185,15 @@ function checkReach(game: Game) {
       ...visibleHotspots(game, s).map((spot) => pickRule(spot, s)),
       ...game.scenes.find((x) => x.id === s.scene)!.exits.map((exit): Step[] => [{ go: exit.to }]),
     ];
+    if (game.nights) moves.push([{ sleep: true }]); // the clock running out
     for (const steps of moves) admit(settle(game, { ...structuredClone(s), queue: steps }));
   }
 
   // Running out the clock is an ending too: it is judged like going to bed.
   const states = [...seen.values()];
-  for (const s of states) if (game.deadlines.every((d) => test(d.unless, s))) ends.add(verdict(game, s));
+  if (!game.nights) for (const s of states) if (game.deadlines.every((d) => test(d.unless, s))) ends.add(verdict(game, s));
+  if (game.nights && !ends.has('gameover')) fail(where, 'the game over ending cannot be reached');
+  if (!game.nights && !game.deadlines.length) fail(where, 'no deadline and no nights, so game over cannot happen');
 
   for (const kind of ['good', 'normal', 'bad']) if (!ends.has(kind)) fail(where, `the ${kind} ending cannot be reached`);
   for (const d of game.deadlines) {
@@ -185,7 +205,6 @@ function checkReach(game: Game) {
   return seen.size;
 }
 
-const root = resolve(import.meta.dirname, '..');
 const { ui } = await import('../src/i18n');
 checkTable('ui', ui);
 

@@ -1,9 +1,10 @@
 // Pure rules of play: no DOM, no storage. The player and the check script share this.
-import type { Cond, EndingId, Game, Hotspot, State, Step } from './types';
+import type { Cond, EndingId, Game, Hotspot, Scene, State, Step } from './types';
 
 export function newState(game: Game): State {
   return {
     rev: game.rev,
+    night: 1,
     scene: game.start,
     items: [],
     flags: [],
@@ -24,6 +25,7 @@ export function test(cond: Cond | undefined, s: State): boolean {
     if (kind === 'item') return s.items.includes(id);
     if (kind === 'flag') return s.flags.includes(id);
     if (kind === 'solved') return s.solved.includes(id);
+    if (kind === 'night') return s.night === Number(id);
     throw new Error(`Unknown condition "${cond}"`);
   }
   if ('not' in cond) return !test(cond.not, s);
@@ -55,7 +57,44 @@ export function applyInstant(step: Step, s: State): boolean {
     s.scene = step.go;
     return true;
   }
+  if ('cg' in step) {
+    s.cg = step.cg;
+    return true;
+  }
   return 'sfx' in step;
+}
+
+/** Moves to the next night. False when there is none left (the caller ends the game). */
+export function sleep(game: Game, s: State): boolean {
+  const n = game.nights;
+  if (!n || s.night >= n.count) return false;
+  s.night += 1;
+  s.clock = game.clock.start;
+  s.scene = game.start;
+  s.warned = [];
+  s.cg = null;
+  s.queue = structuredClone(n.wake[s.night - 2] ?? []);
+  return true;
+}
+
+export function sceneArt(scene: Scene, s: State): string {
+  return byNight(scene.art, s);
+}
+
+/** Picks the picture for this night from one file or a per-night list. */
+export const byNight = (art: string | string[], s: State) => (typeof art === 'string' ? art : art[Math.min(s.night, art.length) - 1]);
+
+/** A fixed shuffle of 0..n-1 that is never already in order. */
+export function shuffled(n: number, seed: number): number[] {
+  const out = Array.from({ length: n }, (_, i) => i);
+  let x = seed * 2654435761 + 12345;
+  for (let i = n - 1; i > 0; i--) {
+    x = (x * 1103515245 + 12345) & 0x7fffffff;
+    const j = x % (i + 1);
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  if (out.every((v, i) => v === i)) out.push(out.shift()!);
+  return out;
 }
 
 export const keyItems = (game: Game) => game.items.filter((i) => i.key);
@@ -71,7 +110,7 @@ export function tally(game: Game, s: State) {
  * good   = every puzzle solved and every key item found
  * normal = one of the two
  * bad    = neither
- * (gameover is not judged here: it comes from a missed deadline.)
+ * (gameover is not judged here: it comes from a missed deadline or the last night running out.)
  */
 export function verdict(game: Game, s: State): Exclude<EndingId, 'gameover'> {
   const t = tally(game, s);

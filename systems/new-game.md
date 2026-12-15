@@ -5,9 +5,9 @@ Ask the user these before writing anything, and save the answers in `games/<id>/
 
 1. **Theme**: what kind of fear (being watched, the wrong house, a broadcast, a missing person)?
 2. **Characters**: who is the player, who else appears, who or what is the threat?
-3. **Setting**: where and when (year, place, how many rooms)?
+3. **Setting**: which country and place, when (year), how many rooms? Ask for names too: never pick Thai names yourself.
 4. **Story shape**: opening, the twist, and one sentence for each of the four endings.
-5. **Art**: camera type (camcorder, CCTV, photo), palette, how real or drawn, references.
+5. **Art**: drawing style for backgrounds and for the character sprites, palette, references.
 6. **Sound**: room tone, key cues, any voice.
 7. **Items**: how many key items, and which one is a tool (light, key).
 8. **Puzzles**: how many, and where each clue is found.
@@ -38,12 +38,16 @@ games/<id>/
 - `id` equals the folder name. Give the next free `tapeNo`.
 - Hotspot `at` is `[x, y, width, height]` in percent of the 4:3 picture.
 - Every hotspot ends with a rule without `if`.
+- Several nights: `nights` plus `night:<n>` conditions; a `sleep` step ends a night. Puzzle kinds: `code`, `pieces`, `order`.
 - Bump `rev` when ids change after release.
 
 ## 4. Art and sound (GeminiBridge)
-- Scene pictures 4:3 (1600x1200), cover 3:4 (900x1200). Dark, low saturation; the player adds scan lines, grain and the flashlight itself, so do not bake those in.
+- Scene pictures 4:3 (1600x1200), cover 3:4 (900x1200), with no characters in them. The player adds no video effects.
+- Character sprites: anime visual-novel style, knees up, drawn on flat pure green, then cut out to a transparent `.webp` about 1100px tall. One per mood or night; list them in `cast` (shown while they talk) and as a hotspot's `art` (standing in the scene).
 - Keep clickable objects readable in silhouette, then measure their boxes for `at`.
 - Save as `.webp` in `assets/` and point `art` / `cover` at the file names.
+- Event pictures: 4:3 close-ups for the finds that matter, saved as `cg-<name>.webp` and shown with a `{ cg }` step. Keep numbers and dates out of them; Gemini draws them wrong.
+- Sound: ask Gemini to "create music" as a "sound pack" (about 1 minute each): one music loop, one ambience, one pack per kind of cue (voice, interface clicks). Save the track from the page's `<video>` source through the signed-in page (CDP port 9333), cut with `ffmpeg` to `.ogg`, and list the files in `audio` with a volume each.
 
 ## 5. Finish
 `npm run check`, play every ending once in both languages, add the tape to the table in `systems/INDEX.md`.
