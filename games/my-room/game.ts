@@ -20,7 +20,7 @@ const medicine: Step = {
 
 const game: Game = {
   id: 'my-room',
-  rev: 2,
+  rev: 3,
   tapeNo: 1,
   minutes: 45,
   title: 'title',
@@ -42,14 +42,9 @@ const game: Game = {
   },
   cast: { 'who.girl': ['girl-1.webp', 'girl-2.webp', 'girl-3.webp'] },
   audio: {
-    bed: [
-      ['night.ogg', 0.16],
-      ['music.ogg', 0.2],
-    ],
+    bed: [['night.ogg', 0.3]],
     sfx: {
       knock: ['knock.ogg', 0.8],
-      sting: ['sting.ogg', 0.55],
-      chime: ['chime.ogg', 0.45],
       click: ['click.ogg', 0.35],
       lock: ['lock.ogg', 0.6],
       pick: ['pick.ogg', 0.6],
@@ -137,8 +132,8 @@ const game: Game = {
                 ...she('g2.2'),
                 {
                   choice: [
-                    { text: 'g2.askWhose', then: [...she('g2.whose.1'), ...say('g2.whose.2')] },
-                    { text: 'g2.askTurn', then: [...say('g2.turn.1'), ...she('g2.turn.2')] },
+                    { text: 'g2.askWhose', then: [...she('g2.whose.1', 'g2.whose.2'), ...say('g2.whose.3')] },
+                    { text: 'g2.askTurn', then: [...she('g2.turn.1', 'g2.turn.2'), ...say('g2.turn.3')] },
                   ],
                 },
               ],
@@ -154,15 +149,15 @@ const game: Game = {
           rules: [
             {
               do: [
-                { sfx: 'sting' },
                 ...say('g3.1'),
-                ...she('g3.2'),
+                ...she('g3.2', 'g3.3'),
                 {
                   choice: [
-                    { text: 'g3.askFace', then: [...she('g3.face.1'), ...say('g3.face.2')] },
-                    { text: 'g3.askRoom', then: [...she('g3.room.1', 'g3.room.2')] },
+                    { text: 'g3.askFace', then: she('g3.face.1', 'g3.face.2', 'g3.face.3') },
+                    { text: 'g3.askRoom', then: [...she('g3.room.1', 'g3.room.2'), ...say('g3.room.3')] },
                   ],
                 },
+                ...she('g3.end.1', 'g3.end.2'),
               ],
             },
           ],
@@ -192,6 +187,7 @@ const game: Game = {
         },
         { id: 'coat', name: 'hs.coat', at: [65, 27, 12, 36], rules: [{ if: 'solved:clippings', do: say('coat.known') }, { do: say('coat.look') }] },
         { id: 'shoes', name: 'hs.shoes', at: [63, 65, 13, 17], rules: look('shoes.look') },
+        { id: 'stairs', name: 'hs.stairs', at: [78, 66, 15, 32], rules: [{ if: 'night:3', do: say('stairs.n3') }, { if: 'night:2', do: say('stairs.n2') }, { do: say('stairs.n1') }] },
       ],
     },
     {
@@ -270,7 +266,7 @@ const game: Game = {
       art: 'bath.webp',
       exits: [{ to: 'hall', side: 'left' }],
       hotspots: [
-        { id: 'tub', name: 'hs.tub', at: [2, 66, 37, 32], rules: look('tub.look') },
+        { id: 'tub', name: 'hs.tub', at: [2, 66, 37, 32], rules: look('tub.look', 'tub.n3') },
         {
           id: 'cabinet',
           name: 'hs.cabinet',
@@ -307,7 +303,7 @@ const game: Game = {
           id: 'sfuton',
           name: 'hs.sfuton',
           at: [26, 70, 44, 17.5],
-          rules: [{ do: [...say('sf.1'), cg('rabbit'), ...say('sf.2'), { sfx: 'chime' }, ...say('sf.3'), { cg: null }, ...she('sf.4'), ...say('sf.5'), { end: true }] }],
+          rules: [{ do: [...say('sf.1', 'sf.2', 'sf.3'), cg('rabbit'), ...say('sf.4'), { cg: null }, ...she('sf.5', 'sf.6'), ...say('sf.7'), { end: true }] }],
         },
       ],
     },
@@ -359,7 +355,7 @@ const game: Game = {
       kind: 'code',
       answer: '0830',
       penalty: 60,
-      solved: [{ sfx: 'lock' }, ...say('store.open.1', 'store.open.2'), { go: 'store' }, { sfx: 'sting' }, ...say('store.in.1', 'store.in.2', 'store.in.3')],
+      solved: [{ sfx: 'lock' }, ...say('store.open.1', 'store.open.2'), { go: 'store' }, ...say('store.in.1', 'store.in.2', 'store.in.3')],
     },
   ],
 

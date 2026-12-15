@@ -163,9 +163,6 @@ function chime(c: AudioContext, freq: number, delay: number, peak = 0.07) {
   tone(c, 'sine', freq * 2.76, freq * 2.74, peak * 0.25, 0.5, delay);
 }
 
-// A lullaby-like phrase with one note that is always a little flat.
-const TUNE = [659, 784, 880, 784, 659, 587, 523, 0, 587, 659, 587, 493, 523, 0, 0, 0];
-
 /** Room tone under the whole tape. Call from a user gesture. */
 export function startBed() {
   const c = ensure();
@@ -191,12 +188,10 @@ export function startBed() {
   hum.connect(humGain).connect(master!);
   hiss.start();
   hum.start();
-  let beat = 0;
+  // Only a wall clock over the hum: no tune. A game brings its own bed if it wants more.
   const music = window.setInterval(() => {
-    const note = TUNE[beat++ % TUNE.length];
-    if (note && ctx?.state === 'running') chime(c, note * (beat % 7 === 3 ? 0.972 : 1) * 0.5, 0, 0.022);
-    if (beat % 4 === 0) burst(c, 1800, 6, 0.012, 0.03); // wall clock
-  }, 1150);
+    if (ctx?.state === 'running') burst(c, 1800, 6, 0.012, 0.03);
+  }, 1000);
   bed = {
     stop() {
       hiss.stop();
