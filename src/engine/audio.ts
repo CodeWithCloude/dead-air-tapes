@@ -151,6 +151,9 @@ export function play(name: Sfx) {
         tone(c, 'sine', 150, 70, 0.35, 0.12, d);
       }
       break;
+    case 'ring': // a desk phone with a real bell, two rings
+      for (const d of [0, 1.7]) for (let i = 0; i < 16; i++) tone(c, 'triangle', i % 2 ? 1170 : 980, i % 2 ? 1165 : 975, 0.09, 0.14, d + i * 0.05);
+      break;
     case 'chime':
       chime(c, 1318, 0);
       chime(c, 1046, 0.35);
@@ -161,6 +164,33 @@ export function play(name: Sfx) {
 function chime(c: AudioContext, freq: number, delay: number, peak = 0.07) {
   tone(c, 'sine', freq, freq * 0.995, peak, 1.6, delay);
   tone(c, 'sine', freq * 2.76, freq * 2.74, peak * 0.25, 0.5, delay);
+}
+
+let talking: AudioBufferSourceNode | null = null;
+let turn = 0;
+
+/** Stops the line being spoken, if any. */
+export function hush() {
+  turn += 1;
+  talking?.stop();
+  talking = null;
+}
+
+/** Speaks one recorded line in place of the last. Resolves when it is over, cut off or cannot play. */
+export async function speak(url: string, volume: number): Promise<void> {
+  hush();
+  const mine = turn;
+  const c = ensure();
+  if (!c) return;
+  try {
+    const buffer = await c.decodeAudioData(await (await fetch(url)).arrayBuffer());
+    if (mine !== turn) return;
+    const src = sample(c, { buffer, volume });
+    talking = src;
+    await new Promise<void>((done) => (src.onended = () => done()));
+  } catch {
+    // no voice: the text is on screen anyway
+  }
 }
 
 /** Room tone under the whole tape. Call from a user gesture. */

@@ -8,7 +8,7 @@
 | Type | Chakra Petch for titles and labels, IBM Plex Sans Thai for reading, VT323 for keypad digits and tape numbers on the shelf |
 | Card | Sleeve (3:4 cover, scan lines) on a paper rental sticker with a red top edge. Four dots = endings found. Hover lifts the tape off the shelf |
 | Picture | Always 4:3, shown clean. Night label and clock are small plain pills in the corners |
-| Character | Anime visual-novel sprite, centred, 86% of the stage height while talking; dimmed during narration. Text box: indigo `rgba(34,30,78,.88)` with a pale pink border and a pink name plate |
+| Character | Anime visual-novel sprite, centred, 86% of the stage height while talking; dimmed during narration. Text box: indigo `rgba(34,30,78,.88)` with a pale pink border and a pink name plate; a game's `theme` can replace these colours |
 | Light | Until the light item is held the picture is slightly dim; afterwards a soft circle follows the pointer |
 | Voice | Plain, short, second person. The horror is in what is noticed, not in adjectives. No jump scares |
 | Motion | Slow and small. Nothing flashes hard. All of it stops under `prefers-reduced-motion` |

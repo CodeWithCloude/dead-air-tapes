@@ -8,7 +8,7 @@ export type TextTable = Record<string, Row>;
 /** "item:<id>" | "flag:<id>" | "solved:<puzzleId>" | "night:<n>", or a combination. */
 export type Cond = string | { not: Cond } | { all: Cond[] } | { any: Cond[] };
 
-export type Sfx = 'click' | 'pick' | 'lock' | 'wrong' | 'static' | 'sting' | 'knock' | 'chime';
+export type Sfx = 'click' | 'pick' | 'lock' | 'wrong' | 'static' | 'sting' | 'knock' | 'chime' | 'ring';
 
 /** One beat of script. Steps are plain JSON so a save can hold the unread remainder. */
 export type Step =
@@ -17,13 +17,20 @@ export type Step =
   | { set: string }
   | { go: string }
   | { puzzle: string }
-  | { choice: { text: string; then: Step[] }[] }
+  /** An option with `if` is only offered while its condition holds. Leave at least one without. */
+  | { choice: Option[] }
   | { sfx: Sfx }
   /** Event picture (CG) over the scene until the script goes quiet; null takes it away early. */
   | { cg: string | null }
   /** Ends the night: the next one starts, or game over on the last night. */
   | { sleep: true }
   | { end: true };
+
+export interface Option {
+  text: string;
+  if?: Cond;
+  then: Step[];
+}
 
 export interface Rule {
   if?: Cond;
@@ -47,6 +54,8 @@ export interface Scene {
   name: string;
   /** File name inside the game's assets folder; a list gives one picture per night. */
   art: string | string[];
+  /** While this holds, the clock stands still in here (a safe room). */
+  still?: Cond;
   hotspots: Hotspot[];
   exits: { to: string; side: 'left' | 'right' }[];
 }
@@ -54,7 +63,8 @@ export interface Scene {
 export interface Item {
   id: string;
   name: string;
-  desc: string;
+  /** Shown when the item is picked in the tray; a list gives one per night. */
+  desc: string | string[];
   /** SVG path data on a 24x24 grid, drawn as a stroke. */
   icon: string;
   /** Counts towards "found everything". */
@@ -65,8 +75,6 @@ interface PuzzleBase {
   id: string;
   name: string;
   prompt: string;
-  /** In-game seconds lost on a wrong try. */
-  penalty: number;
   solved: Step[];
 }
 
@@ -109,14 +117,25 @@ export interface Game {
   /**
    * Several nights on one clock. When the clock ends (or on a `sleep` step) the `forced`
    * lines play and the next night starts with `wake[night - 2]`. The last night ending
-   * that way is game over.
+   * that way is game over. `forced` may be a list of scripts, one per night. `labels` (text ids,
+   * one per night) replace "Night {n}" on screen.
    */
-  nights?: { count: number; forced: Step[]; wake: Step[][] };
+  nights?: { count: number; forced: Step[] | Step[][]; wake: Step[][]; labels?: string[] };
   /** Recorded sound. `bed` files loop under the whole tape; `sfx` replaces the synth cue of that name. `[file, volume]`. */
-  audio?: { bed?: [string, number][]; sfx?: Partial<Record<Sfx, [string, number]>> };
+  audio?: {
+    bed?: [string, number][];
+    sfx?: Partial<Record<Sfx, [string, number]>>;
+    /**
+     * Spoken lines: "who|textId" (or "|textId" for narration and endings) to `[name, volume]`.
+     * The files are `<name>-en.mp3` and `<name>-th.mp3`.
+     */
+    voice?: Record<string, [string, number]>;
+  };
+  /** Text box colours of this tape (any CSS colour); leave out for the default ones. */
+  theme?: { box: string; edge: string; plate: string; ink: string; text: string };
   /** Speaker id (`who`) to the sprite shown while they talk; a list gives one per night. */
   cast?: Record<string, string | string[]>;
-  /** Item that works as a light source; without it scenes stay dim. */
+  /** Item that works as a light source; without it scenes stay dim. A game that names none is fully lit. */
   light?: string;
   items: Item[];
   scenes: Scene[];

@@ -1,7 +1,8 @@
 # Roadmap
 
 1. **Foundation** (done): shelf, back-of-box page, player, save, two languages, check script, one draft tape.
-2. **Tape 01 final** (now): built from the design answers with real art; real sound still to come.
+2. **Tape 01 final**: built from the design answers with real art; real sound still to come.
 3. **Publish**: GitHub Pages build from `dist/`.
-4. **More tapes**: one folder each; add puzzle kinds to the engine only when a story needs one (item combine, dial, sequence).
-5. **Shelf extras** once there are three or more tapes: sort, an endings gallery, a hidden tape unlocked by finishing the others.
+4. **Tape 02 "At the Tone"** (now): playable from start to end with final pictures and voices; published.
+5. **More tapes**: one folder each; add puzzle kinds to the engine only when a story needs one (item combine, dial, sequence).
+6. **Shelf extras** once there are three or more tapes: sort, an endings gallery, a hidden tape unlocked by finishing the others.

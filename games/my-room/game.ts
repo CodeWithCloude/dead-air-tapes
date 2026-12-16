@@ -316,7 +316,6 @@ const game: Game = {
       prompt: 'pz.toybox.p',
       kind: 'code',
       answer: '0903',
-      penalty: 60,
       solved: [{ sfx: 'lock' }, cg('toybox'), ...say('toy.open.1', 'toy.open.2'), { give: 'tape' }, ...say('toy.open.3')],
     },
     {
@@ -327,7 +326,6 @@ const game: Game = {
       art: 'drawing.webp',
       cols: 3,
       rows: 2,
-      penalty: 0,
       solved: [{ cg: 'drawing.webp' }, ...say('draw.1', 'draw.2', 'draw.3', 'draw.4')],
     },
     {
@@ -336,7 +334,6 @@ const game: Game = {
       prompt: 'pz.drawer.p',
       kind: 'code',
       answer: '0712',
-      penalty: 60,
       solved: [{ sfx: 'lock' }, ...say('dr.open.1'), { give: 'clippings' }, ...say('dr.open.2')],
     },
     {
@@ -345,7 +342,6 @@ const game: Game = {
       prompt: 'pz.clippings.p',
       kind: 'order',
       cards: ['clip.1', 'clip.2', 'clip.3', 'clip.4'],
-      penalty: 60,
       solved: [cg('clippings'), ...say('clip.done.1', 'clip.done.2', 'clip.done.3')],
     },
     {
@@ -354,7 +350,6 @@ const game: Game = {
       prompt: 'pz.store.p',
       kind: 'code',
       answer: '0830',
-      penalty: 60,
       solved: [{ sfx: 'lock' }, ...say('store.open.1', 'store.open.2'), { go: 'store' }, ...say('store.in.1', 'store.in.2', 'store.in.3')],
     },
   ],

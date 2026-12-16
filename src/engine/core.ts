@@ -1,5 +1,5 @@
 // Pure rules of play: no DOM, no storage. The player and the check script share this.
-import type { Cond, EndingId, Game, Hotspot, Scene, State, Step } from './types';
+import type { Cond, EndingId, Game, Hotspot, Option, Scene, State, Step } from './types';
 
 export function newState(game: Game): State {
   return {
@@ -41,6 +41,22 @@ export function visibleHotspots(game: Game, s: State): Hotspot[] {
 export function pickRule(h: Hotspot, s: State): Step[] {
   const rule = h.rules.find((r) => test(r.if, s));
   return rule ? structuredClone(rule.do) : [];
+}
+
+/** The options of a choice that are on offer right now. */
+export const openOptions = (options: Option[], s: State) => options.filter((o) => test(o.if, s));
+
+/** True in a room where the clock stands still for now. */
+export function clockStands(game: Game, s: State): boolean {
+  const still = game.scenes.find((x) => x.id === s.scene)?.still;
+  return still !== undefined && test(still, s);
+}
+
+/** The script that plays when a night's clock runs out. */
+export function forcedSteps(game: Game, s: State): Step[] {
+  const forced = game.nights?.forced ?? [];
+  const perNight = Array.isArray(forced[0]);
+  return structuredClone((perNight ? (forced as Step[][])[s.night - 1] : (forced as Step[])) ?? []);
 }
 
 /** Applies a step that needs no input. Returns false for steps the caller must stage. */

@@ -27,11 +27,20 @@
 - State = scene, items, flags, solved puzzles, clock, and `queue` (the unread script).
 - Clicking a hotspot puts the first matching rule's steps on the queue. The player runs the queue until it needs input: a line (`say`), a `choice`, a `puzzle`, or `end`.
 - `queue[0]` is always what is on screen, so the save resumes on the exact line.
-- The clock only runs while exploring or at a keypad. Reading, the pause menu and the log stop it. A wrong code costs `penalty` in-game seconds.
+- The clock only runs while exploring. Reading, choices, puzzles of every kind, the pause menu and the log stop it, and a wrong answer costs no time.
 - With `nights`, the clock running out plays `nights.forced`, then the next night starts at `game.start` with `nights.wake`; on the last night that is game over. `night:<n>` works in any condition, and scene `art`, hotspot `art` and `cast` can list one picture per night.
-- A line whose `who` is in `cast` shows that sprite; narration in between dims it. A hotspot with `art` draws a character in the scene and hides it while the large sprite is up.
+- `nights.forced` can be one script or a list with one per night; `nights.labels` (text ids) replace "Night {n}" on screen. An item's `desc` can also be a list, one per night.
+- A scene's `still` is a condition; while it holds the clock does not run in that room (a safe room).
+- A choice option can carry `if`; it is offered only while that holds. Every choice needs one option without it.
+- A game without a `light` item is fully lit (no pointer light).
+- `audio.voice` maps "who|textId" ("|textId" for narration and endings) to a recording, `<name>-en.mp3` and `<name>-th.mp3`. A new line cuts the last one off; auto-advance and endings wait for it; skip is silent.
+- `theme` gives a game its own text box colours.
+- A line whose `who` is in `cast` shows that sprite (several speaker ids with the same name give one person several poses); narration in between dims it. A hotspot with `art` draws a character in the scene and hides it while the large sprite is up.
 - A `{ cg: file }` step puts an event picture over the scene and hides the hotspots; it stays until the script goes quiet or a `{ cg: null }` step.
 - A deadline whose `unless` is false when the clock reaches `at` gives game over. Going to bed (`end`) or the clock reaching `clock.end` asks `verdict()` for good / normal / bad.
+
+## What `npm run check` walks
+Every state of every game. Flags that only change which lines are read are left out of the state, so a talkative game stays small enough to walk.
 
 ## Reader tools
 Text speed (slow / fast / instant), auto-advance, skip (only lines read before, stored across runs), log of 150 lines. Nothing outlines hotspots (rule: no item highlighting); only keyboard focus draws a box. Keys: Space / Enter next line, Esc pause, arrows change view, digits at a keypad.

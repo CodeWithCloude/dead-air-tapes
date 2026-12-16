@@ -4,8 +4,8 @@ import { h, icon } from '../dom';
 import { asset } from '../games';
 import { gt, lang, setLang, t } from '../i18n';
 import { clearSave, loadProgress, loadSave, prefs, saveProgress, setPref, writeSave, type TextSpeed } from '../prefs';
-import { play, startBed, stopBed, useSounds } from './audio';
-import { applyInstant, byNight, formatClock, keyItems, missedDeadline, newState, pickRule, sceneArt, shuffled, sleep, tally, test, verdict, visibleHotspots } from './core';
+import { hush, play, speak, startBed, stopBed, useSounds } from './audio';
+import { applyInstant, byNight, clockStands, forcedSteps, formatClock, keyItems, missedDeadline, newState, openOptions, pickRule, sceneArt, shuffled, sleep, tally, test, verdict, visibleHotspots } from './core';
 import { type, type Typing } from './typewriter';
 import type { EndingId, Game, Puzzle, State, Step } from './types';
 
@@ -21,6 +21,13 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
 
   const url = ([file, volume]: [string, number]): [string, number] => [asset(game, file), volume];
   useSounds(game.audio ? { bed: (game.audio.bed ?? []).map(url), sfx: Object.fromEntries(Object.entries(game.audio.sfx ?? {}).map(([k, v]) => [k, url(v)])) } : null);
+
+  /** Says a line aloud if the game has it recorded; `key` is "who|textId". */
+  const voice = (key: string): Promise<void> => {
+    const line = game.audio?.voice?.[key];
+    if (!line || skip) return (hush(), Promise.resolve());
+    return speak(asset(game, `${line[0]}-${lang()}.mp3`), line[1]);
+  };
 
   let mode: Mode = 'explore';
   let typing: Typing | null = null;
@@ -88,10 +95,16 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
   const logSheet = h('dialog', { class: 'sheet sheet-log' });
   const el = h('main', { class: 'player' }, deck, stage, tray, menu, logSheet);
   root.replaceChildren(el);
+  if (game.theme) for (const [part, colour] of Object.entries(game.theme)) stage.style.setProperty(`--vn-${part}`, colour);
 
   // ---- drawing -----------------------------------------------------------
   const scene = () => game.scenes.find((s) => s.id === state.scene)!;
   const hasLight = () => !game.light || state.items.includes(game.light);
+  stage.classList.toggle('bright', !game.light);
+  const nightLabel = () => {
+    const own = game.nights?.labels?.[state.night - 1];
+    return own ? gt(game, own) : t('play.night', { n: state.night });
+  };
 
   function setMode(next: Mode) {
     mode = next;
@@ -169,7 +182,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
             type: 'button',
             'aria-label': gt(game, item.name),
             title: gt(game, item.name),
-            onclick: () => (detail.textContent = `${gt(game, item.name)}: ${gt(game, item.desc)}`),
+            onclick: () => (detail.textContent = `${gt(game, item.name)}: ${gt(game, byNight(item.desc, state))}`),
           },
           icon(item.icon),
         ),
@@ -182,11 +195,11 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     else if (detail.textContent === t('play.empty')) detail.textContent = '';
   }
 
-  const clockRuns = () => (mode === 'explore' || mode === 'puzzle') && !menu.open && !logSheet.open;
+  const clockRuns = () => mode === 'explore' && !menu.open && !logSheet.open;
 
   function drawClock() {
     osdClock.textContent = formatClock(state.clock);
-    osdState.textContent = game.nights && mode !== 'end' ? t('play.night', { n: state.night }) : '';
+    osdState.textContent = game.nights && mode !== 'end' ? nightLabel() : '';
     const pending = game.deadlines.find((d) => state.clock >= d.at - d.warn && state.clock < d.at && !test(d.unless, state));
     notice.hidden = !pending || mode === 'end';
     if (pending) {
@@ -220,6 +233,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     clearTimeout(lineTimer);
     typing?.cancel();
     typing = null;
+    hush();
     let step: Step | undefined;
     while ((step = state.queue[0])) {
       if ('say' in step) return showLine(step);
@@ -228,7 +242,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       if ('sleep' in step) {
         if (!sleep(game, state)) return finish('gameover');
         play('static');
-        showToast(t('play.night', { n: state.night }));
+        showToast(nightLabel());
         sprite.hidden = true;
         continue; // the queue is now the next night's opening
       }
@@ -287,10 +301,12 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     who.textContent = speaker;
     who.hidden = !speaker;
     caption.classList.toggle('caption-broadcast', !!step.who);
+    const spoken = voice(entry);
+    const shown = step;
     typing = type(line, text, () => {
       caption.classList.add('ready');
       if (skip) lineTimer = window.setTimeout(advance, 90);
-      else if (auto) lineTimer = window.setTimeout(advance, 1100 + text.length * 55);
+      else if (auto) lineTimer = window.setTimeout(() => void spoken.then(() => auto && state.queue[0] === shown && advance()), 1100 + text.length * 55);
     });
     caption.classList.toggle('ready', typing.done);
     if (skip) typing.finish();
@@ -307,7 +323,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     setSkip(false);
     setMode('choice');
     save();
-    const buttons = step.choice.map((option) =>
+    const buttons = openOptions(step.choice, state).map((option) =>
       h(
         'button',
         {
@@ -361,13 +377,12 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     pump();
   }
 
-  function wrong(puzzle: Puzzle) {
-    state.clock += puzzle.penalty;
+  function wrong() {
     play('wrong');
     puzzleBox.classList.remove('shake');
     void puzzleBox.offsetWidth;
     puzzleBox.classList.add('shake');
-    puzzleBox.querySelector('.puzzle-msg')!.textContent = t('puzzle.wrong', { n: puzzle.penalty });
+    puzzleBox.querySelector('.puzzle-msg')!.textContent = t('puzzle.wrong');
     drawClock();
   }
 
@@ -436,7 +451,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       [order[row], order[row + by]] = [order[row + by], order[row]];
       draw([row + by, by < 0 ? 'up' : 'down']);
     };
-    const ok = h('button', { class: 'key key-ok', type: 'button', onclick: () => (order.every((v, i) => v === i) ? solve(puzzle) : wrong(puzzle)) }, t('puzzle.enter'));
+    const ok = h('button', { class: 'key key-ok', type: 'button', onclick: () => (order.every((v, i) => v === i) ? solve(puzzle) : wrong()) }, t('puzzle.enter'));
     puzzleBox.replaceChildren(...head, list, ok, message, leave);
     draw();
     if (keyboard) list.querySelector<HTMLElement>('button:not(:disabled)')?.focus();
@@ -456,7 +471,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       if (typed.length < puzzle.answer.length) return;
       if (typed === puzzle.answer) return solve(puzzle);
       typed = '';
-      wrong(puzzle);
+      wrong();
     } else if (typed.length < puzzle.answer.length) {
       typed += what;
       play('click');
@@ -509,7 +524,9 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       }
       const p = h('p');
       lines.append(p);
-      typing = type(p, gt(game, data.lines[index++]), () => (lineTimer = window.setTimeout(next, 900)));
+      const id = data.lines[index++];
+      const spoken = voice(`|${id}`);
+      typing = type(p, gt(game, id), () => (lineTimer = window.setTimeout(() => void spoken.then(next), 900)));
     };
     lineTimer = window.setTimeout(next, 1200);
   }
@@ -519,6 +536,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     typing?.cancel();
     clearSave(game.id);
     state = newState(game);
+    hush();
     ending.hidden = true;
     lastHotspot = '';
     detail.textContent = '';
@@ -582,7 +600,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       group(t('play.sound'), [['on', t('play.on')], ['off', t('play.off')]], prefs.sound ? 'on' : 'off', (v) => {
         setPref('sound', v === 'on');
         if (prefs.sound) startBed();
-        else stopBed();
+        else (stopBed(), hush());
       }),
       group(t('site.lang'), [['en', 'English'], ['th', 'ไทย']], lang(), (v) => (save(), setLang(v))),
       h('button', { class: 'btn', type: 'button', onclick: restart }, '◀◀ ', t('play.restart')),
@@ -639,7 +657,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     const now = performance.now();
     const dt = Math.min(1, (now - last) / 1000);
     last = now;
-    if (!clockRuns() || document.hidden) return;
+    if (!clockRuns() || document.hidden || clockStands(game, state)) return;
     state.clock += dt * game.clock.scale;
     drawClock();
     if (missedDeadline(game, state)) return finish('gameover');
@@ -647,7 +665,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       if (!game.nights) return finish(verdict(game, state));
       // Time is up: the night closes itself, whatever was open.
       activePuzzle = null;
-      state.queue = [...structuredClone(game.nights.forced), { sleep: true }];
+      state.queue = [...forcedSteps(game, state), { sleep: true }];
       return pump();
     }
     if ((sinceSave += dt) > 5) {
@@ -664,6 +682,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     clearTimeout(lineTimer);
     clearTimeout(toastTimer);
     typing?.cancel();
+    hush();
     stopBed();
     useSounds(null);
     document.removeEventListener('keydown', onKey);

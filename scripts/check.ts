@@ -6,7 +6,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { join, resolve } from 'node:path';
-import { applyInstant, keyItems, newState, pickRule, sleep, test, verdict, visibleHotspots } from '../src/engine/core';
+import { applyInstant, forcedSteps, keyItems, newState, openOptions, pickRule, sleep, test, verdict, visibleHotspots } from '../src/engine/core';
 import type { Cond, Game, Row, State, Step } from '../src/engine/types';
 
 const root = resolve(import.meta.dirname, '..');
@@ -22,6 +22,12 @@ function checkTable(where: string, table: Record<string, Row>) {
   }
 }
 
+/** `nights.forced` is one script for every night, or a list with one per night. */
+function forcedOf(game: Game): Step[][] {
+  const forced = game.nights?.forced ?? [];
+  return Array.isArray(forced[0]) ? (forced as Step[][]) : [forced as Step[]];
+}
+
 function stepsOf(game: Game): Step[] {
   const out: Step[] = [];
   const walk = (steps: Step[]) => {
@@ -31,7 +37,7 @@ function stepsOf(game: Game): Step[] {
     }
   };
   walk(game.intro);
-  if (game.nights) [game.nights.forced, ...game.nights.wake].forEach(walk);
+  if (game.nights) [...forcedOf(game), ...game.nights.wake].forEach(walk);
   game.scenes.forEach((s) => s.hotspots.forEach((h) => h.rules.forEach((r) => walk(r.do))));
   game.puzzles.forEach((p) => walk(p.solved));
   return out;
@@ -39,11 +45,14 @@ function stepsOf(game: Game): Step[] {
 
 function condsOf(game: Game): Cond[] {
   const out: Cond[] = game.deadlines.map((d) => d.unless);
-  for (const scene of game.scenes)
+  for (const scene of game.scenes) {
+    if (scene.still) out.push(scene.still);
     for (const spot of scene.hotspots) {
       if (spot.show) out.push(spot.show);
       for (const rule of spot.rules) if (rule.if) out.push(rule.if);
     }
+  }
+  for (const step of stepsOf(game)) if ('choice' in step) for (const option of step.choice) if (option.if) out.push(option.if);
   return out;
 }
 
@@ -65,12 +74,24 @@ function checkStructure(game: Game) {
   const files = [game.cover, ...game.scenes.flatMap((s) => [s.art, ...s.hotspots.map((h) => h.art ?? [])].flat()), ...Object.values(game.cast ?? {}).flat(), ...(game.audio?.bed ?? []).map((b) => b[0]), ...Object.values(game.audio?.sfx ?? {}).map((b) => b[0])];
   if (game.nights && game.nights.wake.length !== game.nights.count - 1) fail(where, 'nights.wake needs one opening for each night after the first');
 
+  if (game.nights && forcedOf(game).length > 1 && forcedOf(game).length !== game.nights.count) fail(where, 'nights.forced as a list needs one script per night');
+  if (game.nights?.labels) {
+    if (game.nights.labels.length !== game.nights.count) fail(where, 'nights.labels needs one label per night');
+    game.nights.labels.forEach((id) => used.add(id));
+  }
+
+  for (const [key, [name]] of Object.entries(game.audio?.voice ?? {})) {
+    files.push(`${name}-en.mp3`, `${name}-th.mp3`);
+    const spoken = steps.some((s) => 'say' in s && `${s.who ?? ''}|${s.say}` === key) || Object.values(game.endings).some((e) => e.lines.some((id) => `|${id}` === key));
+    if (!spoken) fail(where, `voice "${key}" belongs to no line`);
+  }
+
   if (!sceneIds.has(game.start)) fail(where, `start scene "${game.start}" does not exist`);
   if (game.clock.end <= game.clock.start) fail(where, 'clock ends before it starts');
   if (!keyItems(game).length) fail(where, 'no key items');
   if (!game.puzzles.length) fail(where, 'no puzzles');
 
-  for (const item of game.items) used.add(item.name).add(item.desc);
+  for (const item of game.items) [item.name, item.desc].flat().forEach((id) => used.add(id));
   for (const puzzle of game.puzzles) {
     used.add(puzzle.name).add(puzzle.prompt);
     if (puzzle.kind === 'code' && !/^\d+$/.test(puzzle.answer)) fail(where, `puzzle "${puzzle.id}" answer must be digits`);
@@ -101,7 +122,10 @@ function checkStructure(game: Game) {
       used.add(step.say);
       if (step.who) used.add(step.who);
     }
-    if ('choice' in step) step.choice.forEach((c) => used.add(c.text));
+    if ('choice' in step) {
+      step.choice.forEach((c) => used.add(c.text));
+      if (step.choice.every((c) => c.if)) fail(where, `choice "${step.choice[0]?.text}" needs an option without "if"`);
+    }
     if ('give' in step && !itemIds.has(step.give)) fail(where, `gives missing item "${step.give}"`);
     if ('go' in step && !sceneIds.has(step.go)) fail(where, `goes to missing scene "${step.go}"`);
     if ('puzzle' in step && !puzzleIds.has(step.puzzle)) fail(where, `opens missing puzzle "${step.puzzle}"`);
@@ -143,7 +167,7 @@ function settle(game: Game, start: State): { rest: State[]; ends: Set<string> } 
         break;
       }
       if ('choice' in step) {
-        for (const option of step.choice) todo.push({ ...structuredClone(s), queue: [...structuredClone(option.then), ...structuredClone(s.queue)] });
+        for (const option of openOptions(step.choice, s)) todo.push({ ...structuredClone(s), queue: [...structuredClone(option.then), ...structuredClone(s.queue)] });
         branched = true;
         break;
       }
@@ -160,17 +184,52 @@ function settle(game: Game, start: State): { rest: State[]; ends: Set<string> } 
   return { rest, ends };
 }
 
-const keyOf = (s: State) => [s.night, s.scene, [...s.items].sort(), [...s.flags].sort(), [...s.solved].sort()].join('|');
+/**
+ * Flags that can change what is possible, not only which lines are read. Two states that differ
+ * in any other flag are the same for the walk, which keeps a talkative game small enough to walk.
+ */
+function flagsThatMatter(game: Game): Set<string> {
+  const matter = new Set<string>();
+  const flagsIn = (conds: (Cond | undefined)[]) => conds.flatMap((c) => (c === undefined ? [] : atoms(c))).filter((a) => a.startsWith('flag:')).map((a) => a.slice(5));
+  for (let before = -1; before !== matter.size; ) {
+    before = matter.size;
+    /** What a script does, with lines, pictures, sounds and idle flags left out. */
+    const effect = (steps: Step[]): string =>
+      JSON.stringify(
+        steps.flatMap((step): unknown[] => {
+          if ('say' in step || 'sfx' in step || 'cg' in step) return [];
+          if ('set' in step) return matter.has(step.set) ? [step] : [];
+          if (!('choice' in step)) return [step];
+          const effects = new Set(step.choice.map((o) => effect(o.then)));
+          if (effects.size === 1) return [...effects][0] === '[]' ? [] : [[...effects]];
+          flagsIn(step.choice.map((o) => o.if)).forEach((f) => matter.add(f));
+          return [[...effects]];
+        }),
+      );
+    for (const scene of game.scenes)
+      for (const spot of scene.hotspots) {
+        const effects = new Set(spot.rules.map((r) => effect(r.do)));
+        if (effects.size > 1) flagsIn(spot.rules.map((r) => r.if)).forEach((f) => matter.add(f));
+        if (effects.size > 1 || !effects.has('[]')) flagsIn([spot.show]).forEach((f) => matter.add(f));
+      }
+    [game.intro, ...forcedOf(game), ...(game.nights?.wake ?? []), ...game.puzzles.map((p) => p.solved)].forEach(effect);
+    flagsIn(game.deadlines.map((d) => d.unless)).forEach((f) => matter.add(f));
+  }
+  return matter;
+}
+
+const keyOf = (s: State, matter: Set<string>) => [s.night, s.scene, [...s.items].sort(), s.flags.filter((f) => matter.has(f)).sort(), [...s.solved].sort()].join('|');
 
 function checkReach(game: Game) {
   const where = game.id;
   const ends = new Set<string>();
+  const matter = flagsThatMatter(game);
   const seen = new Map<string, State>();
   const frontier: State[] = [];
   const admit = (result: ReturnType<typeof settle>) => {
     result.ends.forEach((e) => ends.add(e));
     for (const s of result.rest) {
-      const key = keyOf(s);
+      const key = keyOf(s, matter);
       if (seen.has(key)) continue;
       seen.set(key, s);
       frontier.push(s);
@@ -185,7 +244,7 @@ function checkReach(game: Game) {
       ...visibleHotspots(game, s).map((spot) => pickRule(spot, s)),
       ...game.scenes.find((x) => x.id === s.scene)!.exits.map((exit): Step[] => [{ go: exit.to }]),
     ];
-    if (game.nights) moves.push([{ sleep: true }]); // the clock running out
+    if (game.nights) moves.push([...forcedSteps(game, s), { sleep: true }]); // the clock running out
     for (const steps of moves) admit(settle(game, { ...structuredClone(s), queue: steps }));
   }
 

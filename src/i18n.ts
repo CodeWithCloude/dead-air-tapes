@@ -88,7 +88,7 @@ export const ui = {
   'puzzle.swap': { en: 'Pick two pieces to swap them.', th: 'เลือกสองชิ้นเพื่อสลับที่กัน' },
   'puzzle.up': { en: 'Move up', th: 'เลื่อนขึ้น' },
   'puzzle.down': { en: 'Move down', th: 'เลื่อนลง' },
-  'puzzle.wrong': { en: 'Wrong. {n} seconds lost.', th: 'ผิด เสียเวลา {n} วินาที' },
+  'puzzle.wrong': { en: 'That is not it. Try again.', th: 'ไม่ใช่ ลองใหม่อีกที' },
 } satisfies TextTable;
 
 export type UiKey = keyof typeof ui;

@@ -79,6 +79,12 @@ body[data-page='play'] {
   user-select: none;
   --mx: 50%;
   --my: 45%;
+  /* Text box colours; a game's `theme` overrides them. */
+  --vn-box: rgba(34, 30, 78, 0.9);
+  --vn-edge: #f3d9e4;
+  --vn-plate: #f6b9cf;
+  --vn-ink: #2a1e4a;
+  --vn-text: #fdf9f2;
 }
 
 .stage[data-mode='say'] {
@@ -109,6 +115,11 @@ body[data-page='play'] {
 
 .stage.lit .dark {
   background: radial-gradient(circle at var(--mx) var(--my), transparent 0 16%, rgba(8, 10, 24, 0.22) 34%, rgba(8, 10, 24, 0.4) 60%);
+}
+
+/* A game without a light item is lit throughout. */
+.stage.bright .dark {
+  background: none;
 }
 
 .hotspot {
@@ -273,8 +284,8 @@ body[data-page='play'] {
   bottom: 3%;
   min-height: 25%;
   padding: 2.6cqw 3.2cqw 3.2cqw;
-  background: rgba(34, 30, 78, 0.88);
-  border: 0.35cqw solid #f3d9e4;
+  background: var(--vn-box);
+  border: 0.35cqw solid var(--vn-edge);
   border-radius: 2cqw;
 }
 
@@ -284,17 +295,17 @@ body[data-page='play'] {
   left: 2.4cqw;
   bottom: calc(100% - 0.6cqw);
   padding: 0.35em 1.1em;
-  background: #f6b9cf;
-  border: 0.35cqw solid #f3d9e4;
+  background: var(--vn-plate);
+  border: 0.35cqw solid var(--vn-edge);
   border-radius: 1.4cqw 1.4cqw 0 0;
   font: 700 clamp(14px, 2.5cqw, 22px) / 1.1 var(--f-display);
-  color: #2a1e4a;
+  color: var(--vn-ink);
 }
 
 .caption-text {
   font-size: clamp(15px, 2.45cqw, 22px);
   line-height: 1.6;
-  color: #fdf9f2;
+  color: var(--vn-text);
 }
 
 .tw-hidden {
@@ -327,17 +338,17 @@ body[data-page='play'] {
 .choice {
   min-height: 44px;
   padding: 1.6cqw 2.4cqw;
-  border: 0.3cqw solid #f3d9e4;
+  border: 0.3cqw solid var(--vn-edge);
   border-radius: 1.4cqw;
-  background: rgba(34, 30, 78, 0.92);
+  background: var(--vn-box);
   font-size: clamp(15px, 2.4cqw, 21px);
   text-align: left;
 }
 
 .choice:hover,
 .choice:focus-visible {
-  background: #f6b9cf;
-  color: #2a1e4a;
+  background: var(--vn-plate);
+  color: var(--vn-ink);
 }
 
 /* ---- keypad puzzle ---- */
@@ -687,6 +698,9 @@ button.slot:hover {
   }
 
   .ending {
+    /* In the flow, so the picture grows with the text and the buttons stay in view. */
+    position: relative;
+    min-height: inherit;
     justify-content: flex-start;
     padding: 3.5rem 1.25rem 1.5rem;
     gap: 0.6rem;
