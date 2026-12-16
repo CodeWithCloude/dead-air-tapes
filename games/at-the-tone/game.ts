@@ -100,7 +100,7 @@ const boothCall = (ask: string): Step[] => [
 ];
 
 const door: Step = { cg: 'cg-door.webp' };
-const firstKnock: Step[] = [door, { sfx: 'knock' }, ...say('knock.1'), ...outside('knock.2'), ...say('knock.3'), ...himCup('knock.4'), ...say('knock.5'), { set: 'knocked' }];
+const firstKnock: Step[] = [door, { sfx: 'knock' }, ...say('knock.1'), ...outside('knock.2'), ...say('knock.3'), ...himCup('knock.4'), ...say('knock.5', 'knock.6'), { set: 'knocked' }];
 const nextKnock: Step[] = [door, { sfx: 'knock' }, ...say('knock.again')];
 const standBetween: Step[] = [
   ...say('knock.between'),
@@ -127,6 +127,7 @@ const game: Game = {
     ...say('in.1'),
     ...him('in.2'),
     ...say('in.3'),
+    ...him('in.3b', 'in.3c'),
     ...himCup('in.4'),
     ...say('in.5'),
     ...line('line.100'),
@@ -412,7 +413,7 @@ const game: Game = {
           id: 'log',
           name: 'hs.log',
           at: [3.5, 66.5, 14, 7.5],
-          rules: [{ if: no('item:log'), do: [...say('log.1'), { give: 'log' }, ...say('log.2'), { set: 'walked' }] }, { do: say('log.after') }],
+          rules: [{ if: no('item:log'), do: [...say('log.1'), { give: 'log' }, ...say('log.2', 'log.3', 'log.4'), { set: 'walked' }] }, { do: say('log.after') }],
         },
         { id: 'headsets', name: 'hs.headsets', at: [21, 36, 35.5, 12], rules: look('headsets.look') },
         { id: 'sign', name: 'hs.sign', at: [58.5, 35.5, 10.5, 18], rules: look('sign.look') },
@@ -482,7 +483,7 @@ const game: Game = {
       prompt: 'pz.calls.p',
       kind: 'order',
       cards: ['card.c1', 'card.c2', 'card.c3', 'card.c4'],
-      solved: [...say('calls.1', 'calls.2'), ...line('calls.3'), ...say('calls.4'), { give: 'calls' }],
+      solved: [...say('calls.1', 'calls.2'), ...line('calls.3'), ...say('calls.4', 'calls.5', 'calls.6'), { give: 'calls' }],
     },
     {
       id: 'booth',

@@ -9,8 +9,8 @@ export const text: TextTable = {
   title: { en: 'At the Tone', th: 'เมื่อสิ้นเสียงสัญญาณ' },
   tagline: { en: 'The night one o\'clock comes twice, and the time lady stays on the line.', th: 'คืนที่ตีหนึ่งมีสองรอบ กับผู้หญิงบอกเวลาที่ไม่ยอมวางสาย' },
   synopsis: {
-    en: 'A small American town, October 1986. You work nights at the telephone exchange, and tonight the clocks go back, so the hour after one will happen twice. There is not much to the job. You walk the rooms, pick up when somebody rings, and sit over coffee with the man you have worked beside for six years. But people have been writing in since January to say that the woman who tells the time has started making conversation, and that she gets better at it every month.',
-    th: 'เมืองเล็กๆ ในอเมริกา เดือนตุลาคม ปี 1986 คุณเป็นช่างกะดึกอยู่ที่ชุมสายโทรศัพท์ และคืนนี้เป็นคืนที่ต้องหมุนนาฬิกากลับ ชั่วโมงตีหนึ่งเลยมีอยู่สองรอบ งานไม่ได้มีอะไรมาก แค่เดินดูห้องให้ครบ รับโทรศัพท์ถ้ามีคนโทรมา แล้วก็นั่งกินกาแฟกับพี่ที่ทำงานด้วยกันมาหกปี แต่ตั้งแต่ต้นปีมีคนเขียนมาร้องเรียนเรื่อยๆ ว่าผู้หญิงในสายบอกเวลาเริ่มชวนคุย แล้วก็คุยเก่งขึ้นทุกเดือน',
+    en: 'A small American town, October 1986. You work nights at the telephone exchange, and tonight the whole country puts its clocks back for the winter. At two they go back to one, so the hour after one will happen twice. There is not much to the job. You walk the rooms, pick up when somebody rings, and sit over coffee with the man you have worked beside for six years. But people have been writing in since January to say that the woman who tells the time has started making conversation, and that she gets better at it every month.',
+    th: 'เมืองเล็กๆ ในอเมริกา เดือนตุลาคม ปี 1986 คุณเป็นช่างกะดึกอยู่ที่ชุมสายโทรศัพท์ และคืนนี้เป็นคืนที่ทั้งประเทศปรับเวลาเข้าหน้าหนาว พอถึงตีสองต้องหมุนนาฬิกากลับไปเป็นตีหนึ่งใหม่ ชั่วโมงตีหนึ่งเลยมีอยู่สองรอบ งานไม่ได้มีอะไรมาก แค่เดินดูห้องให้ครบ รับโทรศัพท์ถ้ามีคนโทรมา แล้วก็นั่งกินกาแฟกับพี่ที่ทำงานด้วยกันมาหกปี แต่ตั้งแต่ต้นปีมีคนเขียนมาร้องเรียนเรื่อยๆ ว่าผู้หญิงในสายบอกเวลาเริ่มชวนคุย แล้วก็คุยเก่งขึ้นทุกเดือน',
   },
   notes: {
     en: 'Something that imitates people, loss of a spouse, a missing person, loneliness. No blood and no jump scares.',
@@ -45,7 +45,7 @@ export const text: TextTable = {
   'item.photo.d1': { en: 'She is in the front row with a microphone in her lap, looking into the camera like everybody else.', th: 'เธอนั่งอยู่แถวหน้าและถือไมค์ไว้บนตัก มองกล้องเหมือนคนอื่นๆ ในรูป' },
   'item.photo.d2': { en: 'She is in the front row with a microphone in her lap, looking past the camera, towards the break room.', th: 'เธอนั่งอยู่แถวหน้าและถือไมค์ไว้บนตัก มองเลยกล้องไปทางห้องพัก' },
   'item.log': { en: 'Duty book', th: 'สมุดเวร' },
-  'item.log.d': { en: 'On the last page she wrote that there was one sentence left, and that she would go in and do it in the second one o\'clock, when nobody would ring.', th: 'หน้าสุดท้ายเธอเขียนไว้ว่าเหลืออีกประโยคเดียวก็จะครบ เดี๋ยวจะเข้าไปอัดตอนตีหนึ่งรอบสอง เพราะเวลานั้นคงไม่มีใครโทรมากวน' },
+  'item.log.d': { en: 'On the last page she wrote that there was one sentence left, and that she would go in and do it in the second one o\'clock, when nobody would ring. In the morning her coat and bag were still there, and nobody ever found her.', th: 'หน้าสุดท้ายเธอเขียนไว้ว่าเหลืออีกประโยคเดียวก็จะครบ เดี๋ยวจะเข้าไปอัดตอนตีหนึ่งรอบสอง เพราะเวลานั้นคงไม่มีใครโทรมากวน เช้าวันนั้นเสื้อกับกระเป๋าของเธอยังอยู่ แต่ไม่มีใครเจอตัวเธออีก' },
   'item.calls': { en: 'Tape of the calls', th: 'เทปสายลูกค้า' },
   'item.calls.d': { en: 'Four calls in the order they came. Play them through without stopping and you can hear it learning to talk.', th: 'สี่สายเรียงตามวันที่โทรเข้ามา ถ้าฟังต่อกันรวดเดียวจะได้ยินว่ามันพูดคล่องขึ้นเรื่อยๆ' },
   'item.reel': { en: 'Her reel', th: 'ม้วนของเธอ' },
@@ -62,6 +62,14 @@ export const text: TextTable = {
   'in.3': {
     en: 'The supervisor had taped a note to the cupboard, and it was meant for me, saying not to forget to put the clock back at two. I forgot last year, and half the town turned up to church an hour early. He has not let me live it down since.',
     th: 'บนตู้มีกระดาษที่หัวหน้าเขียนแปะไว้ให้ผมโดยเฉพาะ ว่าตีสองอย่าลืมหมุนนาฬิกากลับ ปีที่แล้วผมลืม คนครึ่งเมืองเลยไปโบสถ์เร็วไปหนึ่งชั่วโมง พี่เขายังเอามาล้อจนถึงวันนี้',
+  },
+  'in.3b': {
+    en: "Every year, end of October, the whole country puts its clocks back an hour. It gets light so late in the winter, see. Saves folk getting up for work in the pitch dark.",
+    th: "ปลายตุลาทีไรเขาก็ให้ทั้งประเทศหมุนนาฬิกากลับชั่วโมงหนึ่ง หน้าหนาวมันสว่างช้า จะได้ไม่ต้องลุกมาทำงานกันมืดๆ",
+  },
+  'in.3c': {
+    en: "So it gets to two, and back it goes to one o'clock again. Everybody home in bed gets an hour for nothing, and you and me get to sit through one o'clock twice.",
+    th: "พอตีสองปุ๊บก็ถอยไปเป็นตีหนึ่งใหม่ คนที่นอนอยู่บ้านก็ได้กำไรไปชั่วโมงหนึ่ง มีแต่เราสองคนนี่แหละที่ต้องมานั่งเฝ้าตีหนึ่งกันสองรอบ",
   },
   'in.4': { en: 'The minister\'s been on the phone already, you know. Wants to hear from you what time he should unlock the church.', th: 'บาทหลวงโทรมาถามแล้วนะ ว่าปีนี้จะให้เปิดโบสถ์กี่โมงดี ให้เอ็งเป็นคนบอก' },
   'in.5': {
@@ -395,6 +403,14 @@ export const text: TextTable = {
     en: 'The voice was mine. The machine had put it down as nine o\'clock this evening, and at nine o\'clock this evening I was at home in bed, and had never taken any such call.',
     th: 'เสียงนั้นเป็นเสียงผมเอง เครื่องลงเวลาไว้ว่าสามทุ่มของคืนนี้ ซึ่งตอนสามทุ่มผมยังนอนอยู่ที่บ้าน และไม่เคยรับสายนี้เลย',
   },
+  'calls.5': {
+    en: "I wound it back and listened to the woman again. What the company puts out on that line is a tape somebody recorded in 1967. It ought to be able to give the time and nothing else, and it had no business asking anyone whether they had eaten.",
+    th: "ผมกรอเทปกลับไปฟังเสียงผู้หญิงอีกรอบ เสียงที่บริษัทใช้อยู่เป็นเทปที่อัดไว้ตั้งแต่ปี 67 มันควรจะบอกได้แค่เวลา ไม่น่าจะถามใครได้ว่ากินข้าวหรือยัง",
+  },
+  'calls.6': {
+    en: "I do not think the woman who made that tape has been on the line for a long time. Something had taken her voice to use and learned to talk from the people who rang in, one after another, until by now it could do mine as well.",
+    th: "ผู้หญิงที่อัดเสียงไว้คงไม่ได้อยู่ในสายนี้มาตั้งนานแล้ว มีอะไรสักอย่างเอาเสียงของเธอไปใช้ แล้วก็หัดพูดจากคนที่โทรเข้ามาทีละคน จนตอนนี้มันพูดเป็นเสียงผมได้ด้วย",
+  },
   'hs.scribble': { en: 'writing on the cabinet', th: 'รอยปากกาข้างตู้' },
   'scribble.look': {
     en: 'One of the men before me has written on the side of the cabinet that it is just the last four figures of the time line\'s number, so that people would stop asking him. He did not think to write down the number.',
@@ -514,6 +530,14 @@ export const text: TextTable = {
     en: 'The last page is from the night the clocks went back in 1967. She writes that there is one sentence to go, and she will do it in the second one o\'clock, since nobody is likely to ring and bother her then.',
     th: 'หน้าสุดท้ายเป็นคืนที่ปรับนาฬิกาเมื่อปี 67 เธอเขียนว่าเหลืออีกประโยคเดียวก็จะอัดครบ เดี๋ยวจะเข้าไปอัดตอนตีหนึ่งรอบสอง เพราะเวลานั้นคงไม่มีใครโทรมากวน',
   },
+  'log.3': {
+    en: "Under that the writing changes to the morning supervisor's. He put down at six o'clock that her coat and bag were still hanging in the break room, that he had been all over the building and could not find her, and that the watchman had not seen anybody leave.",
+    th: "ใต้บรรทัดนั้นเป็นลายมือของหัวหน้ากะเช้า เขาลงไว้ตอนหกโมงว่าเสื้อกับกระเป๋าของเธอยังแขวนอยู่ในห้องพัก แต่เดินหาทั้งตึกแล้วไม่เจอตัว ถามยามก็บอกว่าไม่เห็นใครเดินออกไป",
+  },
+  'log.4': {
+    en: "I turned over a good many more pages. At first somebody asks every day whether there has been any news of her, and then, the month after, there is only a note to say that they need not find anyone else to do the recording, because the time line was still talking away as usual.",
+    th: "ผมพลิกดูต่ออีกหลายหน้า ช่วงแรกยังมีคนเขียนถามกันทุกวันว่าได้ข่าวเธอบ้างหรือยัง จนเดือนต่อมามีคนลงไว้แค่ว่าไม่ต้องหาใครมาอัดเสียงแทนแล้ว เพราะสายบอกเวลาก็ยังพูดของมันได้ตามปกติ",
+  },
   'log.after': { en: 'There was a clean square in the dust where the book had been.', th: 'บนโต๊ะเหลือแต่รอยสี่เหลี่ยมที่ไม่มีฝุ่นจับ ตรงที่สมุดเวรเคยวางอยู่' },
   'hs.panel': { en: 'the switchboard', th: 'แผงต่อสาย' },
   'panel.h1': {
@@ -584,6 +608,10 @@ export const text: TextTable = {
   'knock.3': { en: 'I had started towards him when he came out of the break room with his coffee in his hand and stopped just behind me.', th: 'ผมกำลังจะเดินเข้าไปหา ตอนที่พี่เขาเดินถือแก้วกาแฟออกมาจากห้องพักแล้วมาหยุดอยู่ข้างหลังผม' },
   'knock.4': { en: 'Don\'t open it. That isn\'t me.', th: 'อย่าเปิดนะ คนนั้นไม่ใช่พี่' },
   'knock.5': { en: 'He said it quietly, and he sounded worried for me, the way he does whenever he warns me about something, and I had stopped walking before I knew it.', th: 'แกพูดเบาๆ น้ำเสียงเป็นห่วงเหมือนทุกครั้งที่แกเตือนผม จนผมหยุดเดินไปเองโดยไม่ทันคิด' },
+  'knock.6': {
+    en: "It was only then that it came to me that all night long, whenever he had spoken, the woman on the line had gone quiet. I had not heard the two of them talk at the same time, not once, and I still wanted it to be nothing more than chance.",
+    th: "ตอนนั้นเองผมถึงนึกขึ้นได้ว่าทั้งคืนที่ผ่านมา พี่เขาพูดขึ้นมาเมื่อไหร่ผู้หญิงในสายก็จะเงียบ ผมไม่เคยได้ยินสองคนนี้พูดพร้อมกันเลยสักครั้ง แต่ผมก็ยังอยากให้มันเป็นแค่เรื่องบังเอิญ",
+  },
   'knock.again': { en: 'The shape was still there behind the glass. He had given up complaining by now and only knocked, slower than before, like somebody getting tired.', th: 'เงาหลังกระจกยังอยู่ตรงนั้น แกเลิกบ่นไปแล้ว ได้แต่เคาะช้าลงกว่าเมื่อกี้ เหมือนคนเริ่มจะหมดแรง' },
   'knock.nokey': { en: 'I could not have opened it if I had wanted to. I did not have the key, and the only place I could think to look was the key cabinet in the break room.', th: 'แต่ต่อให้อยากเปิดก็ยังเปิดไม่ได้อยู่ดี เพราะผมไม่มีกุญแจ ที่ที่พอจะนึกออกก็มีแต่ตู้กุญแจในห้องพัก' },
   'knock.between': { en: 'So there I was between the two of them, with the key to the front door in my hand.', th: 'ผมเลยยืนอยู่ตรงกลางระหว่างพี่เขาทั้งสองคน โดยมีกุญแจประตูหน้าอยู่ในมือ' },

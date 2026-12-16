@@ -54,5 +54,7 @@ Two hours, 15 real minutes each, on the engine's `nights`. Break room clock stan
 - `walked` (looked at something) opens the sit-down with him, then the old man's call: `warned` / `chance`, paid off at the break room phone in hour two.
 - Script in the booth: the real one phones, `call`. From then he stands in every room; knocking at the front door. Door needs the key; walking to it calls the ending.
 
+- Told outright since the user found it unclear: why the clocks go back (co-worker, intro), that the 1967 operator vanished (duty book), that the voice stopped being hers (after the calls), and that he and the line never talk at once (first knock). What the thing is stays unsaid.
+
 ## Endings
 Good "The Correct Time", normal "Please Hang Up", bad "At the Tone", game over "The Extra Hour". Having every item implies every puzzle, so normal is always "all puzzles, an item missed".
