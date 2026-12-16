@@ -4,7 +4,7 @@ import { h, icon } from '../dom';
 import { asset } from '../games';
 import { gt, lang, setLang, t } from '../i18n';
 import { clearSave, loadProgress, loadSave, prefs, saveProgress, setPref, writeSave, type TextSpeed } from '../prefs';
-import { hush, play, speak, startBed, stopBed, useSounds } from './audio';
+import { hush, play, setBedLevel, setMusic, speak, startBed, stopBed, useSounds } from './audio';
 import { applyInstant, byNight, clockStands, forcedSteps, formatClock, keyItems, missedDeadline, newState, openOptions, pickRule, sceneArt, shuffled, sleep, tally, test, verdict, visibleHotspots } from './core';
 import { type, type Typing } from './typewriter';
 import type { EndingId, Game, Puzzle, State, Step } from './types';
@@ -127,6 +127,8 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     }
     const src = asset(game, sceneArt(sc, state));
     if (art.getAttribute('src') !== src) art.src = src;
+    setMusic(sc.music ? asset(game, byNight(sc.music, state)) : null, game.audio?.music);
+    setBedLevel(sc.bed ?? 1);
     stage.classList.toggle('lit', hasLight());
     osdPlace.textContent = gt(game, sc.name);
     const buttons = visibleHotspots(game, state).map((spot) => {
@@ -683,6 +685,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     clearTimeout(toastTimer);
     typing?.cancel();
     hush();
+    setMusic(null);
     stopBed();
     useSounds(null);
     document.removeEventListener('keydown', onKey);

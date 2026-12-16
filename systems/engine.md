@@ -34,6 +34,7 @@
 - A choice option can carry `if`; it is offered only while that holds. Every choice needs one option without it.
 - A game without a `light` item is fully lit (no pointer light).
 - `audio.voice` maps "who|textId" ("|textId" for narration and endings) to a recording, `<name>-en.mp3` and `<name>-th.mp3`. A new line cuts the last one off; auto-advance and endings wait for it; skip is silent.
+- A scene's `music` (one file, or one per night) loops over the bed while that room is on screen; walking into another room fades it over. `audio.music` sets the volume, a scene's `bed` (0 to 1) how much of the bed is heard there.
 - `theme` gives a game its own text box colours.
 - A line whose `who` is in `cast` shows that sprite (several speaker ids with the same name give one person several poses); narration in between dims it. A hotspot with `art` draws a character in the scene and hides it while the large sprite is up.
 - A `{ cg: file }` step puts an event picture over the scene and hides the hotspots; it stays until the script goes quiet or a `{ cg: null }` step.

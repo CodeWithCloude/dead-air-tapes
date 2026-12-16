@@ -8,4 +8,4 @@
 - [ ] Play My Room start to finish on a real phone
 - [ ] Large art or audio later: keep files as webp / ogg; see "Hosting" in `systems/engine.md`
 - [ ] At the Tone: user play-through and feedback on story, pictures and puzzles
-- [ ] At the Tone: user to listen to `v-mixed` and `v-me` (Thai men are the female voice pitched down) and `relays.ogg`
+- [ ] At the Tone: user to listen to the Thai time lady (`v-one-th`, a man's voice reshaped) and the room music in both hours

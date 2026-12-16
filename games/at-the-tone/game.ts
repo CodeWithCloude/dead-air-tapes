@@ -155,16 +155,17 @@ const game: Game = {
     'who.himSide': ['him-side-1.webp', 'him-side-2.webp'],
   },
   audio: {
-    bed: [['relays.ogg', 0.5]],
+    bed: [['relays.ogg', 0.45]],
+    music: 0.6,
     // Only what comes down the wire is spoken; the beep is part of the recording.
     voice: {
-      'who.line|line.100': ['v-one', 0.9],
-      'who.line|jack.2': ['v-minutes', 0.9],
-      'who.line|jack.h2b': ['v-still', 0.9],
-      'who.line|testphone.h2b': ['v-mixed', 0.9],
-      'who.line|calls.3': ['v-me', 0.9],
-      'who.caller|un.2': ['v-again', 0.9],
-      '|end.good.2': ['v-last', 0.9],
+      'who.line|line.100': ['v-one', 1.6],
+      'who.line|jack.2': ['v-minutes', 1.6],
+      'who.line|jack.h2b': ['v-still', 1.6],
+      'who.line|testphone.h2b': ['v-mixed', 1.6],
+      'who.line|calls.3': ['v-me', 1.6],
+      'who.caller|un.2': ['v-again', 1.6],
+      '|end.good.2': ['v-last', 1.6],
     },
   },
   theme: { box: 'rgba(13, 8, 14, 0.9)', edge: '#9a5a2c', plate: '#c27836', ink: '#1a0c08', text: '#f2e2c6' },
@@ -184,6 +185,7 @@ const game: Game = {
       id: 'break',
       name: 'scene.break',
       art: ['break-1.webp', 'break-2.webp'],
+      music: ['m-break-1.ogg', 'm-break-2.ogg'],
       still: hour1, // the first hour he keeps the clock off you in here
       exits: [{ to: 'hall', side: 'right' }],
       hotspots: [
@@ -257,6 +259,7 @@ const game: Game = {
       id: 'hall',
       name: 'scene.hall',
       art: ['hall-1.webp', 'hall-2.webp'],
+      music: ['m-hall-1.ogg', 'm-hall-2.ogg'],
       exits: [
         { to: 'break', side: 'left' },
         { to: 'switch', side: 'right' },
@@ -308,6 +311,7 @@ const game: Game = {
       id: 'switch',
       name: 'scene.switch',
       art: ['switch-1.webp', 'switch-2.webp'],
+      music: ['m-switch-1.ogg', 'm-switch-2.ogg'],
       exits: [
         { to: 'hall', side: 'left' },
         { to: 'clock', side: 'right' },
@@ -338,6 +342,7 @@ const game: Game = {
       id: 'clock',
       name: 'scene.clock',
       art: ['clock-1.webp', 'clock-2.webp'],
+      music: ['m-clock-1.ogg', 'm-clock-2.ogg'],
       exits: [
         { to: 'switch', side: 'left' },
         { to: 'board', side: 'right' },
@@ -388,6 +393,7 @@ const game: Game = {
       id: 'board',
       name: 'scene.board',
       art: ['board-1.webp', 'board-2.webp'],
+      music: ['m-board-1.ogg', 'm-board-2.ogg'],
       exits: [{ to: 'clock', side: 'left' }],
       hotspots: [
         { id: 'panel', name: 'hs.panel', at: [9.5, 48, 47.5, 20], rules: look('panel.h1', 'panel.h2') },
@@ -416,6 +422,8 @@ const game: Game = {
       id: 'booth',
       name: 'scene.booth',
       art: 'booth-2.webp', // only ever seen in the second hour
+      music: 'm-booth-2.ogg',
+      bed: 0, // the padding keeps the relays out
       exits: [{ to: 'board', side: 'left' }],
       hotspots: [
         {

@@ -71,7 +71,7 @@ function checkStructure(game: Game) {
   const puzzleIds = new Set(game.puzzles.map((p) => p.id));
   const flagsSet = new Set(steps.flatMap((s) => ('set' in s ? [s.set] : [])));
 
-  const files = [game.cover, ...game.scenes.flatMap((s) => [s.art, ...s.hotspots.map((h) => h.art ?? [])].flat()), ...Object.values(game.cast ?? {}).flat(), ...(game.audio?.bed ?? []).map((b) => b[0]), ...Object.values(game.audio?.sfx ?? {}).map((b) => b[0])];
+  const files = [game.cover, ...game.scenes.flatMap((s) => [s.art, s.music ?? [], ...s.hotspots.map((h) => h.art ?? [])].flat()), ...Object.values(game.cast ?? {}).flat(), ...(game.audio?.bed ?? []).map((b) => b[0]), ...Object.values(game.audio?.sfx ?? {}).map((b) => b[0])];
   if (game.nights && game.nights.wake.length !== game.nights.count - 1) fail(where, 'nights.wake needs one opening for each night after the first');
 
   if (game.nights && forcedOf(game).length > 1 && forcedOf(game).length !== game.nights.count) fail(where, 'nights.forced as a list needs one script per night');

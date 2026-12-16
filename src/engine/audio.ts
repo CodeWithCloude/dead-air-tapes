@@ -48,13 +48,13 @@ async function load() {
   }
 }
 
-function sample(c: AudioContext, s: Sample, loop = false): AudioBufferSourceNode {
+function sample(c: AudioContext, s: Sample, loop = false, to: AudioNode = master!): AudioBufferSourceNode {
   const src = c.createBufferSource();
   src.buffer = s.buffer;
   src.loop = loop;
   const g = c.createGain();
   g.gain.value = s.volume;
-  src.connect(g).connect(master!);
+  src.connect(g).connect(to);
   src.start();
   return src;
 }
@@ -193,13 +193,74 @@ export async function speak(url: string, volume: number): Promise<void> {
   }
 }
 
+const FADE = 1.8;
+let bedLevel = 1;
+let bedGain: GainNode | null = null;
+
+/** How much of the recorded bed is heard in the room on screen. */
+export function setBedLevel(level: number) {
+  if (level === bedLevel) return;
+  bedLevel = level;
+  if (bedGain && ctx) bedGain.gain.setTargetAtTime(level, ctx.currentTime, 0.4);
+}
+
+let wanted: { url: string; volume: number } | null = null;
+let music: { url: string; src: AudioBufferSourceNode; gain: GainNode } | null = null;
+
+/** Music of the room on screen; fades over from the last one. Null for a room without any. */
+export function setMusic(url: string | null, volume = 0.5) {
+  if (url === (wanted?.url ?? null)) return;
+  wanted = url ? { url, volume } : null;
+  if (bed) void playMusic();
+}
+
+function dropMusic(fade: number) {
+  if (!music || !ctx) return;
+  const { src, gain } = music;
+  music = null;
+  const now = ctx.currentTime;
+  gain.gain.cancelScheduledValues(now);
+  gain.gain.setValueAtTime(gain.gain.value, now);
+  gain.gain.linearRampToValueAtTime(0, now + fade);
+  src.stop(now + fade + 0.05);
+}
+
+async function playMusic() {
+  const next = wanted;
+  const c = ensure();
+  if (!c || music?.url === next?.url) return;
+  if (!next) return dropMusic(FADE);
+  let buffer: AudioBuffer;
+  try {
+    buffer = await c.decodeAudioData(await (await fetch(next.url)).arrayBuffer());
+  } catch {
+    return dropMusic(FADE); // no music in this room: the room tone carries on
+  }
+  if (wanted !== next || !bed) return; // the player has walked on
+  dropMusic(FADE);
+  const src = c.createBufferSource();
+  src.buffer = buffer;
+  src.loop = true;
+  const gain = c.createGain();
+  gain.gain.setValueAtTime(0, c.currentTime);
+  gain.gain.linearRampToValueAtTime(next.volume, c.currentTime + FADE);
+  src.connect(gain).connect(master!);
+  src.start();
+  music = { url: next.url, src, gain };
+}
+
 /** Room tone under the whole tape. Call from a user gesture. */
 export function startBed() {
   const c = ensure();
   if (!c || bed) return;
+  queueMicrotask(() => void playMusic()); // once the bed is in place
   if (pack && !beds.length && !Object.keys(cues).length) void load();
   if (beds.length) {
-    const loops = beds.map((s) => sample(c, s, true));
+    const gain = c.createGain();
+    gain.gain.value = bedLevel;
+    gain.connect(master!);
+    bedGain = gain;
+    const loops = beds.map((s) => sample(c, s, true, gain));
     bed = { stop: () => loops.forEach((l) => l.stop()) };
     return;
   }
@@ -232,6 +293,7 @@ export function startBed() {
 }
 
 export function stopBed() {
+  dropMusic(0.3);
   bed?.stop();
   bed = null;
 }

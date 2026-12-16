@@ -54,6 +54,10 @@ export interface Scene {
   name: string;
   /** File name inside the game's assets folder; a list gives one picture per night. */
   art: string | string[];
+  /** Looping music of this room; a list gives one per night. Rooms fade into each other. */
+  music?: string | string[];
+  /** How much of `audio.bed` is heard in here, 0 to 1 (default 1), e.g. 0 in a soundproof room. */
+  bed?: number;
   /** While this holds, the clock stands still in here (a safe room). */
   still?: Cond;
   hotspots: Hotspot[];
@@ -124,6 +128,8 @@ export interface Game {
   /** Recorded sound. `bed` files loop under the whole tape; `sfx` replaces the synth cue of that name. `[file, volume]`. */
   audio?: {
     bed?: [string, number][];
+    /** Volume of the rooms' `music` (default 0.5). */
+    music?: number;
     sfx?: Partial<Record<Sfx, [string, number]>>;
     /**
      * Spoken lines: "who|textId" (or "|textId" for narration and endings) to `[name, volume]`.
