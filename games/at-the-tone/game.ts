@@ -54,6 +54,8 @@ const follow = (room: string, box: Hotspot['at'], art: string, show: Cond = 'fla
   rules: [{ do: [...say(`late.${room}`), ...himCup('him.open'), menu2] }],
 });
 
+const locker: Rule[] = [{ if: no('item:handset'), do: [...say('locker.find'), { give: 'handset' }] }, { do: say('locker.after') }];
+
 // ---- the big beats ---------------------------------------------------------
 const sitDown: Step[] = [
   ...say('sit.1'),
@@ -195,7 +197,8 @@ const game: Game = {
           id: 'locker',
           name: 'hs.locker',
           at: [17, 26, 16, 54],
-          rules: [{ if: no('item:handset'), do: [...say('locker.find'), { give: 'handset' }] }, { do: say('locker.after') }],
+          show: no('flag:call'),
+          rules: locker,
         },
         {
           id: 'keybox',
@@ -252,6 +255,8 @@ const game: Game = {
           ],
         },
         follow('break', [9.5, 22, 24, 76], 'late-break.webp'),
+        // He stands in front of the lockers now; what shows past him still opens.
+        { id: 'lockerlate', name: 'hs.locker', at: [28, 26, 6, 52], show: 'flag:call', rules: locker },
         { id: 'cups', name: 'hs.cups', at: [40, 59, 21, 5.5], rules: look('cups.h1', 'cups.h2') },
       ],
     },
@@ -270,7 +275,13 @@ const game: Game = {
           name: 'hs.door',
           at: [42, 27, 16, 52],
           show: no('flag:call'),
-          rules: look('door.h1', 'door.h2'),
+          rules: [
+            { if: hour1, do: say('door.h1') },
+            // Nothing happens out here until the booth: say where he has not been.
+            { if: 'solved:booth', do: say('door.h2', 'door.script') },
+            { if: 'item:key', do: say('door.h2', 'door.booth') },
+            { do: say('door.h2') },
+          ],
         },
         {
           id: 'doorlate',

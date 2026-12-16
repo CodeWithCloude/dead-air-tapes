@@ -263,6 +263,14 @@ export const text: TextTable = {
     en: 'There was nothing behind the frosted glass but the lights in the parking lot, blurred into balls, and still I stood and looked at it for longer than I needed to.',
     th: 'หลังกระจกฝ้ามีแต่แสงไฟลานจอดรถเบลอเป็นดวงๆ ไม่มีใครอยู่ตรงนั้น แต่ผมก็ยังยืนมองอยู่นานกว่าที่จำเป็น',
   },
+  'door.booth': {
+    en: 'I had the key now, but nobody to open it for. The one place in the building I had still not been inside was the recording booth, at the far end of the old operator room.',
+    th: 'ตอนนี้ผมมีกุญแจแล้ว แต่ก็ไม่รู้จะเปิดให้ใคร ทั้งตึกเหลืออยู่ที่เดียวที่ผมยังไม่เคยเข้าไปดูข้างใน คือห้องอัดเสียงที่อยู่ลึกสุดของห้องต่อสายเก่า',
+  },
+  'door.script': {
+    en: 'I kept thinking of the script on the desk in the booth, which I had walked away from without reading.',
+    th: 'ผมยังนึกถึงบทที่วางอยู่บนโต๊ะในห้องอัดเสียง เดินออกมาทั้งที่ยังไม่ได้ก้มลงไปอ่านมันดีๆ เลย',
+  },
   'hs.lot': { en: 'the parking lot', th: 'ลานจอดรถ' },
   'lot.h1': {
     en: 'Mine was the only car out there, with the dew starting to settle on the windshield. I did wonder how he had got to work, and then I thought that somebody must have dropped him off.',
