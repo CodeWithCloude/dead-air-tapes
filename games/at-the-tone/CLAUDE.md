@@ -11,8 +11,8 @@ Approved by the user. Source of truth: StoryFlow board `at-the-tone` (hidden tru
 | Never | Him and the line speaking at once; threats, transformations, jump scares, blood; names for anyone; highlighted items |
 | Voice | Flowing narration with joined sentences, as if told aloud. No clipped punch lines |
 | Art | User's choice: photographs pushed into an early-90s game look (low resolution, crushed blacks, burnt orange skin, violet shadows, hard sharpening). Mild in hour one, strong in hour two. All of it is inside the pictures, nothing is added by the player. Every pose of the co-worker is edited from one base photo. Hour two: same poses, eyes very slightly wider apart, smile identical, wearing the player's navy jacket |
-| Music | One Gemini track per room, `m-<room>-1` / `-2`; hour two is the same music slower, lower and leaning in pitch. Booth only `-2`, with the room tone off |
-| Sound | `relays.ogg` room tone (made by script), synth phone bell. What comes down the wire is spoken in both languages (`v-*.mp3`, beep included; user approved publishing the Windows voices, knowing Microsoft's terms on recordings are unclear). Only the line speaks, never him. `v-last` is the only place 1:51 is said |
+| Music | None, by the user's choice. Each room has its own ambience instead, `a-<room>-1` / `-2` (the scene's `music` slot); hour two is the same room slower, lower and duller. Booth only `-2` |
+| Sound | Room sound recorded with Gemini, synth phone bell. What comes down the wire is spoken in both languages (`v-*.mp3`, beep included; user approved publishing the Windows voices, knowing Microsoft's terms on recordings are unclear). Only the line speaks, never him. `v-last` is the only place 1:51 is said |
 | Text box | Near-black with burnt orange edge and name plate (`theme` in `game.ts`) |
 
 ## Pictures
@@ -25,7 +25,7 @@ Approved by the user. Source of truth: StoryFlow board `at-the-tone` (hidden tru
 | `door-late`, `cg-door` | the shape behind the glass |
 | `photo-1`, `her-1,-2` | staff photo (puzzle), close on her each hour |
 
-Source photographs and the scripts (`look.py`, `build_art.py` for pictures; `relays.py` for the room tone; `voices.py`, `tts.ps1` for voices, made with the voices installed in Windows: Zira, David, Mark, and Pattara, who is a man, so the Thai time lady is his voice reshaped; `grab.mjs`, `music.py` for music, from Gemini chat `73fe66e6472f4218`) are kept outside the repo in the planning session's notes folder, `art-sources/`.
+Source photographs and the scripts (`look.py`, `build_art.py` for pictures; `voices.py`, `tts.ps1` for voices, made with the voices installed in Windows: Zira, David, Mark, and Pattara, who is a man, so the Thai time lady is his voice reshaped; `grab.mjs`, `ambience.py` for the room sound, from Gemini chat `73fe66e6472f4218`; it writes notes into most tracks, so check each one's spectrogram) are kept outside the repo in the planning session's notes folder, `art-sources/`.
 
 ## Time
 Two hours, 15 real minutes each, on the engine's `nights`. Break room clock stands still in hour one only (`still`). Hour one ends when time runs out or at the master clock (after the old man's call). Hour two running out = game over.

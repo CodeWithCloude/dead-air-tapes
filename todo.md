@@ -8,6 +8,6 @@
 - [ ] Play My Room start to finish on a real phone
 - [ ] Large art or audio later: keep files as webp / ogg; see "Hosting" in `systems/engine.md`
 - [ ] At the Tone: user play-through and feedback on story, pictures and puzzles
-- [ ] At the Tone: user to listen to the Thai time lady (`v-one-th`, a man's voice reshaped) and the room music in both hours
+- [ ] At the Tone: user to listen to the Thai time lady (`v-one-th`, a man's voice reshaped) and the room ambience in both hours
 - [ ] The Lift: user play-through and feedback on story, pictures and puzzles
 - [ ] The Lift: user to listen to its voice (Thai and English), the music per floor and the bell
