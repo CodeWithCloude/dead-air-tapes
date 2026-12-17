@@ -11,3 +11,5 @@
 - [ ] At the Tone: user to listen to the Thai time lady (`v-one-th`, a man's voice reshaped)
 - [ ] The Lift: user play-through and feedback on story, pictures and puzzles
 - [ ] The Lift: user to listen to its voice (Thai and English), the music per floor and the bell
+- [ ] GameHouse: user play-through and feedback on story, pictures and puzzles
+- [ ] GameHouse: user to listen to the angel (Thai and English), the tune as it decays, and the made sounds

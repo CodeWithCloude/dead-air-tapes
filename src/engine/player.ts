@@ -5,7 +5,7 @@ import { asset } from '../games';
 import { gt, lang, setLang, t } from '../i18n';
 import { clearSave, loadProgress, loadSave, prefs, saveProgress, setPref, writeSave, type TextSpeed } from '../prefs';
 import { hush, play, setBedLevel, setMusic, speak, startBed, stopBed, useSounds } from './audio';
-import { applyInstant, byNight, clockStands, forcedSteps, formatClock, keyItems, missedDeadline, newState, openOptions, pickRule, rewind, sceneArt, shuffled, sleep, tally, test, verdict, visibleHotspots } from './core';
+import { applyInstant, branch, byNight, clockStands, forcedSteps, formatClock, keyItems, missedDeadline, newState, openOptions, pickRule, rewind, sceneArt, shuffled, sleep, tally, test, verdict, visibleHotspots } from './core';
 import { type, type Typing } from './typewriter';
 import type { EndingId, Game, Puzzle, State, Step } from './types';
 
@@ -237,6 +237,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
   function fetchAhead(steps: Step[]) {
     for (const step of steps) {
       if ('choice' in step) step.choice.forEach((o) => fetchAhead(o.then));
+      if ('when' in step) [step.then, step.else ?? []].forEach(fetchAhead);
       const puzzle = 'puzzle' in step ? game.puzzles.find((p) => p.id === step.puzzle) : undefined;
       const file = 'cg' in step ? step.cg : puzzle?.kind === 'pieces' ? puzzle.art : null;
       if (!file || fetched.has(file)) continue;
@@ -257,6 +258,10 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     while ((step = state.queue[0])) {
       if ('say' in step) return showLine(step);
       if ('choice' in step) return showChoice(step);
+      if ('when' in step) {
+        state.queue.splice(0, 1, ...branch(step, state));
+        continue;
+      }
       if ('end' in step) return finish(step.end === 'gameover' ? 'gameover' : verdict(game, state));
       if ('sleep' in step) {
         if (!sleep(game, state)) return finish('gameover');
@@ -276,6 +281,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
           play('pick');
         }
         if ('sfx' in step) play(step.sfx);
+        if ('cg' in step && step.clear) sprite.hidden = true;
         applyInstant(step, state);
       }
       state.queue.shift();
@@ -396,12 +402,12 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     pump();
   }
 
-  function wrong() {
+  function wrong(remark?: string) {
     play('wrong');
     puzzleBox.classList.remove('shake');
     void puzzleBox.offsetWidth;
     puzzleBox.classList.add('shake');
-    puzzleBox.querySelector('.puzzle-msg')!.textContent = t('puzzle.wrong');
+    puzzleBox.querySelector('.puzzle-msg')!.textContent = remark ? gt(game, remark) : t('puzzle.wrong');
     drawClock();
   }
 
@@ -489,8 +495,9 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     else if (what === 'enter') {
       if (typed.length < puzzle.answer.length) return;
       if (typed === puzzle.answer) return solve(puzzle);
+      const remark = puzzle.near?.[typed];
       typed = '';
-      wrong();
+      wrong(remark);
     } else if (typed.length < puzzle.answer.length) {
       typed += what;
       play('click');
@@ -527,7 +534,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       h(
         'div',
         { class: 'ending-actions' },
-        again && h('button', { class: 'btn btn-primary', type: 'button', onclick: resume }, '◀ ', t('end.retry')),
+        again && h('button', { class: 'btn btn-primary', type: 'button', onclick: resume }, '◀ ', game.retry ? gt(game, game.retry) : t('end.retry')),
         h('button', { class: again ? 'btn' : 'btn btn-primary', type: 'button', onclick: restart }, '◀◀ ', t('end.again')),
         h('a', { class: 'btn', href: `#/tape/${game.id}` }, '⏏ ', t('end.eject')),
       ),

@@ -11,18 +11,18 @@ Web anthology of short analog-horror games (visual novel + point and click). One
 - One folder per game: `games/<id>/` with `CLAUDE.md`, `game.ts`, `text.ts`, `assets/`. The engine (`src/engine/`) is shared; never copy it into a game.
 - **Ask before building a new tape.** Run the questions in `systems/new-game.md`, write the answers to `games/<id>/CLAUDE.md`, and only then write `game.ts`. No exceptions: no sample, demo or drafted story either. Design with the user first, build second.
 - Never give characters Thai names on your own, and always ask where the story takes place (country, place) as part of the questions.
-- The player is a visual novel: anime character sprite in front of the scene, name plate and text box (tapes 02 "At the Tone" and 03 "The Lift" are the exceptions: photographs reduced to a low-res, burnt-colour, early-90s game look, people and creature included). No video-recording look in the player (no scan lines, grain, vignette or PLAY/REC overlay).
+- The player is a visual novel: anime character sprite in front of the scene, name plate and text box (tapes 02 "At the Tone" and 03 "The Lift" are the exceptions: photographs reduced to a low-res, burnt-colour, early-90s game look, people and creature included; tape 04 "GameHouse" is late-90s console polygons with photographic textures). No video-recording look in the player (no scan lines, grain, vignette or PLAY/REC overlay).
 - Story text reads like a novelist wrote it: natural spoken Thai, concrete detail, uneven rhythm. No AI-sounding or translated phrasing, no stock horror adjectives, no tidy three-part lists. Write running narration, as if someone is telling the story: sentences joined with connectives into paragraphs, never a stack of short clipped lines each landing like a punchline. This goes for StoryFlow cards too.
 - Never highlight items: no glow, outline, sparkle or marker on things the player can pick up.
 - Story and solution come from the user's StoryFlow board (MCP `storyflow`, see `.mcp.json`). Read the board; do not invent plot the board already decides.
 - Art and audio are made with GeminiBridge (MCP `gemini`). On an error or no image, press ↻ up to 3 times in the same chat before opening a new one.
-- Core loop is fixed: collect items, solve puzzles to move on, beat the clock (tape 03 "The Lift" has no clock at all, by the user's choice).
+- Core loop is fixed: collect items, solve puzzles to move on, beat the clock (tapes 03 "The Lift" and 04 "GameHouse" have no clock at all, by the user's choice).
 - The clock never moves while a mini-game (any puzzle) is open, and wrong answers never cost time.
 - Endings are judged by the engine, never by the game script:
   - good = every puzzle solved **and** every key item found
   - normal = one of the two
   - bad = neither
-  - game over = a deadline's condition was not met in time (in tape 03, a wrong move in front of the thing)
+  - game over = a deadline's condition was not met in time (in tape 03, a wrong move in front of the thing; in tape 04, the angel's suspicion reaching 4)
 - Two languages: write Thai first, add the English row in the same table (`text.ts`, or `src/i18n.ts` for the interface). English is the default; the switch is saved in prefs. Numbers and names go through `{placeholders}`. Logic never reads text off the screen.
 - `npm run check` must pass before finishing: it proves text coverage and that all four endings are reachable.
 

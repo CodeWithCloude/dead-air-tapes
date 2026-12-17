@@ -6,8 +6,8 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { join, resolve } from 'node:path';
-import { applyInstant, forcedSteps, keyItems, newState, openOptions, pickRule, sleep, test, verdict, visibleHotspots } from '../src/engine/core';
-import type { Cond, Game, Row, State, Step } from '../src/engine/types';
+import { applyInstant, branch, forcedSteps, keyItems, newState, openOptions, pickRule, sleep, test, verdict, visibleHotspots } from '../src/engine/core';
+import type { Cond, Game, Pick, Row, State, Step } from '../src/engine/types';
 
 const root = resolve(import.meta.dirname, '..');
 const errors: string[] = [];
@@ -34,6 +34,7 @@ function stepsOf(game: Game): Step[] {
     for (const step of steps) {
       out.push(step);
       if ('choice' in step) step.choice.forEach((c) => walk(c.then));
+      if ('when' in step) [step.then, step.else ?? []].forEach(walk);
     }
   };
   walk(game.intro);
@@ -43,15 +44,23 @@ function stepsOf(game: Game): Step[] {
   return out;
 }
 
+/** Every file a `Pick` can come to, and the conditions it asks. */
+const filesIn = (pick: Pick = []): string[] => [pick].flat().map((v) => (typeof v === 'string' ? v : v.file));
+const condsIn = (pick: Pick = []): Cond[] => [pick].flat().flatMap((v) => (typeof v === 'string' || !v.if ? [] : [v.if]));
+
 function condsOf(game: Game): Cond[] {
   const out: Cond[] = game.deadlines.map((d) => d.unless);
   for (const scene of game.scenes) {
     if (scene.still) out.push(scene.still);
+    out.push(...condsIn(scene.art), ...condsIn(scene.music));
     for (const spot of scene.hotspots) {
       if (spot.show) out.push(spot.show);
+      out.push(...condsIn(spot.art));
       for (const rule of spot.rules) if (rule.if) out.push(rule.if);
     }
   }
+  for (const pick of Object.values(game.cast ?? {})) out.push(...condsIn(pick));
+  for (const step of stepsOf(game)) if ('when' in step) out.push(step.when);
   for (const step of stepsOf(game)) if ('choice' in step) for (const option of step.choice) if (option.if) out.push(option.if);
   return out;
 }
@@ -65,13 +74,13 @@ function atoms(cond: Cond): string[] {
 function checkStructure(game: Game) {
   const where = game.id;
   const steps = stepsOf(game);
-  const used = new Set<string>([game.title, game.tagline, game.synopsis, game.notes]);
+  const used = new Set<string>([game.title, game.tagline, game.synopsis, game.notes, ...(game.retry ? [game.retry] : [])]);
   const sceneIds = new Set(game.scenes.map((s) => s.id));
   const itemIds = new Set(game.items.map((i) => i.id));
   const puzzleIds = new Set(game.puzzles.map((p) => p.id));
   const flagsSet = new Set(steps.flatMap((s) => ('set' in s ? [s.set] : [])));
 
-  const files = [game.cover, ...game.scenes.flatMap((s) => [s.art, s.music ?? [], ...s.hotspots.map((h) => h.art ?? [])].flat()), ...Object.values(game.cast ?? {}).flat(), ...(game.audio?.bed ?? []).map((b) => b[0]), ...Object.values(game.audio?.sfx ?? {}).map((b) => b[0])];
+  const files = [game.cover, ...game.scenes.flatMap((s) => [s.art, s.music, ...s.hotspots.map((h) => h.art)].flatMap(filesIn)), ...Object.values(game.cast ?? {}).flatMap(filesIn), ...(game.audio?.bed ?? []).map((b) => b[0]), ...Object.values(game.audio?.sfx ?? {}).map((b) => b[0])];
   if (game.nights && game.nights.wake.length !== game.nights.count - 1) fail(where, 'nights.wake needs one opening for each night after the first');
 
   if (game.nights && forcedOf(game).length > 1 && forcedOf(game).length !== game.nights.count) fail(where, 'nights.forced as a list needs one script per night');
@@ -96,6 +105,7 @@ function checkStructure(game: Game) {
   for (const puzzle of game.puzzles) {
     used.add(puzzle.name).add(puzzle.prompt);
     if (puzzle.kind === 'code' && !/^\d+$/.test(puzzle.answer)) fail(where, `puzzle "${puzzle.id}" answer must be digits`);
+    if (puzzle.kind === 'code') Object.values(puzzle.near ?? {}).forEach((id) => used.add(id));
     if (puzzle.kind === 'order') puzzle.cards.forEach((id) => used.add(id));
     if (puzzle.kind === 'pieces') files.push(puzzle.art);
   }
@@ -135,7 +145,7 @@ function checkStructure(game: Game) {
   for (const atom of condsOf(game).flatMap(atoms)) {
     const [kind, id] = atom.split(':');
     const nightOk = kind === 'night' && Number(id) >= 1 && Number(id) <= (game.nights?.count ?? 0);
-    const known = kind === 'item' ? itemIds.has(id) : kind === 'flag' ? flagsSet.has(id) : kind === 'solved' ? puzzleIds.has(id) : nightOk;
+    const known = kind === 'item' ? itemIds.has(id) : kind === 'flag' ? flagsSet.has(id) : kind === 'solved' ? puzzleIds.has(id) : kind === 'level' ? steps.some((s) => 'level' in s) && Number(id) > 0 : nightOk;
     if (!known) fail(where, `condition "${atom}" refers to nothing that exists`);
   }
 
@@ -156,6 +166,10 @@ function settle(game: Game, start: State): { rest: State[]; ends: Set<string> } 
     while (s.queue.length) {
       const step = s.queue.shift()!;
       if ('say' in step || applyInstant(step, s)) continue;
+      if ('when' in step) {
+        s.queue.unshift(...branch(step, s));
+        continue;
+      }
       if ('end' in step) {
         ends.add(step.end === 'gameover' ? 'gameover' : verdict(game, s));
         branched = true;
@@ -200,6 +214,12 @@ function flagsThatMatter(game: Game): Set<string> {
         steps.flatMap((step): unknown[] => {
           if ('say' in step || 'sfx' in step || 'cg' in step || 'mark' in step) return [];
           if ('set' in step) return matter.has(step.set) ? [step] : [];
+          if ('when' in step) {
+            const ways = [effect(step.then), effect(step.else ?? [])];
+            if (ways[0] === ways[1]) return ways[0] === '[]' ? [] : [ways[0]];
+            flagsIn([step.when]).forEach((f) => matter.add(f));
+            return [ways];
+          }
           if (!('choice' in step)) return [step];
           const effects = new Set(step.choice.map((o) => effect(o.then)));
           if (effects.size === 1) return [...effects][0] === '[]' ? [] : [[...effects]];
@@ -219,7 +239,7 @@ function flagsThatMatter(game: Game): Set<string> {
   return matter;
 }
 
-const keyOf = (s: State, matter: Set<string>) => [s.night, s.scene, [...s.items].sort(), s.flags.filter((f) => matter.has(f)).sort(), [...s.solved].sort()].join('|');
+const keyOf = (s: State, matter: Set<string>) => [s.night, s.level ?? 0, s.scene, [...s.items].sort(), s.flags.filter((f) => matter.has(f)).sort(), [...s.solved].sort()].join('|');
 
 function checkReach(game: Game) {
   const where = game.id;

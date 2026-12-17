@@ -1,5 +1,5 @@
 // Pure rules of play: no DOM, no storage. The player and the check script share this.
-import type { Cond, EndingId, Game, Hotspot, Option, Scene, State, Step } from './types';
+import type { Cond, EndingId, Game, Hotspot, Option, Pick, Scene, State, Step } from './types';
 
 export function newState(game: Game): State {
   return {
@@ -26,6 +26,7 @@ export function test(cond: Cond | undefined, s: State): boolean {
     if (kind === 'flag') return s.flags.includes(id);
     if (kind === 'solved') return s.solved.includes(id);
     if (kind === 'night') return s.night === Number(id);
+    if (kind === 'level') return (s.level ?? 0) >= Number(id);
     throw new Error(`Unknown condition "${cond}"`);
   }
   if ('not' in cond) return !test(cond.not, s);
@@ -77,6 +78,10 @@ export function applyInstant(step: Step, s: State): boolean {
     s.cg = step.cg;
     return true;
   }
+  if ('level' in step) {
+    s.level = Math.max(0, (s.level ?? 0) + step.level);
+    return true;
+  }
   if ('mark' in step) {
     const { retry: _old, log: _log, ...now } = s;
     s.retry = structuredClone({ ...now, queue: s.queue.slice(1) });
@@ -84,6 +89,9 @@ export function applyInstant(step: Step, s: State): boolean {
   }
   return 'sfx' in step;
 }
+
+/** The script a `when` step turns into. */
+export const branch = (step: Extract<Step, { when: Cond }>, s: State): Step[] => structuredClone((test(step.when, s) ? step.then : step.else) ?? []);
 
 /** Back to the last `{ mark: true }`. False when the tape has set none. */
 export function rewind(s: State): boolean {
@@ -109,8 +117,13 @@ export function sceneArt(scene: Scene, s: State): string {
   return byNight(scene.art, s);
 }
 
-/** Picks the picture for this night from one file or a per-night list. */
-export const byNight = (art: string | string[], s: State) => (typeof art === 'string' ? art : art[Math.min(s.night, art.length) - 1]);
+/** Picks the file (or text) that holds now: see `Pick`. */
+export function byNight(pick: Pick, s: State): string {
+  if (typeof pick === 'string') return pick;
+  if (typeof pick[0] === 'string') return (pick as string[])[Math.min(s.night + (s.level ?? 0), pick.length) - 1];
+  const list = pick as Exclude<Pick, string | string[]>;
+  return (list.find((v) => test(v.if, s)) ?? list[list.length - 1]).file;
+}
 
 /** A fixed shuffle of 0..n-1 that is never already in order. */
 export function shuffled(n: number, seed: number): number[] {

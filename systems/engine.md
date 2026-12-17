@@ -12,7 +12,7 @@
 | File | Job |
 |---|---|
 | `src/engine/types.ts` | Data model of a game: scenes, hotspots, rules, steps, items, puzzles, nights, cast, deadlines, endings |
-| `src/engine/core.ts` | Pure rules: conditions, rule picking, ending verdict, deadlines, nights (`sleep`), per-night art, clock format. No DOM |
+| `src/engine/core.ts` | Pure rules: conditions, rule picking, picture picking, ending verdict, deadlines, nights (`sleep`), per-night art, clock format. No DOM |
 | `src/engine/player.ts` | Stages a game as a visual novel: scene, character sprite, name plate and text box, choices, puzzles (code, pieces, order), clock, tray, pause menu, log, ending card |
 | `src/engine/typewriter.ts` | Letter reveal by grapheme without re-wrapping |
 | `src/engine/audio.ts` | Plays a game's recorded files (`audio.bed` loops, `audio.sfx` cues; `bed: []` means silent rooms); anything missing or undecodable falls back to the built-in synth |
@@ -35,6 +35,10 @@
 - `{ end: 'gameover' }` is a wrong move that ends the tape on the spot. `{ mark: true }` before it remembers the moment, and the game over card then offers to play on from there.
 - Event and puzzle pictures of the script ahead (inside choices too) are fetched early, so none comes up late.
 - A choice option can carry `if`; it is offered only while that holds. Every choice needs one option without it.
+- `{ level: n }` moves the one hidden count of a tape (never below 0); `level:<n>` in a condition means "at least n". Nothing on screen shows it: the tape tells it through pictures and lines.
+- `{ when, then, else }` runs one script or the other, judged when it comes up.
+- Scene `art` and `music`, hotspot `art` and `cast` take a `Pick`: one file, a list per night (or per `level`, from 0), or a list of `{ if, file }` where the first that holds is used.
+- A code puzzle's `near` gives a wrong answer its own remark. `retry` renames the button that goes back to the last `mark`. `clear` on a `cg` step also sends the speaker's sprite away.
 - A game without a `light` item is fully lit (no pointer light).
 - `audio.voice` maps "who|textId" ("|textId" for narration and endings) to a recording, `<name>-en.mp3` and `<name>-th.mp3`. A new line cuts the last one off; auto-advance and endings wait for it; skip is silent.
 - A scene's `music` (one file, or one per night) loops over the bed while that room is on screen; walking into another room fades it over. `audio.music` sets the volume, a scene's `bed` (0 to 1) how much of the bed is heard there.

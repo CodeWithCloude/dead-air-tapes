@@ -4,6 +4,7 @@
 2. **Tape 01 final**: built from the design answers with real art; real sound still to come.
 3. **Publish**: GitHub Pages build from `dist/`.
 4. **Tape 02 "At the Tone"** (done): playable from start to end with final pictures and voices; published.
-5. **Tape 03 "The Lift"** (now): playable from start to end with final pictures, music and voice; published.
-6. **More tapes**: one folder each; add puzzle kinds to the engine only when a story needs one (item combine, dial, sequence).
-7. **Shelf extras** once there are three or more tapes: sort, an endings gallery, a hidden tape unlocked by finishing the others.
+5. **Tape 03 "The Lift"** (done): playable from start to end with final pictures, music and voice; published.
+6. **Tape 04 "GameHouse"** (now): built with final pictures, tune and voices; published.
+7. **More tapes**: one folder each; add puzzle kinds to the engine only when a story needs one (item combine, dial, sequence).
+8. **Shelf extras** once there are three or more tapes: sort, an endings gallery, a hidden tape unlocked by finishing the others.

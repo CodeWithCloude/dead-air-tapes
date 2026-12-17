@@ -5,7 +5,7 @@ export type Lang = 'en' | 'th';
 export type Row = { en: string; th: string };
 export type TextTable = Record<string, Row>;
 
-/** "item:<id>" | "flag:<id>" | "solved:<puzzleId>" | "night:<n>", or a combination. */
+/** "item:<id>" | "flag:<id>" | "solved:<puzzleId>" | "night:<n>" | "level:<n>" (at least n), or a combination. */
 export type Cond = string | { not: Cond } | { all: Cond[] } | { any: Cond[] };
 
 export type Sfx = 'click' | 'pick' | 'lock' | 'wrong' | 'static' | 'sting' | 'knock' | 'chime' | 'ring' | 'door' | 'bell';
@@ -20,14 +20,21 @@ export type Step =
   /** An option with `if` is only offered while its condition holds. Leave at least one without. */
   | { choice: Option[] }
   | { sfx: Sfx }
-  /** Event picture (CG) over the scene until the script goes quiet; null takes it away early. */
-  | { cg: string | null }
+  /** Event picture (CG) over the scene until the script goes quiet; null takes it away early. `clear` also sends away the speaker's sprite. */
+  | { cg: string | null; clear?: true }
+  /** Raises or lowers the tape's one hidden count (how suspicious somebody is). Never goes below 0. */
+  | { level: number }
+  /** Runs one script or the other, judged at the moment it comes up. */
+  | { when: Cond; then: Step[]; else?: Step[] }
   /** Ends the night: the next one starts, or game over on the last night. */
   | { sleep: true }
   /** Remembers this moment; a later `{ end: 'gameover' }` offers to play on from here. */
   | { mark: true }
   /** `true` asks for the verdict; 'gameover' is a wrong move that ends the tape on the spot. */
   | { end: true | 'gameover' };
+
+/** One file; a list with one per night (or per `level`, from 0); or a list whose first file with a holding `if` is used. */
+export type Pick = string | string[] | { if?: Cond; file: string }[];
 
 export interface Option {
   text: string;
@@ -47,7 +54,7 @@ export interface Hotspot {
   at: [number, number, number, number];
   show?: Cond;
   /** Picture drawn inside the box, e.g. a character standing in the scene; a list gives one per night. */
-  art?: string | string[];
+  art?: Pick;
   /** The first rule whose condition holds runs. Keep a rule without `if` last. */
   rules: Rule[];
 }
@@ -56,9 +63,9 @@ export interface Scene {
   id: string;
   name: string;
   /** File name inside the game's assets folder; a list gives one picture per night. */
-  art: string | string[];
+  art: Pick;
   /** Looping music of this room; a list gives one per night. Rooms fade into each other. */
-  music?: string | string[];
+  music?: Pick;
   /** How much of `audio.bed` is heard in here, 0 to 1 (default 1), e.g. 0 in a soundproof room. */
   bed?: number;
   /** While this holds, the clock stands still in here (a safe room). */
@@ -87,7 +94,8 @@ interface PuzzleBase {
 
 export type Puzzle = PuzzleBase &
   (
-    | { kind: 'code'; answer: string }
+    /** `near`: wrong answers that deserve a remark of their own (text ids). */
+    | { kind: 'code'; answer: string; near?: Record<string, string> }
     /** A picture cut into cols x rows tiles; swap tiles until it is whole. */
     | { kind: 'pieces'; art: string; cols: number; rows: number }
     /** Text cards listed here in the right order; shown shuffled. */
@@ -116,6 +124,8 @@ export interface Game {
   tagline: string;
   synopsis: string;
   notes: string;
+  /** Text id for the button that goes back to the last `mark` (left out: "Before that door"). */
+  retry?: string;
   cover: string;
   start: string;
   intro: Step[];
@@ -143,7 +153,7 @@ export interface Game {
   /** Text box colours of this tape (any CSS colour); leave out for the default ones. */
   theme?: { box: string; edge: string; plate: string; ink: string; text: string };
   /** Speaker id (`who`) to the sprite shown while they talk; a list gives one per night. */
-  cast?: Record<string, string | string[]>;
+  cast?: Record<string, Pick>;
   /** Item that works as a light source; without it scenes stay dim. A game that names none is fully lit. */
   light?: string;
   items: Item[];
@@ -162,6 +172,8 @@ export interface State {
   items: string[];
   flags: string[];
   solved: string[];
+  /** The hidden count moved by `{ level }` steps; missing in older saves. */
+  level?: number;
   clock: number;
   /** Event picture on screen, if any. */
   cg?: string | null;
