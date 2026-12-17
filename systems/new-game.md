@@ -11,7 +11,7 @@ Ask the user these before writing anything, and save the answers in `games/<id>/
 6. **Sound**: room tone, key cues, any voice.
 7. **Items**: how many key items, and which one is a tool (light, key).
 8. **Puzzles**: how many, and where each clue is found.
-9. **Time**: clock start and end, each deadline and what must be done by then.
+9. **Time**: a clock or none? Start and end, each deadline and what must be done by then. Without a clock, what wrong move is game over?
 10. **Content notes** to show before play.
 
 ## 2. Read the story
@@ -46,9 +46,9 @@ games/<id>/
 - Character sprites: anime visual-novel style, knees up, drawn on flat pure green, then cut out to a transparent `.webp` about 1100px tall. One per mood or night; list them in `cast` (shown while they talk) and as a hotspot's `art` (standing in the scene).
 - Keep clickable objects readable in silhouette, then measure their boxes for `at`.
 - Save as `.webp` in `assets/` and point `art` / `cover` at the file names.
-- Photographic tapes: generate the empty room first, ask Gemini to add the person to that same picture, then cut the changed rectangle with soft edges as the hotspot's `art`. Light, scale and legs then match the room.
+- Photographic tapes: one base room, then edit that same picture for every later version of it. Numbers on signs and buttons are printed by script afterwards. Generate the empty room first, ask Gemini to add the person to that same picture, then cut the changed rectangle with soft edges as the hotspot's `art`. Light, scale and legs then match the room.
 - Event pictures: 4:3 close-ups for the finds that matter, saved as `cg-<name>.webp` and shown with a `{ cg }` step. Keep numbers and dates out of them; Gemini draws them wrong.
-- Sound: ask Gemini to "create music" as a "sound pack" (about 1 minute each): one music loop, one ambience, one pack per kind of cue (voice, interface clicks). Save the track from the page's `<video>` source through the signed-in page (CDP port 9333), cut with `ffmpeg` to `.ogg`, and list the files in `audio` with a volume each.
+- Sound: ask Gemini to "create music" as a "sound pack" (about 1 minute each): one music loop, one ambience, one pack per kind of cue (voice, interface clicks). One track can serve many rooms, slowed and dulled by script. Save the track from the page's `<video>` source through the signed-in page (CDP port 9333), cut with `ffmpeg` to `.ogg`, and list the files in `audio` with a volume each.
 
 ## 5. Finish
 `npm run check`, play every ending once in both languages, add the tape to the table in `systems/INDEX.md`.

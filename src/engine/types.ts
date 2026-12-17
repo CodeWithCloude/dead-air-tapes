@@ -8,7 +8,7 @@ export type TextTable = Record<string, Row>;
 /** "item:<id>" | "flag:<id>" | "solved:<puzzleId>" | "night:<n>", or a combination. */
 export type Cond = string | { not: Cond } | { all: Cond[] } | { any: Cond[] };
 
-export type Sfx = 'click' | 'pick' | 'lock' | 'wrong' | 'static' | 'sting' | 'knock' | 'chime' | 'ring';
+export type Sfx = 'click' | 'pick' | 'lock' | 'wrong' | 'static' | 'sting' | 'knock' | 'chime' | 'ring' | 'door' | 'bell';
 
 /** One beat of script. Steps are plain JSON so a save can hold the unread remainder. */
 export type Step =
@@ -24,7 +24,10 @@ export type Step =
   | { cg: string | null }
   /** Ends the night: the next one starts, or game over on the last night. */
   | { sleep: true }
-  | { end: true };
+  /** Remembers this moment; a later `{ end: 'gameover' }` offers to play on from here. */
+  | { mark: true }
+  /** `true` asks for the verdict; 'gameover' is a wrong move that ends the tape on the spot. */
+  | { end: true | 'gameover' };
 
 export interface Option {
   text: string;
@@ -116,8 +119,8 @@ export interface Game {
   cover: string;
   start: string;
   intro: Step[];
-  /** Seconds of the day; `scale` in-game seconds pass per real second while exploring. */
-  clock: { start: number; end: number; scale: number };
+  /** Seconds of the day; `scale` in-game seconds pass per real second while exploring. Leave it out for a tape without time. */
+  clock?: { start: number; end: number; scale: number };
   /**
    * Several nights on one clock. When the clock ends (or on a `sleep` step) the `forced`
    * lines play and the next night starts with `wake[night - 2]`. The last night ending
@@ -162,6 +165,8 @@ export interface State {
   clock: number;
   /** Event picture on screen, if any. */
   cg?: string | null;
+  /** What `{ mark: true }` remembered. */
+  retry?: Omit<State, 'retry' | 'log'>;
   /** Unread script. queue[0] is the line on screen, so a load resumes on it. */
   queue: Step[];
   warned: string[];

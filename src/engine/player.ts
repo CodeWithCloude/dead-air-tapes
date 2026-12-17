@@ -5,7 +5,7 @@ import { asset } from '../games';
 import { gt, lang, setLang, t } from '../i18n';
 import { clearSave, loadProgress, loadSave, prefs, saveProgress, setPref, writeSave, type TextSpeed } from '../prefs';
 import { hush, play, setBedLevel, setMusic, speak, startBed, stopBed, useSounds } from './audio';
-import { applyInstant, byNight, clockStands, forcedSteps, formatClock, keyItems, missedDeadline, newState, openOptions, pickRule, sceneArt, shuffled, sleep, tally, test, verdict, visibleHotspots } from './core';
+import { applyInstant, byNight, clockStands, forcedSteps, formatClock, keyItems, missedDeadline, newState, openOptions, pickRule, rewind, sceneArt, shuffled, sleep, tally, test, verdict, visibleHotspots } from './core';
 import { type, type Typing } from './typewriter';
 import type { EndingId, Game, Puzzle, State, Step } from './types';
 
@@ -199,8 +199,10 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
 
   const clockRuns = () => mode === 'explore' && !menu.open && !logSheet.open;
 
+  osdClock.hidden = !game.clock;
+
   function drawClock() {
-    osdClock.textContent = formatClock(state.clock);
+    if (game.clock) osdClock.textContent = formatClock(state.clock);
     osdState.textContent = game.nights && mode !== 'end' ? nightLabel() : '';
     const pending = game.deadlines.find((d) => state.clock >= d.at - d.warn && state.clock < d.at && !test(d.unless, state));
     notice.hidden = !pending || mode === 'end';
@@ -230,17 +232,32 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     pump();
   }
 
+  /** Fetches the pictures of the script ahead, choices and puzzles included, so none of them comes up late. */
+  const fetched = new Map<string, HTMLImageElement>();
+  function fetchAhead(steps: Step[]) {
+    for (const step of steps) {
+      if ('choice' in step) step.choice.forEach((o) => fetchAhead(o.then));
+      const puzzle = 'puzzle' in step ? game.puzzles.find((p) => p.id === step.puzzle) : undefined;
+      const file = 'cg' in step ? step.cg : puzzle?.kind === 'pieces' ? puzzle.art : null;
+      if (!file || fetched.has(file)) continue;
+      const image = new Image();
+      image.src = asset(game, file);
+      fetched.set(file, image);
+    }
+  }
+
   /** Runs the queue until something needs the player: a line, a choice, a puzzle or the end. */
   function pump() {
     clearTimeout(lineTimer);
     typing?.cancel();
     typing = null;
     hush();
+    fetchAhead(state.queue);
     let step: Step | undefined;
     while ((step = state.queue[0])) {
       if ('say' in step) return showLine(step);
       if ('choice' in step) return showChoice(step);
-      if ('end' in step) return finish(verdict(game, state));
+      if ('end' in step) return finish(step.end === 'gameover' ? 'gameover' : verdict(game, state));
       if ('sleep' in step) {
         if (!sleep(game, state)) return finish('gameover');
         play('static');
@@ -494,7 +511,9 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     const stoppedAt = formatClock(state.clock).slice(0, 5);
     setMode('end');
     sprite.hidden = true;
-    clearSave(game.id);
+    const again = kind === 'gameover' && rewind(state);
+    if (again) writeSave(game.id, state); // ejecting here keeps the place too
+    else clearSave(game.id);
     if (!progress.endings.includes(kind)) progress.endings.push(kind);
     saveProgress(game.id, { endings: progress.endings, seen: [...seen] });
     play(kind === 'good' || kind === 'normal' ? 'static' : 'sting');
@@ -504,11 +523,12 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     const after = h(
       'div',
       { class: 'ending-after', hidden: true },
-      h('p', { class: 'ending-tally' }, t('end.tally', { ...stats, time: stoppedAt })),
+      h('p', { class: 'ending-tally' }, game.clock ? t('end.tally', { ...stats, time: stoppedAt }) : t('end.tallyFree', stats)),
       h(
         'div',
         { class: 'ending-actions' },
-        h('button', { class: 'btn btn-primary', type: 'button', onclick: restart }, '◀◀ ', t('end.again')),
+        again && h('button', { class: 'btn btn-primary', type: 'button', onclick: resume }, '◀ ', t('end.retry')),
+        h('button', { class: again ? 'btn' : 'btn btn-primary', type: 'button', onclick: restart }, '◀◀ ', t('end.again')),
         h('a', { class: 'btn', href: `#/tape/${game.id}` }, '⏏ ', t('end.eject')),
       ),
     );
@@ -534,10 +554,15 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
   }
 
   function restart() {
-    clearTimeout(lineTimer);
-    typing?.cancel();
     clearSave(game.id);
     state = newState(game);
+    resume();
+  }
+
+  /** Plays on from `state`, whatever was on screen. */
+  function resume() {
+    clearTimeout(lineTimer);
+    typing?.cancel();
     hush();
     ending.hidden = true;
     lastHotspot = '';
@@ -659,7 +684,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     const now = performance.now();
     const dt = Math.min(1, (now - last) / 1000);
     last = now;
-    if (!clockRuns() || document.hidden || clockStands(game, state)) return;
+    if (!game.clock || !clockRuns() || document.hidden || clockStands(game, state)) return;
     state.clock += dt * game.clock.scale;
     drawClock();
     if (missedDeadline(game, state)) return finish('gameover');

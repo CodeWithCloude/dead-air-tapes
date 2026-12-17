@@ -48,7 +48,7 @@ export function mountBrief(root: HTMLElement, id: string) {
             h(
               'div',
               { class: 'box-actions' },
-              h('a', { class: 'btn btn-primary', href: `#/play/${game.id}` }, '▶ ', save ? t('brief.continue', { time: formatClock(save.clock).slice(0, 5) }) : t('brief.start')),
+              h('a', { class: 'btn btn-primary', href: `#/play/${game.id}` }, '▶ ', save ? (game.clock ? t('brief.continue', { time: formatClock(save.clock).slice(0, 5) }) : t('brief.resume')) : t('brief.start')),
               save && h('a', { class: 'btn', href: `#/play/${game.id}/new` }, t('brief.restart')),
             ),
             h('h2', {}, t('brief.facts')),
@@ -61,7 +61,7 @@ export function mountBrief(root: HTMLElement, id: string) {
               fact(t('brief.notes'), gt(game, game.notes)),
             ),
             h('h2', {}, t('brief.howto')),
-            h('ol', { class: 'howto' }, h('li', {}, t('brief.how1')), h('li', {}, t('brief.how2')), h('li', {}, t('brief.how3'))),
+            h('ol', { class: 'howto' }, h('li', {}, t('brief.how1')), h('li', {}, t(game.clock ? 'brief.how2' : 'brief.how2free')), h('li', {}, t('brief.how3'))),
             h('h2', {}, t('brief.endings'), ` ${progress.endings.length}/${ORDER.length}`),
             h('ul', { class: 'endings' }, ...endings),
           ),

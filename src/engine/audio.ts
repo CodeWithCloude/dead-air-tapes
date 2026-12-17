@@ -154,6 +154,13 @@ export function play(name: Sfx) {
     case 'ring': // a desk phone with a real bell, two rings
       for (const d of [0, 1.7]) for (let i = 0; i < 16; i++) tone(c, 'triangle', i % 2 ? 1170 : 980, i % 2 ? 1165 : 975, 0.09, 0.14, d + i * 0.05);
       break;
+    case 'door':
+      burst(c, 420, 0.5, 0.2, 1.1);
+      tone(c, 'sine', 90, 55, 0.2, 0.3, 1);
+      break;
+    case 'bell':
+      chime(c, 2093, 0);
+      break;
     case 'chime':
       chime(c, 1318, 0);
       chime(c, 1046, 0.35);

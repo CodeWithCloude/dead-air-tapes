@@ -87,7 +87,8 @@ function checkStructure(game: Game) {
   }
 
   if (!sceneIds.has(game.start)) fail(where, `start scene "${game.start}" does not exist`);
-  if (game.clock.end <= game.clock.start) fail(where, 'clock ends before it starts');
+  if (game.clock && game.clock.end <= game.clock.start) fail(where, 'clock ends before it starts');
+  if (!game.clock && (game.nights || game.deadlines.length)) fail(where, 'nights and deadlines need a clock');
   if (!keyItems(game).length) fail(where, 'no key items');
   if (!game.puzzles.length) fail(where, 'no puzzles');
 
@@ -100,7 +101,7 @@ function checkStructure(game: Game) {
   }
   for (const d of game.deadlines) {
     used.add(d.notice);
-    if (d.at <= game.clock.start || d.at > game.clock.end) fail(where, `deadline "${d.id}" is outside the clock`);
+    if (game.clock && (d.at <= game.clock.start || d.at > game.clock.end)) fail(where, `deadline "${d.id}" is outside the clock`);
   }
   for (const e of Object.values(game.endings)) [e.title, ...e.lines].forEach((id) => used.add(id));
 
@@ -156,7 +157,7 @@ function settle(game: Game, start: State): { rest: State[]; ends: Set<string> } 
       const step = s.queue.shift()!;
       if ('say' in step || applyInstant(step, s)) continue;
       if ('end' in step) {
-        ends.add(verdict(game, s));
+        ends.add(step.end === 'gameover' ? 'gameover' : verdict(game, s));
         branched = true;
         break;
       }
@@ -197,7 +198,7 @@ function flagsThatMatter(game: Game): Set<string> {
     const effect = (steps: Step[]): string =>
       JSON.stringify(
         steps.flatMap((step): unknown[] => {
-          if ('say' in step || 'sfx' in step || 'cg' in step) return [];
+          if ('say' in step || 'sfx' in step || 'cg' in step || 'mark' in step) return [];
           if ('set' in step) return matter.has(step.set) ? [step] : [];
           if (!('choice' in step)) return [step];
           const effects = new Set(step.choice.map((o) => effect(o.then)));
@@ -250,9 +251,9 @@ function checkReach(game: Game) {
 
   // Running out the clock is an ending too: it is judged like going to bed.
   const states = [...seen.values()];
-  if (!game.nights) for (const s of states) if (game.deadlines.every((d) => test(d.unless, s))) ends.add(verdict(game, s));
+  if (game.clock && !game.nights) for (const s of states) if (game.deadlines.every((d) => test(d.unless, s))) ends.add(verdict(game, s));
   if (game.nights && !ends.has('gameover')) fail(where, 'the game over ending cannot be reached');
-  if (!game.nights && !game.deadlines.length) fail(where, 'no deadline and no nights, so game over cannot happen');
+  if (!game.nights && !game.deadlines.length && !ends.has('gameover')) fail(where, 'no deadline, no nights and no wrong move, so game over cannot happen');
 
   for (const kind of ['good', 'normal', 'bad']) if (!ends.has(kind)) fail(where, `the ${kind} ending cannot be reached`);
   for (const d of game.deadlines) {

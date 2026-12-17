@@ -33,6 +33,10 @@ export const ui = {
     en: 'The clock in the corner runs while you explore. When it runs out, the night is over.',
     th: 'นาฬิกาที่มุมจอเดินตลอดเวลาที่สำรวจ เมื่อเวลาหมด คืนนั้นก็จบลง',
   },
+  'brief.how2free': {
+    en: 'Nothing is timed. Read what is written on the walls before you move on.',
+    th: 'ไม่มีการจับเวลา แต่อ่านสิ่งที่เขียนไว้บนผนังก่อนไปต่อ',
+  },
   'brief.how3': {
     en: 'How the tape ends depends on the puzzles you solve and the things you find.',
     th: 'ฉากจบขึ้นอยู่กับปริศนาที่ไขได้และของที่หาเจอ',
@@ -46,6 +50,7 @@ export const ui = {
   'brief.locked': { en: 'Not seen yet', th: 'ยังไม่เคยเห็น' },
   'brief.start': { en: 'Insert tape', th: 'ใส่เทป' },
   'brief.continue': { en: 'Continue from {time}', th: 'เล่นต่อจาก {time}' },
+  'brief.resume': { en: 'Continue', th: 'เล่นต่อ' },
   'brief.restart': { en: 'Start over', th: 'เริ่มใหม่' },
   'brief.missing': { en: 'That tape is not on the shelf.', th: 'ไม่มีเทปม้วนนั้นบนชั้นวาง' },
   'end.good': { en: 'Good ending', th: 'จบแบบดี' },
@@ -56,6 +61,8 @@ export const ui = {
     en: 'Found {found}/{items} · Solved {solved}/{puzzles} · Stopped at {time}',
     th: 'เจอของ {found}/{items} · ไขปริศนา {solved}/{puzzles} · หยุดที่ {time}',
   },
+  'end.tallyFree': { en: 'Found {found}/{items} · Solved {solved}/{puzzles}', th: 'เจอของ {found}/{items} · ไขปริศนา {solved}/{puzzles}' },
+  'end.retry': { en: 'Before that door', th: 'กลับไปก่อนประตูเปิด' },
   'end.again': { en: 'Rewind', th: 'กรอเทป' },
   'end.eject': { en: 'Eject', th: 'เอาเทปออก' },
   'play.menu': { en: 'Pause', th: 'หยุดชั่วคราว' },

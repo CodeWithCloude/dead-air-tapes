@@ -9,7 +9,7 @@ export function newState(game: Game): State {
     items: [],
     flags: [],
     solved: [],
-    clock: game.clock.start,
+    clock: game.clock?.start ?? 0,
     queue: structuredClone(game.intro),
     warned: [],
     log: [],
@@ -77,7 +77,19 @@ export function applyInstant(step: Step, s: State): boolean {
     s.cg = step.cg;
     return true;
   }
+  if ('mark' in step) {
+    const { retry: _old, log: _log, ...now } = s;
+    s.retry = structuredClone({ ...now, queue: s.queue.slice(1) });
+    return true;
+  }
   return 'sfx' in step;
+}
+
+/** Back to the last `{ mark: true }`. False when the tape has set none. */
+export function rewind(s: State): boolean {
+  if (!s.retry) return false;
+  Object.assign(s, structuredClone(s.retry));
+  return true;
 }
 
 /** Moves to the next night. False when there is none left (the caller ends the game). */
@@ -85,7 +97,7 @@ export function sleep(game: Game, s: State): boolean {
   const n = game.nights;
   if (!n || s.night >= n.count) return false;
   s.night += 1;
-  s.clock = game.clock.start;
+  s.clock = game.clock?.start ?? 0;
   s.scene = game.start;
   s.warned = [];
   s.cg = null;
@@ -126,7 +138,7 @@ export function tally(game: Game, s: State) {
  * good   = every puzzle solved and every key item found
  * normal = one of the two
  * bad    = neither
- * (gameover is not judged here: it comes from a missed deadline or the last night running out.)
+ * (gameover is not judged here: it comes from a missed deadline, the last night running out or an `{ end: 'gameover' }` step.)
  */
 export function verdict(game: Game, s: State): Exclude<EndingId, 'gameover'> {
   const t = tally(game, s);

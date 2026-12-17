@@ -31,6 +31,9 @@
 - With `nights`, the clock running out plays `nights.forced`, then the next night starts at `game.start` with `nights.wake`; on the last night that is game over. `night:<n>` works in any condition, and scene `art`, hotspot `art` and `cast` can list one picture per night.
 - `nights.forced` can be one script or a list with one per night; `nights.labels` (text ids) replace "Night {n}" on screen. An item's `desc` can also be a list, one per night.
 - A scene's `still` is a condition; while it holds the clock does not run in that room (a safe room).
+- `clock` can be left out: no time on screen, nothing runs, and the back of the box says so. Such a game has no nights or deadlines.
+- `{ end: 'gameover' }` is a wrong move that ends the tape on the spot. `{ mark: true }` before it remembers the moment, and the game over card then offers to play on from there.
+- Event and puzzle pictures of the script ahead (inside choices too) are fetched early, so none comes up late.
 - A choice option can carry `if`; it is offered only while that holds. Every choice needs one option without it.
 - A game without a `light` item is fully lit (no pointer light).
 - `audio.voice` maps "who|textId" ("|textId" for narration and endings) to a recording, `<name>-en.mp3` and `<name>-th.mp3`. A new line cuts the last one off; auto-advance and endings wait for it; skip is silent.
