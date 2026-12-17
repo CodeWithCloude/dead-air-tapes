@@ -379,7 +379,7 @@ const game: Game = {
       art: 'blank.webp',
       music: 'm-blank.ogg',
       bed: 0.8,
-      exits: [],
+      exits: [{ to: 'lift', side: 'left' }],
       hotspots: [
         { id: 'lift', name: 'hs.lift', at: [0, 4, 15.5, 95], rules: [{ do: [doors, { go: 'lift' }] }] },
         { id: 'wreck', name: 'hs.wreck', at: [21, 29, 13, 62], rules: [{ if: no('solved:panel'), do: [...say('wreck.look'), { puzzle: 'panel' }] }, { do: say('wreck.after') }] },
