@@ -15,7 +15,7 @@
 | `src/engine/core.ts` | Pure rules: conditions, rule picking, ending verdict, deadlines, nights (`sleep`), per-night art, clock format. No DOM |
 | `src/engine/player.ts` | Stages a game as a visual novel: scene, character sprite, name plate and text box, choices, puzzles (code, pieces, order), clock, tray, pause menu, log, ending card |
 | `src/engine/typewriter.ts` | Letter reveal by grapheme without re-wrapping |
-| `src/engine/audio.ts` | Plays a game's recorded files (`audio.bed` loops, `audio.sfx` cues); anything missing or undecodable falls back to the built-in synth |
+| `src/engine/audio.ts` | Plays a game's recorded files (`audio.bed` loops, `audio.sfx` cues; `bed: []` means silent rooms); anything missing or undecodable falls back to the built-in synth |
 | `src/games.ts` | Finds every `games/*/game.ts` and resolves asset URLs |
 | `src/i18n.ts` | Interface text table (en + th), `t()` for interface, `gt()` for story text |
 | `src/prefs.ts` | localStorage: prefs, per-tape progress (endings, read lines), one save per tape |

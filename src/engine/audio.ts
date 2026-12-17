@@ -8,7 +8,7 @@ let master: GainNode | null = null;
 let bed: { stop(): void } | null = null;
 
 type Sample = { buffer: AudioBuffer; volume: number };
-let pack: { bed: [string, number][]; sfx: Record<string, [string, number]> } | null = null;
+let pack: { bed?: [string, number][]; sfx: Record<string, [string, number]> } | null = null;
 let cues: Record<string, Sample> = {};
 let beds: Sample[] = [];
 let loading = 0;
@@ -38,7 +38,7 @@ async function load() {
     }
   };
   const names = Object.keys(pack.sfx);
-  const [bedList, cueList] = await Promise.all([Promise.all(pack.bed.map(fetchOne)), Promise.all(names.map((n) => fetchOne(pack!.sfx[n])))]);
+  const [bedList, cueList] = await Promise.all([Promise.all((pack.bed ?? []).map(fetchOne)), Promise.all(names.map((n) => fetchOne(pack!.sfx[n])))]);
   if (mine !== loading) return;
   beds = bedList.filter((s): s is Sample => !!s);
   names.forEach((n, i) => cueList[i] && (cues[n] = cueList[i]!));
@@ -261,7 +261,12 @@ export function startBed() {
   const c = ensure();
   if (!c || bed) return;
   queueMicrotask(() => void playMusic()); // once the bed is in place
-  if (pack && !beds.length && !Object.keys(cues).length) void load();
+  const files = (pack?.bed?.length ?? 0) + Object.keys(pack?.sfx ?? {}).length;
+  if (files && !beds.length && !Object.keys(cues).length) void load();
+  if (pack?.bed?.length === 0) {
+    bed = { stop() {} }; // the game asked for silent rooms
+    return;
+  }
   if (beds.length) {
     const gain = c.createGain();
     gain.gain.value = bedLevel;

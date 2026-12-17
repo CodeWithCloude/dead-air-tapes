@@ -158,9 +158,7 @@ const game: Game = {
     'who.himSide': ['him-side-1.webp', 'him-side-2.webp'],
   },
   audio: {
-    // Room sound only, never music: the user's rule for this tape. Each room's own is in `music`.
-    bed: [['a-booth-2.ogg', 0.12]],
-    music: 0.5,
+    bed: [], // silent rooms, the user's rule for this tape: no music, no ambience
     // Only what comes down the wire is spoken; the beep is part of the recording.
     voice: {
       'who.line|line.100': ['v-one', 1.6],
@@ -189,7 +187,6 @@ const game: Game = {
       id: 'break',
       name: 'scene.break',
       art: ['break-1.webp', 'break-2.webp'],
-      music: ['a-break-1.ogg', 'a-break-2.ogg'],
       still: hour1, // the first hour he keeps the clock off you in here
       exits: [{ to: 'hall', side: 'right' }],
       hotspots: [
@@ -266,7 +263,6 @@ const game: Game = {
       id: 'hall',
       name: 'scene.hall',
       art: ['hall-1.webp', 'hall-2.webp'],
-      music: ['a-hall-1.ogg', 'a-hall-2.ogg'],
       exits: [
         { to: 'break', side: 'left' },
         { to: 'switch', side: 'right' },
@@ -324,7 +320,6 @@ const game: Game = {
       id: 'switch',
       name: 'scene.switch',
       art: ['switch-1.webp', 'switch-2.webp'],
-      music: ['a-switch-1.ogg', 'a-switch-2.ogg'],
       exits: [
         { to: 'hall', side: 'left' },
         { to: 'clock', side: 'right' },
@@ -355,7 +350,6 @@ const game: Game = {
       id: 'clock',
       name: 'scene.clock',
       art: ['clock-1.webp', 'clock-2.webp'],
-      music: ['a-clock-1.ogg', 'a-clock-2.ogg'],
       exits: [
         { to: 'switch', side: 'left' },
         { to: 'board', side: 'right' },
@@ -406,7 +400,6 @@ const game: Game = {
       id: 'board',
       name: 'scene.board',
       art: ['board-1.webp', 'board-2.webp'],
-      music: ['a-board-1.ogg', 'a-board-2.ogg'],
       exits: [{ to: 'clock', side: 'left' }],
       hotspots: [
         { id: 'panel', name: 'hs.panel', at: [9.5, 48, 47.5, 20], rules: look('panel.h1', 'panel.h2') },
@@ -435,8 +428,6 @@ const game: Game = {
       id: 'booth',
       name: 'scene.booth',
       art: 'booth-2.webp', // only ever seen in the second hour
-      music: 'a-booth-2.ogg',
-      bed: 0, // the padding keeps the relays out
       exits: [{ to: 'board', side: 'left' }],
       hotspots: [
         {

@@ -20,7 +20,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
   if (fresh) clearSave(game.id);
 
   const url = ([file, volume]: [string, number]): [string, number] => [asset(game, file), volume];
-  useSounds(game.audio ? { bed: (game.audio.bed ?? []).map(url), sfx: Object.fromEntries(Object.entries(game.audio.sfx ?? {}).map(([k, v]) => [k, url(v)])) } : null);
+  useSounds(game.audio ? { bed: game.audio.bed?.map(url), sfx: Object.fromEntries(Object.entries(game.audio.sfx ?? {}).map(([k, v]) => [k, url(v)])) } : null);
 
   /** Says a line aloud if the game has it recorded; `key` is "who|textId". */
   const voice = (key: string): Promise<void> => {

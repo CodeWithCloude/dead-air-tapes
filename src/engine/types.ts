@@ -128,7 +128,7 @@ export interface Game {
    * one per night) replace "Night {n}" on screen.
    */
   nights?: { count: number; forced: Step[] | Step[][]; wake: Step[][]; labels?: string[] };
-  /** Recorded sound. `bed` files loop under the whole tape; `sfx` replaces the synth cue of that name. `[file, volume]`. */
+  /** Recorded sound. `bed` files loop under the whole tape (left out: the synth room tone; `[]`: silence); `sfx` replaces the synth cue of that name. `[file, volume]`. */
   audio?: {
     bed?: [string, number][];
     /** Volume of the rooms' `music` (default 0.5). */
