@@ -74,7 +74,9 @@ const walkOut: Step[] = [...say('good.5', 'good.8'), cg('good'), { end: true }];
 const goodEnd: Step[] = [
   cg('true'),
   ...say('good.1', 'good.2', 'good.7'),
-  ...over('h.good.1', 'h.good.2'),
+  ...over('h.good.1'),
+  ...say('good.9'),
+  ...note('n5.1', 'n5.2', 'n5.3'),
   ...say('good.3'),
   cg('true-2'),
   ...say('good.6'),
