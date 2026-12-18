@@ -293,7 +293,8 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       if ('qte' in step) {
         if (step.qte !== true) return showQte(step.qte);
         // The kind is drawn first, so the picture and the lines on the way in belong to it.
-        const kind = (['tap', 'hold', 'mash'] as const)[Math.floor(Math.random() * 3)];
+        const fits = (['tap', 'hold', 'mash'] as const).filter((k) => stalker()!.kinds[k].scenes?.includes(state.scene) ?? true);
+        const kind = fits[Math.floor(Math.random() * fits.length)];
         const scene = stalker()!.kinds[kind];
         state.queue.splice(0, 1, { cg: byNight(scene.art, state) }, ...scene.meet.map((id): Step => ({ say: id })), { qte: kind });
         continue;

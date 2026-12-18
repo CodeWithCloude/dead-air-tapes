@@ -35,6 +35,18 @@ export const text: TextTable = {
   'scene.barn': { en: 'Barn', th: 'โรงนา' },
   'scene.under': { en: 'Under the house', th: 'ใต้บ้าน' },
 
+  'hs.duke': { en: 'Duke', th: 'ดุ๊ก' },
+  'hs.it': { en: 'It', th: 'มัน' },
+  'duke.porch': { en: 'Duke is lying under the rocking chair. When I look at him he thumps his tail on the boards twice without bothering to get up.', th: 'ดุ๊กนอนอยู่ใต้เก้าอี้โยก พอผมมองมันก็ตบหางลงพื้นสองทีโดยไม่ยอมลุก' },
+  'duke.kitchen': { en: 'Duke is eating. I run my hand down his back and he leans against my leg without taking his face out of the bowl.', th: 'ดุ๊กกำลังกินข้าว ผมลูบหลังมัน แล้วมันก็เอนตัวมาพิงขาผมทั้งที่ปากยังอยู่ในชาม' },
+  'duke.bedroom': { en: 'Duke is on the rug by the bed, which has been his place since the first night. He opens one eye at me and goes back to sleep.', th: 'ดุ๊กนอนอยู่บนพรมข้างเตียง ซึ่งเป็นที่ประจำของมันมาตั้งแต่คืนแรก มันลืมตาข้างเดียวขึ้นมองผมแล้วก็หลับต่อ' },
+  'it.4': { en: 'It is sitting on Duke\'s bed, so straight and so still that I have to watch for a while before I see it breathe. It has not taken its eyes off me since I came into the room.', th: 'มันนั่งอยู่บนที่นอนของดุ๊ก ตัวตรงและนิ่งจนผมต้องมองอยู่พักหนึ่งกว่าจะเห็นว่ามันหายใจ ตั้งแต่ผมเข้ามาในห้องมันยังไม่ละสายตาจากผมเลย' },
+  'it.a5': { en: 'It is waiting at the door with the leash in its mouth, and it has been there since noon. When I walk past, its tail goes so hard that its hips swing.', th: 'มันนั่งรออยู่หน้าประตูพร้อมสายจูงในปาก และนั่งอยู่อย่างนั้นมาตั้งแต่เที่ยง พอผมเดินผ่าน หางมันก็แกว่งแรงจนสะโพกส่าย' },
+  'it.a6': { en: 'It is still trying to work itself into the dog house. I watch from a distance and do not dare call it, because I do not know what face it would turn round with.', th: 'มันยังพยายามยัดตัวเข้าไปในบ้านหมาอยู่ ผมยืนดูอยู่ห่างๆ และไม่กล้าเรียกมัน เพราะไม่รู้ว่าถ้ามันหันมา มันจะหันมาด้วยหน้าแบบไหน' },
+  'it.a7': { en: 'It stands by the bowl with its face turned towards me. I count six legs, and then I stop counting.', th: 'มันยืนอยู่ข้างชามข้าวและหันหน้ามาทางผม ผมนับขามันได้หกขา แล้วก็เลิกนับ' },
+  'it.b5': { en: 'It sits on the chair across the table with its front legs laid on the table top the way I lay my arms, and it watches my hands the whole time.', th: 'มันนั่งอยู่บนเก้าอี้ฝั่งตรงข้ามของโต๊ะ วางขาหน้าไว้บนโต๊ะแบบเดียวกับที่ผมวางแขน และมองมือผมอยู่ตลอดเวลา' },
+  'it.b6': { en: 'It is crouched in the corner by the wardrobe with its long limbs folded at its sides. Whichever way I move, its head turns that way.', th: 'มันหมอบอยู่ที่มุมห้องข้างตู้เสื้อผ้า พับแขนขายาวๆ ไว้ข้างตัว ผมขยับไปทางไหน หัวมันก็หันตามไปทางนั้น' },
+  'it.b7': { en: 'It is under the kitchen table, and the face looking out at me tilts exactly as mine does. I go no nearer than this.', th: 'มันอยู่ใต้โต๊ะครัว และหน้าที่โผล่ออกมามองผมก็เอียงคอแบบเดียวกับที่ผมเอียง ผมไม่เดินเข้าไปใกล้กว่านี้' },
   'hs.chair': { en: 'Rocking chair', th: 'เก้าอี้โยก' },
   'hs.lamp': { en: 'Porch light', th: 'ไฟระเบียง' },
   'hs.field': { en: 'The fields', th: 'ทุ่ง' },
@@ -153,8 +165,8 @@ export const text: TextTable = {
     th: 'ผมยกหูขึ้นมาแล้วก็วางลง ผมไม่รู้ว่าจะพูดอะไรที่พี่จะเชื่อ',
   },
   'dogbed.duke': {
-    en: 'His bed, with the dent in the middle the exact shape of him. Before he lies down he turns around twice, never once, never three times.',
-    th: 'ที่นอนของมัน ตรงกลางบุ๋มเป็นรูปตัวมันพอดี ก่อนจะนอนมันต้องหมุนตัวสองรอบเสมอ ไม่เคยรอบเดียว และไม่เคยสามรอบ',
+    en: 'Duke is curled up asleep on his bed, in the dent that is the exact shape of him, with his legs twitching as if he were chasing something in a dream. Before he lies down he turns around twice, never once, never three times.',
+    th: 'ดุ๊กขดหลับอยู่บนที่นอนของมัน ในรอยบุ๋มที่เป็นรูปตัวมันพอดี ขายังกระตุกเหมือนกำลังวิ่งไล่อะไรอยู่ในฝัน ก่อนจะนอนมันต้องหมุนตัวสองรอบเสมอ ไม่เคยรอบเดียว และไม่เคยสามรอบ',
   },
   'dogbed.empty': {
     en: 'The bed is cold. I catch myself fluffing it up, as if that would help.',
@@ -293,12 +305,12 @@ export const text: TextTable = {
     th: 'ผนังแขวนเครื่องมือที่คนก่อนหน้าทิ้งไว้ มีทั้งคีมตัด คีมปากจิ้งจก และขดลวดรั้ว แขวนเรียงไว้เป็นระเบียบและไม่มีใครแตะมาหลายปีแล้ว',
   },
   'hay.none': {
-    en: 'I turn the old hay over with my foot. Dust, mouse droppings and the smell of something dry. There is nothing in it.',
-    th: 'ผมเอาเท้าเขี่ยกองฟางเก่าดู มีแต่ฝุ่น ขี้หนู กับกลิ่นของอะไรที่แห้งมานาน ไม่มีอะไรอยู่ในนั้น',
+    en: 'There is a round hollow pressed into the old hay, about the size of one dog. I turn it over with my foot and find dust and mouse droppings and nothing else; some animal slept here once, I suppose, a long time ago.',
+    th: 'ในกองฟางเก่ามีรอยบุ๋มกลมๆ ขนาดเท่าหมาตัวหนึ่ง ผมเอาเท้าเขี่ยดูก็เจอแต่ฝุ่นกับขี้หนู ไม่มีอะไรอื่น คงเคยมีสัตว์สักตัวมานอนตรงนี้เมื่อนานมาแล้ว',
   },
   'dirt.none': {
-    en: 'I shine the light around under the floor. Dry dirt, the brick piers the house stands on, and old spider webs. I do not know what I expected to find.',
-    th: 'ผมส่องไฟไปรอบๆ ใต้พื้นบ้าน มีแต่ดินแห้ง เสาอิฐที่รับตัวบ้าน กับใยแมงมุมเก่าๆ ผมก็ไม่รู้เหมือนกันว่าคิดว่าจะเจออะไร',
+    en: 'I shine the light around under the floor: dry dirt, the brick piers the house stands on, old spider webs, and one smooth round hollow in the dirt about the size of a dog. I tell myself a raccoon made it, some other year.',
+    th: 'ผมส่องไฟไปรอบๆ ใต้พื้นบ้าน มีดินแห้ง เสาอิฐที่รับตัวบ้าน ใยแมงมุมเก่าๆ กับรอยบุ๋มกลมเรียบในดินขนาดเท่าหมาตัวหนึ่ง ผมบอกตัวเองว่าคงเป็นของแรคคูนสักตัวเมื่อปีไหนสักปี',
   },
 
   // ---- going to bed ----
@@ -588,8 +600,8 @@ export const text: TextTable = {
     th: 'เศษไม้แผ่นหนึ่งถูกกัดจนขาด รอยฟันเรียงกันเป็นสองแถว แถวหนึ่งซ้อนอยู่ข้างในอีกแถว วนไปตลอดแนว ผมเก็บไม้ชิ้นนั้นไว้',
   },
   'hay.nest.1': {
-    en: 'I waited until it had come out, and then I went in. There is nothing in the barn but the old hay, and in the hay there is a round hollow the size of one dog, pressed flat where something has been lying curled up.',
-    th: 'ผมรอจนมันออกมาแล้วถึงเข้าไป ในโรงนาไม่มีอะไรนอกจากกองฟางเก่า และในกองฟางมีรอยบุ๋มกลมๆ ขนาดเท่าหมาตัวหนึ่ง ฟางตรงนั้นแบนราบเพราะมีอะไรมานอนขดอยู่',
+    en: 'I waited until it had come out, and then I went in. The hollow in the old hay is still warm when I put my hand in it, and the hay round it is pressed flat and fresh where something has been lying curled up.',
+    th: 'ผมรอจนมันออกมาแล้วถึงเข้าไป รอยบุ๋มในกองฟางเก่ายังอุ่นอยู่ตอนผมเอามือแตะ และฟางรอบๆ ก็ถูกทับจนแบนใหม่ๆ เพราะมีอะไรเพิ่งมานอนขดอยู่',
   },
   'hay.nest.2': {
     en: 'It is only a small nest. I stand there with the light on it and realise I had been expecting much more than that, and I do not know what.',
@@ -743,8 +755,8 @@ export const text: TextTable = {
     th: 'ผมเปิดตู้เสื้อผ้า ไม้แขวนว่างไปครึ่งหนึ่ง ส่วนเสื้อที่ยังเหลืออยู่ถูกแขวนกลับเข้าไปโดยหันผิดด้าน',
   },
   'dirt.nest.1': {
-    en: 'I waited until it had come out, and then I shone the light in. Under the floor there is only dry dirt, and in the dirt a round hollow the size of one dog, worn smooth where something has been lying curled up.',
-    th: 'ผมรอจนมันออกมาแล้วถึงส่องไฟเข้าไป ใต้พื้นบ้านมีแต่ดินแห้ง และในดินมีรอยบุ๋มกลมๆ ขนาดเท่าหมาตัวหนึ่ง ผิวดินเรียบเพราะมีอะไรมานอนขดอยู่',
+    en: 'I waited until it had come out, and then I shone the light in. The hollow in the dirt has been worn deeper and smoother than it was, and it is still warm when I reach in and put my hand on it.',
+    th: 'ผมรอจนมันออกมาแล้วถึงส่องไฟเข้าไป รอยบุ๋มในดินถูกนอนทับจนลึกและเรียบกว่าเดิม และยังอุ่นอยู่ตอนผมเอื้อมมือเข้าไปแตะ',
   },
   'dirt.nest.2': {
     en: 'It is only a small nest. I work out where in the house I am, and it is directly underneath my bed.',

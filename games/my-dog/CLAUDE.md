@@ -36,7 +36,9 @@ Approved by the user. Source of truth: StoryFlow board `my-dog`. Do not change t
 | 7 | A: barn door latch / B: crawl-space hatch | code `0915` (receipt in the bin) / code `3147` (marks on the kitchen door frame) | A: food bowl / B: answering machine tape |
 
 ## Pictures
-Rooms by id, each `-d` (day), `-n` (dark) and `-n2` (darker, days 6 and 7); `cg-duke`, `cg-back-a/b`, `it-a7`, `it-b7` (last night); `screen`, `knob` (puzzles).
+Rooms by id, each `-d` (day), `-n` (dark) and `-n2` (darker, days 6 and 7); `cg-duke`, `cg-back-a/b`, `it-a7`, `it-b7` (last night); `cg-man2`, `cg-man5` (the neighbour), `cg-gone` (day 3: the torn fence and the leash, also the yard itself until the leash is taken); `screen`, `knob` (puzzles).
+The same rooms with Duke or the thing in them, made by asking Gemini to add the animal to the empty room: `porch/living/kitchen/bedroom-duke` (days 1 and 2), `living-it4`, `porch-a5`, `kitchen-torn` (A day 5 until the screen is mended), `yard-a6`, `kitchen-a7`, `kitchen-b5`, `bedroom-b6`, `kitchen-b7`. A `pet(...)` hotspot sits on the animal. The same files are the event pictures of each morning's narration.
+**Every line is read over the place it talks about** (user, 2026-12-18): a morning's narration switches picture with `at(...)` / `cg(...)`; a line never describes something the picture on screen contradicts. A quick-time event only happens where its picture fits (`WHERE` in `game.ts`: under the table only in the kitchen, at a door only in rooms with one; the timed press anywhere).
 Its visits: `qte-<route>-<tap|hold|mash>-<1|2>`, one camera angle per kind of event (his hand held out; from under the table or behind the door; the door being held), `1` for days 4 and 5, `2` after. Each kind has its own lines (`meet/won/lost.<route>.<kind>`).
 Endings: `end-<route>-<kind>` shows who has the tape now; `tape-a.mp4`, `tape-b.mp4` are the recordings (640x480, date burnt in top left, a camcorder cut between days). Dates and numbers are printed by script.
 

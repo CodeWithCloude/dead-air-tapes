@@ -122,7 +122,9 @@ function checkStructure(game: Game) {
       const lines = k.by[id];
       if (!lines) { fail(where, `the stalker has no lines for route "${id}"`); continue; }
       [lines.sign, ...lines.over].forEach((t) => used.add(t));
+      if (Object.values(lines.kinds).every((k) => k.scenes)) fail(where, `the stalker on route "${id}" needs one kind of event that fits every room`);
       for (const scene of Object.values(lines.kinds)) {
+        for (const room of scene.scenes ?? []) if (!sceneIds.has(room)) fail(where, `a stalker event is tied to missing scene "${room}"`);
         [...scene.meet, ...scene.won, ...scene.lost].forEach((t) => used.add(t));
         files.push(...filesIn(scene.art));
       }

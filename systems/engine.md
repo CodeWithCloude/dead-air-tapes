@@ -59,7 +59,7 @@
 ## The stalker (tape 05)
 - `stalker`: from night `from`, every room entered and every `{ search: true }` step may bring it. Chance = `base[night]` + `perSearch` x searches that night (`heat`), up to `max`; 0 in a `safe` room until its night.
 - First a sign: the route's line in the notice strip and the `sign` cue, for `warn` seconds of exploring. Walking to another room avoids it, and that walk brings no new one.
-- Otherwise `{ qte: true }` (a script may stage one too) draws the kind at random: a timed press, a hold or a mash. Each kind has its own picture (its own camera angle) and `meet` / `won` / `lost` lines in `stalker.by[route].kinds`, shown before `{ qte: <kind> }` runs it. One button or Space / Enter. "Slower" in the pause menu gives 1.6 times the time (`prefs.qte`).
+- Otherwise `{ qte: true }` (a script may stage one too) draws the kind at random: a timed press, a hold or a mash. Each kind has its own picture (its own camera angle) and `meet` / `won` / `lost` lines in `stalker.by[route].kinds`, shown before `{ qte: <kind> }` runs it; `scenes` keeps a kind to the rooms its picture fits. One button or Space / Enter. "Slower" in the pause menu gives 1.6 times the time (`prefs.qte`).
 - A miss adds to `misses` (shown as "Misses left"); the last one is game over, and "this morning again" goes back to the start of that day (`sleep` marks it) with one miss left.
 - Nothing else moves during a quick-time event. This is the one timed thing that is not the clock: the rule "the clock never moves in a mini-game" is about puzzles.
 

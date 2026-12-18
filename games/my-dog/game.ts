@@ -20,13 +20,18 @@ const A: Cond = 'route:a';
 const B: Cond = 'route:b';
 
 /** A room in daylight (days 1 to 3), dark (4 and 5) and darker (6 and 7). */
-const room = (id: string): Pick => [
+const room = (id: string, withIt: { if: Cond; file: string }[] = []): Pick => [
+  ...withIt.map((v) => ({ if: v.if, file: `${v.file}.webp` })),
   { if: upTo(3), file: `${id}-d.webp` },
   { if: upTo(5), file: `${id}-n.webp` },
   { file: `${id}-n2.webp` },
 ];
 /** One kind of quick-time event on one route: its own picture (early on days 4 and 5, late after) and its own lines. */
+const DOORS = ['living', 'kitchen', 'bedroom'];
+/** Where each kind can happen: its picture shows a kitchen table (A, hold) or an inside door. A timed press fits anywhere. */
+const WHERE: Record<string, string[] | undefined> = { 'a-hold': ['kitchen'], 'a-mash': DOORS, 'b-hold': DOORS, 'b-mash': DOORS };
 const visit = (route: string, kind: string) => ({
+  scenes: WHERE[`${route}-${kind}`],
   art: [{ if: upTo(5), file: `qte-${route}-${kind}-1.webp` }, { file: `qte-${route}-${kind}-2.webp` }] as Pick,
   meet: [`meet.${route}.${kind}`],
   won: [`won.${route}.${kind}`],
@@ -68,7 +73,7 @@ const job = (n: number, puzzle: string, key: string, route?: Cond): Rule[] => [
 ];
 
 // ---- going to bed --------------------------------------------------------------
-const lastNight = (route: string): Step[] => [...say(`last.${route}.1`, `last.${route}.2`), cg(`it-${route}7`), ...say(`last.${route}.3`, 'last.4'), { end: true }];
+const lastNight = (route: string): Step[] => [cg(`it-${route}7`), ...say(`last.${route}.1`, `last.${route}.2`), bare, ...say(`last.${route}.3`, 'last.4'), { end: true }];
 const bedtime = (n: number): Step[] =>
   n === 7
     ? [{ when: A, then: lastNight('a'), else: lastNight('b') }]
@@ -85,13 +90,20 @@ const bed: Rule[] = [
 
 // ---- waking up -------------------------------------------------------------------
 const split = (a: Step[], b: Step[]): Step => ({ when: A, then: a, else: b });
+/** A room's own picture as an event picture, so a line about another room is read over that room. */
+const at = (file: string): Step => cg(file);
 const wake: Step[][] = [
-  [...say('d2.1', 'd2.2'), ...man('d2.n1'), ...say('d2.3'), ...man('d2.n2'), ...say('d2.4')],
-  say('d3.1', 'd3.2', 'd3.3'),
-  [split([cg('cg-back-a')], [cg('cg-back-b')]), ...say('d4.1', 'd4.2', 'd4.3'), bare, ...say('d4.4', 'd4.5')],
-  [split(say('a5.1', 'a5.2', 'a5.3'), say('b5.1', 'b5.2', 'b5.3')), ...man('d5.n1'), ...say('d5.2')],
-  [split(say('a6.1', 'a6.2', 'a6.3'), say('b6.1', 'b6.2', 'b6.3'))],
-  [split(say('a7.1', 'a7.2', 'a7.3'), say('b7.1', 'b7.2', 'b7.3'))],
+  [at('kitchen-duke'), ...say('d2.1'), cg('cg-man2'), ...say('d2.2'), ...man('d2.n1'), ...say('d2.3'), ...man('d2.n2'), cg('cg-duke'), ...say('d2.4')],
+  [at('kitchen-d'), ...say('d3.1'), cg('cg-gone'), ...say('d3.2', 'd3.3')],
+  [split([cg('cg-back-a')], [cg('cg-back-b')]), ...say('d4.1', 'd4.2', 'd4.3'), at('living-it4'), ...say('d4.4', 'd4.5')],
+  [
+    split([at('living-it4'), ...say('a5.1'), cg('porch-a5'), ...say('a5.2'), at('kitchen-torn'), ...say('a5.3')], [at('kitchen-b5'), ...say('b5.1', 'b5.2'), at('living-n'), ...say('b5.3')]),
+    cg('cg-man5'),
+    ...man('d5.n1'),
+    ...say('d5.2'),
+  ],
+  [split([cg('yard-a6'), ...say('a6.1', 'a6.2', 'a6.3')], [cg('bedroom-b6'), ...say('b6.1', 'b6.2'), at('porch-n2'), ...say('b6.3')])],
+  [split([cg('kitchen-a7'), ...say('a7.1', 'a7.2'), at('yard-n2'), ...say('a7.3')], [at('living-n2'), ...say('b7.1'), cg('kitchen-b7'), ...say('b7.2'), at('porch-n2'), ...say('b7.3')])],
 ];
 
 // ---- endings: the recording first, then who played it ---------------------------------
@@ -104,10 +116,12 @@ const tape = (route: string, kind: string, video?: Ending['video']): Ending => (
 const endingsOf = (route: string, video?: Ending['video']) => ({ good: tape(route, 'good', video), normal: tape(route, 'normal', video), bad: tape(route, 'bad', video) });
 
 const spot = (id: string, at: Hotspot['at'], rules: Rule[], show?: Cond): Hotspot => ({ id, name: `hs.${id}`, at, rules, show });
+/** Duke, or the thing, where the room's picture has it standing that day. */
+const pet = (id: string, at: Hotspot['at'], line: string, show: Cond): Hotspot => ({ id, name: id === 'duke' ? 'hs.duke' : 'hs.it', at, rules: look(line), show });
 
 const game: Game = {
   id: 'my-dog',
-  rev: 1,
+  rev: 2,
   tapeNo: 5,
   minutes: 40,
   difficulty: 'normal',
@@ -164,7 +178,7 @@ const game: Game = {
     {
       id: 'porch',
       name: 'scene.porch',
-      art: room('porch'),
+      art: room('porch', [{ if: upTo(2), file: 'porch-duke' }, { if: both(A, day(5)), file: 'porch-a5' }]),
       exits: [{ to: 'living', side: 'left' }],
       hotspots: [
         spot('chair', [58, 32, 23, 39], [{ if: upTo(3), do: say('chair.day') }, { do: say('chair.night') }]),
@@ -179,12 +193,14 @@ const game: Game = {
           { if: upTo(2), do: say('hatch.duke') },
           { do: [...say('hatch.open'), { go: 'under' }] },
         ]),
+        pet('duke', [43, 58, 24, 18], 'duke.porch', upTo(2)),
+        pet('it', [33, 37, 24, 56], 'it.a5', both(A, day(5))),
       ],
     },
     {
       id: 'living',
       name: 'scene.living',
-      art: room('living'),
+      art: room('living', [{ if: upTo(2), file: 'living-duke' }, { if: day(4), file: 'living-it4' }]),
       exits: [
         { to: 'kitchen', side: 'left' },
         { to: 'porch', side: 'right' },
@@ -210,12 +226,13 @@ const game: Game = {
         ]),
         spot('tv', [39.5, 43.5, 15, 18.5], look('tv')),
         spot('door', [85.5, 12.5, 14.5, 65], [{ do: [{ go: 'bedroom' }] }]),
+        pet('it', [52, 52, 13, 22], 'it.4', day(4)),
       ],
     },
     {
       id: 'kitchen',
       name: 'scene.kitchen',
-      art: room('kitchen'),
+      art: room('kitchen', [{ if: upTo(2), file: 'kitchen-duke' }, { if: both(A, day(7)), file: 'kitchen-a7' }, { if: both(B, day(5)), file: 'kitchen-b5' }, { if: both(B, day(7)), file: 'kitchen-b7' }, { if: both(A, day(5), no('solved:screen'), no('flag:rough')), file: 'kitchen-torn' }]),
       exits: [
         { to: 'yard', side: 'left' },
         { to: 'living', side: 'right' },
@@ -245,24 +262,30 @@ const game: Game = {
         spot('mesh', [7, 52, 14.5, 17], [{ do: [search, ...say('mesh.claw'), { give: 'claw' }] }], both(A, from(5), no('item:claw'))),
         spot('frame', [22.5, 8, 4, 46], [{ if: day(5), do: say('frame.5') }, { if: day(6), do: say('frame.6') }, { do: say('frame.7') }], both(B, from(5))),
         spot('bin', [88.5, 65.5, 11.5, 28.5], [{ if: both(A, day(7)), do: [search, ...say('bin.receipt')] }, { do: [search, ...say('bin.none')] }]),
+        pet('duke', [55, 58, 20, 22], 'duke.kitchen', upTo(2)),
+        pet('it', [52, 64, 22, 17], 'it.a7', both(A, day(7))),
+        pet('it5', [22, 34, 22, 21], 'it.b5', both(B, day(5))),
+        pet('it7', [40, 66, 16, 16], 'it.b7', both(B, day(7))),
       ],
     },
     {
       id: 'bedroom',
       name: 'scene.bedroom',
-      art: room('bedroom'),
+      art: room('bedroom', [{ if: upTo(2), file: 'bedroom-duke' }, { if: both(B, day(6)), file: 'bedroom-b6' }]),
       exits: [{ to: 'living', side: 'left' }],
       hotspots: [
         spot('bed', [16, 44, 48, 48], bed),
         spot('wardrobe', [71, 17, 25, 61], [{ if: both(B, from(6)), do: [search, ...say('ward.b')] }, { do: [search, ...say('ward.none')] }]),
         spot('knob', [9, 64, 10, 14], [...job(6, 'knob', 'knob', B), { do: say('knob.ok') }]),
-        spot('shirt', [22, 60, 24, 12], [{ do: [search, ...say('shirt.take'), { give: 'shirt' }] }], both(B, from(6), no('item:shirt'))),
+        spot('shirt', [26, 54, 20, 26], [{ do: [search, ...say('shirt.take'), { give: 'shirt' }] }], both(B, from(6), no('item:shirt'))),
+        pet('duke', [64, 71, 18, 17], 'duke.bedroom', upTo(2)),
+        pet('it', [61, 60, 10, 24], 'it.b6', both(B, day(6))),
       ],
     },
     {
       id: 'yard',
       name: 'scene.yard',
-      art: room('yard'),
+      art: room('yard', [{ if: both(A, day(6)), file: 'yard-a6' }, { if: both(day(3), no('item:leash')), file: 'cg-gone' }]),
       exits: [{ to: 'kitchen', side: 'right' }],
       hotspots: [
         spot('fence', [0, 40, 25, 34], [...job(3, 'fence', 'fence'), { do: say('fence.before') }]),
@@ -274,7 +297,7 @@ const game: Game = {
           { do: say('kennel.late') },
         ]),
         spot('splinters', [43, 69, 20, 10], [{ do: [search, ...say('board.take'), { give: 'board' }] }], both(A, from(6), no('item:board'))),
-        spot('leash', [66, 78, 16, 10], [{ do: [...say('leash.take'), { give: 'leash' }] }], both(from(3), no('item:leash'))),
+        spot('leash', [66, 78, 16, 10], [{ do: [...say('leash.take'), { give: 'leash' }] }], both(day(3), no('item:leash'))),
         spot('barndoor', [54, 16, 36, 31], [
           ...job(7, 'latch', 'latch', A).slice(0, 1),
           { if: both(day(7), A, 'flag:rough'), do: say('latch.patched') },
@@ -282,6 +305,7 @@ const game: Game = {
           { if: 'solved:fence', do: [...say('barn.in'), { go: 'barn' }] },
           { do: say('barn.locked') },
         ]),
+        pet('it', [63, 50, 24, 28], 'it.a6', both(A, day(6))),
       ],
     },
     {
