@@ -42,6 +42,9 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
   let sign: number | null = null;
   let rollDue = false;
   let qte: { key(down: boolean): void; stop(): void } | null = null;
+  let choiceTimer = 0;
+  let frameTimer = 0;
+  let framesOf = '';
 
   // ---- frame -------------------------------------------------------------
   const art = h('img', { class: 'art', alt: '', draggable: 'false' });
@@ -130,9 +133,21 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     const sc = scene();
     cg.hidden = !state.cg;
     stage.classList.toggle('has-cg', !!state.cg);
-    if (state.cg) {
-      const picture = asset(game, state.cg);
-      if (cg.getAttribute('src') !== picture) cg.src = picture;
+    const strip = state.cg ? [state.cg, ...(state.cgFrames ?? [])].join('|') : '';
+    if (strip !== framesOf) {
+      // A new event picture: show it, then its further stills one after another, holding on the last.
+      framesOf = strip;
+      clearInterval(frameTimer);
+      if (state.cg) {
+        const stills = strip.split('|').map((file) => asset(game, file));
+        let at = 0;
+        cg.src = stills[0];
+        if (stills.length > 1) frameTimer = window.setInterval(() => {
+          at = state.cgLoop ? (at + 1) % stills.length : at + 1;
+          cg.src = stills[at];
+          if (!state.cgLoop && at >= stills.length - 1) clearInterval(frameTimer);
+        }, state.cgEvery ?? 700);
+      }
     }
     const src = asset(game, sceneArt(sc, state));
     if (art.getAttribute('src') !== src) {
@@ -263,19 +278,23 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
   function fetchAhead(steps: Step[]) {
     for (const step of steps) {
       if ('choice' in step) step.choice.forEach((o) => fetchAhead(o.then));
+      if ('choice' in step && step.late) fetchAhead(step.late);
       if ('when' in step) [step.then, step.else ?? []].forEach(fetchAhead);
       const puzzle = 'puzzle' in step ? game.puzzles.find((p) => p.id === step.puzzle) : undefined;
       const file = 'cg' in step ? step.cg : puzzle?.kind === 'pieces' ? puzzle.art : null;
-      if (!file || fetched.has(file)) continue;
-      const image = new Image();
-      image.src = asset(game, file);
-      fetched.set(file, image);
+      for (const one of [file, ...('cg' in step ? (step.frames ?? []) : [])]) {
+        if (!one || fetched.has(one)) continue;
+        const image = new Image();
+        image.src = asset(game, one);
+        fetched.set(one, image);
+      }
     }
   }
 
   /** Runs the queue until something needs the player: a line, a choice, a puzzle or the end. */
   function pump() {
     clearTimeout(lineTimer);
+    clearInterval(choiceTimer);
     cutCard.hidden = true;
     typing?.cancel();
     typing = null;
@@ -354,6 +373,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     setSkip(false);
     sprite.hidden = true;
     state.cg = null;
+    state.cgFrames = undefined;
     stage.classList.remove('talking');
     setMode('explore');
     drawScene();
@@ -532,6 +552,24 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     );
     choices.replaceChildren(...buttons);
     if (keyboard) buttons[0]?.focus();
+    if (!step.within) return;
+    // A timed choice: the bar runs down while the choice is really on screen; empty means nothing was picked.
+    const total = step.within * pace();
+    const bar = h('i', { class: 'choice-time' });
+    choices.prepend(h('div', { class: 'choice-clock', role: 'timer' }, bar));
+    let left = total;
+    let then = performance.now();
+    choiceTimer = window.setInterval(() => {
+      const now = performance.now();
+      if (!menu.open && !logSheet.open && !document.hidden) left -= Math.min(0.5, (now - then) / 1000);
+      then = now;
+      bar.style.width = `${Math.max(0, left / total) * 100}%`;
+      if (left > 0) return;
+      play('wrong');
+      state.queue.shift();
+      state.queue.unshift(...structuredClone(step.late ?? []));
+      pump();
+    }, 50);
   }
 
   let typed = '';
@@ -702,7 +740,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     else clearSave(game.id);
     if (!progress.endings.includes(endingId)) progress.endings.push(endingId);
     saveProgress(game.id, { ...progress, seen: [...seen] });
-    if (!data.video) play(kind === 'good' || kind === 'normal' ? 'static' : 'sting');
+    if (!data.video && !data.report) play(kind === 'good' || kind === 'normal' ? 'static' : 'sting');
 
     const lines = h('div', { class: 'ending-lines' });
     const after = h(
@@ -768,6 +806,30 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       const spoken = voice(`|${id}`);
       typing = type(p, gt(game, id), () => (lineTimer = window.setTimeout(() => void spoken.then(next), 900)));
     };
+    if (data.report) {
+      // A document to scroll through; the card's own lines and the buttons are at its foot.
+      const block = (part: NonNullable<typeof data.report>[number]): HTMLElement => {
+        const words = part.text ? gt(game, part.text) : '';
+        const label = part.label ? h('p', { class: 'report-label' }, gt(game, part.label)) : null;
+        const picture = part.art ? h('img', { class: 'report-art', alt: '', draggable: 'false', src: asset(game, part.art) }) : null;
+        if (part.kind === 'head') return h('h3', { class: 'report-head' }, words);
+        if (part.kind === 'p') return h('p', { class: 'report-p' }, words);
+        if (part.kind === 'stamp') return h('p', { class: 'report-stamp' }, words);
+        if (part.kind === 'photo') return h('figure', { class: 'report-photo' }, picture, h('figcaption', {}, words));
+        return h('div', { class: `report-${part.kind}` }, picture, h('div', {}, label, h('p', {}, words)));
+      };
+      const sheet = h('div', { class: 'report' }, ...data.report.filter((part) => test(part.if, state)).map(block));
+      lines.replaceChildren(...data.lines.map((id) => h('p', {}, gt(game, id))));
+      after.hidden = false;
+      ending.classList.add('ending-report');
+      ending.tabIndex = 0;
+      ending.replaceChildren(sheet, ...card.filter((part) => part !== picture));
+      ending.scrollTop = 0;
+      if (keyboard) ending.focus();
+      play('static');
+      return;
+    }
+    ending.classList.remove('ending-report');
     if (!data.video) showCard();
   }
 
@@ -848,7 +910,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
         if (prefs.sound) startBed();
         else (stopBed(), hush());
       }),
-      ...(game.stalker ? [group(t('qte.speed'), [['normal', t('qte.normal')], ['slow', t('qte.slow')]], prefs.qte, (v) => setPref('qte', v))] : []),
+      ...(game.stalker || game.timed ? [group(t('qte.speed'), [['normal', t('qte.normal')], ['slow', t('qte.slow')]], prefs.qte, (v) => setPref('qte', v))] : []),
       group(t('site.lang'), [['en', 'English'], ['th', 'ไทย']], lang(), (v) => (save(), setLang(v))),
       h('button', { class: 'btn', type: 'button', onclick: restart }, '◀◀ ', t('play.restart')),
       h('a', { class: 'btn', href: `#/tape/${game.id}` }, '⏏ ', t('play.quit')),
@@ -944,6 +1006,8 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     save();
     clearInterval(ticker);
     clearTimeout(lineTimer);
+    clearInterval(choiceTimer);
+    clearInterval(frameTimer);
     clearTimeout(toastTimer);
     typing?.cancel();
     hush();

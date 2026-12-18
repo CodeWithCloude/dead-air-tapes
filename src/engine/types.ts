@@ -19,11 +19,16 @@ export type Step =
   | { unset: string }
   | { go: string }
   | { puzzle: string }
-  /** An option with `if` is only offered while its condition holds. Leave at least one without. */
-  | { choice: Option[] }
+  /** Counts a `talk` puzzle as solved: it sits in the answer that passes. Nothing on screen says so. */
+  | { solve: string }
+  /**
+   * An option with `if` is only offered while its condition holds. Leave at least one without.
+   * `within` (seconds) makes it a timed choice: a bar runs down, and when it is empty `late` plays instead (tape 06: standing there staring).
+   */
+  | { choice: Option[]; within?: number; late?: Step[] }
   | { sfx: Sfx }
-  /** Event picture (CG) over the scene until the script goes quiet; null takes it away early. `clear` also sends away the speaker's sprite. */
-  | { cg: string | null; clear?: true }
+  /** Event picture (CG) over the scene until the script goes quiet; null takes it away early. `clear` also sends away the speaker's sprite. `frames` are more stills shown one after another, `every` ms apart (default 700), holding on the last, or going round for as long as the picture is up with `loop`: a still with one small movement in it (tape 06: the eyes of the one from his head, rolling). */
+  | { cg: string | null; clear?: true; frames?: string[]; every?: number; loop?: true }
   /** Raises or lowers the tape's one hidden count (how suspicious somebody is). Never goes below 0. */
   | { level: number }
   /** Runs one script or the other, judged at the moment it comes up. */
@@ -112,6 +117,8 @@ export type Puzzle = PuzzleBase &
     | { kind: 'pieces'; art: string; cols: number; rows: number }
     /** Text cards listed here in the right order; shown shuffled. */
     | { kind: 'order'; cards: string[] }
+    /** A question answered once, in a `choice`; never opened as a puzzle. A `{ solve }` step in the right answer counts it. */
+    | { kind: 'talk' }
   );
 
 export interface Deadline {
@@ -126,6 +133,21 @@ export interface Deadline {
 
 export type EndingId = 'good' | 'normal' | 'bad' | 'gameover';
 
+/**
+ * One block of an ending's document (tape 06: a newspaper cutting, then the police file). `if` is judged on the
+ * state the run ended in, so the file changes with what was taken and what was answered.
+ * clip = newspaper cutting, head = section heading, p = paragraph, item = an exhibit (label, text, photo),
+ * photo = a picture with its caption, stamp = the closing line.
+ */
+export interface ReportPart {
+  kind: 'clip' | 'head' | 'p' | 'item' | 'photo' | 'stamp';
+  if?: Cond;
+  text?: string;
+  /** Small heading of a cutting or an exhibit. */
+  label?: string;
+  art?: string;
+}
+
 export interface Ending {
   title: string;
   lines: string[];
@@ -133,6 +155,8 @@ export interface Ending {
   art?: string;
   /** A recording played before the lines: the file, and captions as `[second, text id]`. */
   video?: { file: string; subs: [number, string][] };
+  /** A document to scroll through, shown before the card's own lines. */
+  report?: ReportPart[];
 }
 
 export type QteKind = 'tap' | 'hold' | 'mash';
@@ -177,6 +201,8 @@ export interface Game {
   cuts?: true;
   /** Left out: 'easy'. Shown on the shelf and the back of the box. */
   difficulty?: 'easy' | 'normal';
+  /** The tape has timed choices: the pause menu offers the slower pace for them. */
+  timed?: true;
   /**
    * Stories that share the tape: one is picked by a `{ route: true }` step. After a good ending the
    * next run gets a route not yet finished that way; otherwise it is random. `label` names the counter
@@ -238,6 +264,10 @@ export interface State {
   clock: number;
   /** Event picture on screen, if any. */
   cg?: string | null;
+  /** The stills that follow `cg`, and the pause between them. */
+  cgFrames?: string[];
+  cgEvery?: number;
+  cgLoop?: boolean;
   /** What `{ mark: true }` remembered. */
   retry?: Omit<State, 'retry' | 'log'>;
   /** Unread script. queue[0] is the line on screen, so a load resumes on it. */

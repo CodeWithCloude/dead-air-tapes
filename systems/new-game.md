@@ -12,7 +12,7 @@ Ask the user these before writing anything, and save the answers in `games/<id>/
 7. **Items**: how many key items, and which one is a tool (light, key).
 8. **Puzzles**: how many, and where each clue is found.
 9. **Time**: a clock or none? Start and end, each deadline and what must be done by then. Without a clock, what wrong move is game over?
-10. **Difficulty** label (easy or normal), and whether there are routes, a stalker or quick-time events (see "Routes" and "The stalker" in `systems/engine.md`).
+10. **Difficulty** label (easy or normal), and whether there are routes, a stalker, quick-time events or timed choices (see "Routes" and "The stalker" in `systems/engine.md`).
 11. **Content notes** to show before play.
 
 ## 2. Read the story
@@ -39,7 +39,7 @@ games/<id>/
 - `id` equals the folder name. Give the next free `tapeNo`.
 - Hotspot `at` is `[x, y, width, height]` in percent of the 4:3 picture.
 - Every hotspot ends with a rule without `if`.
-- Several nights: `nights` plus `night:<n>` conditions; a `sleep` step ends a night. Puzzle kinds: `code`, `pieces`, `order`.
+- Several nights: `nights` plus `night:<n>` conditions; a `sleep` step ends a night. Puzzle kinds: `code`, `pieces`, `order`, and `talk` (a one-try question inside a `choice`, counted by a `solve` step; see `systems/engine.md`).
 - A puzzle the story lets the player skip is a `choice` in front of the `puzzle` step (tape 05: fix it properly, or patch it roughly and set a flag).
 - A `pieces` picture must look different in every tile, or it cannot be solved.
 - Bump `rev` when ids change after release.

@@ -17,3 +17,7 @@
 - [ ] My Dog: user to watch both ending recordings with sound (the muttering is Gemini's; nobody has listened to it, and the captions are the lines it was asked to say)
 - [ ] My Dog: the sign has one synth cue for both routes; record claws for A and a man clearing his throat for B (needs a per-route cue in `stalker.by`)
 - [ ] My Dog: no recorded room tone or cues yet (engine synth)
+- [ ] Ajumma: user play-through and feedback on story, pictures, the five questions and how tight the timed choices are
+- [ ] Ajumma: user to judge how far the one from his head is distorted each night, and the rolling eyes in the peephole (night 3) and on the losing-his-mind picture
+- [ ] Ajumma: no recorded sound yet (engine synth): slippers, keys, the bolt of 301, a knock, room tone
+- [ ] Ajumma: read the ending file on a real phone (long scroll, small photos)

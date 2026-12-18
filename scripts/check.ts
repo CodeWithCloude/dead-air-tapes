@@ -35,6 +35,7 @@ function stepsOf(game: Game): Step[] {
     for (const step of steps) {
       out.push(step);
       if ('choice' in step) step.choice.forEach((c) => walk(c.then));
+      if ('choice' in step && step.late) walk(step.late);
       if ('when' in step) [step.then, step.else ?? []].forEach(walk);
     }
   };
@@ -62,6 +63,7 @@ function condsOf(game: Game): Cond[] {
   }
   for (const pick of Object.values(game.cast ?? {})) out.push(...condsIn(pick));
   for (const step of stepsOf(game)) if ('when' in step) out.push(step.when);
+  for (const e of Object.values(game.endings)) for (const part of e.report ?? []) if (part.if) out.push(part.if);
   for (const step of stepsOf(game)) if ('choice' in step) for (const option of step.choice) if (option.if) out.push(option.if);
   return out;
 }
@@ -141,6 +143,14 @@ function checkStructure(game: Game) {
     if (puzzle.kind === 'code') Object.values(puzzle.near ?? {}).forEach((id) => used.add(id));
     if (puzzle.kind === 'order') puzzle.cards.forEach((id) => used.add(id));
     if (puzzle.kind === 'pieces') files.push(puzzle.art);
+    if (puzzle.kind === 'talk') {
+      if (!steps.some((s) => 'solve' in s && s.solve === puzzle.id)) fail(where, `talk puzzle "${puzzle.id}" has no answer that solves it`);
+      if (steps.some((s) => 'puzzle' in s && s.puzzle === puzzle.id)) fail(where, `talk puzzle "${puzzle.id}" cannot be opened as a puzzle`);
+    }
+  }
+  for (const step of steps) {
+    if ('solve' in step && game.puzzles.find((p) => p.id === step.solve)?.kind !== 'talk') fail(where, `"solve" needs a talk puzzle, not "${step.solve}"`);
+    if ('choice' in step && step.within !== undefined && !game.timed) fail(where, 'a timed choice needs "timed: true" on the game');
   }
   for (const d of game.deadlines) {
     used.add(d.notice);
@@ -149,6 +159,10 @@ function checkStructure(game: Game) {
   for (const [kind, e] of Object.entries(game.endings)) if (!game.routes || kind === 'gameover') {
     [e.title, ...e.lines].forEach((id) => used.add(id));
     if (e.art) files.push(e.art);
+    for (const part of e.report ?? []) {
+      [part.text, part.label].forEach((id) => id && used.add(id));
+      if (part.art) files.push(part.art);
+    }
   }
 
   for (const scene of game.scenes) {
@@ -164,7 +178,7 @@ function checkStructure(game: Game) {
   }
 
   for (const step of steps) {
-    if ('cg' in step && step.cg) files.push(step.cg);
+    if ('cg' in step && step.cg) files.push(step.cg, ...(step.frames ?? []));
     if ('say' in step) {
       used.add(step.say);
       if (step.who) used.add(step.who);
@@ -229,7 +243,7 @@ function settle(game: Game, start: State): { rest: State[]; ends: Set<string> } 
         break;
       }
       if ('choice' in step) {
-        for (const option of openOptions(step.choice, s)) todo.push({ ...structuredClone(s), queue: [...structuredClone(option.then), ...structuredClone(s.queue)] });
+        for (const then of [...openOptions(step.choice, s).map((o) => o.then), ...(step.late ? [step.late] : [])]) todo.push({ ...structuredClone(s), queue: [...structuredClone(then), ...structuredClone(s.queue)] });
         branched = true;
         break;
       }
@@ -268,7 +282,7 @@ function flagsThatMatter(game: Game): Set<string> {
             return [ways];
           }
           if (!('choice' in step)) return [step];
-          const effects = new Set(step.choice.map((o) => effect(o.then)));
+          const effects = new Set([...step.choice.map((o) => o.then), ...(step.late ? [step.late] : [])].map(effect));
           if (effects.size === 1) return [...effects][0] === '[]' ? [] : [[...effects]];
           flagsIn(step.choice.map((o) => o.if)).forEach((f) => matter.add(f));
           return [[...effects]];

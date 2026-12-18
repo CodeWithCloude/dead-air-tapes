@@ -56,6 +56,13 @@
 - An ending with `video: { file, subs }` plays that recording first (captions `[second, text id]` in the reader's language, a skip button), then the card. `art` puts a picture at the head of the card.
 - `cuts: true` gives a tape scene cuts: a room fades up from black when the picture changes, and a `sleep` step opens the next day on a black card with its label before the morning's lines.
 
+## Timed choices, one-try questions, file endings (tape 06)
+- A `choice` with `within` (seconds) is timed: a bar above the options runs down while the choice is on screen (not under the pause menu or the log); empty, the `late` script plays. "Slower" in the pause menu gives 1.6 times the time. The game sets `timed: true`.
+- A puzzle of kind `talk` is a question answered once in a plain `choice`; it is never opened. A `{ solve: id }` step in the answer that passes counts it as solved, with nothing on screen. Answers are remembered across nights with ordinary flags, and a `{ when }` in front of `solve` makes an answer pass only if it fits what was said before or what has been put away.
+- An ending with `report` (a list of `ReportPart`: `clip`, `head`, `p`, `item`, `photo`, `stamp`, each with an optional `if`) is a document to scroll through: the parts whose `if` holds on the final state are drawn as real text on paper (both languages), then the card's title, lines, tally and buttons at its foot. Styles: `.report*` in `player.css`.
+- A `cg` step with `frames` shows more stills after the first, `every` ms apart (default 700), and holds on the last, or with `loop` goes round for as long as the picture is up, through lines and a timed choice alike: one small movement in a still (tape 06: the eyes of the one from his head rolling in the peephole and on the losing-his-mind picture).
+- A tape without a stalker that wants "this night again" after a game over puts `{ mark: true }` first in the intro and in every `wake`.
+
 ## The stalker (tape 05)
 - `stalker`: from night `from`, every room entered and every `{ search: true }` step may bring it. Chance = `base[night]` + `perSearch` x searches that night (`heat`), up to `max`; 0 in a `safe` room until its night.
 - First a sign: the route's line in the notice strip and the `sign` cue, for `warn` seconds of exploring. Walking to another room avoids it, and that walk brings no new one.
@@ -64,7 +71,7 @@
 - Nothing else moves during a quick-time event. This is the one timed thing that is not the clock: the rule "the clock never moves in a mini-game" is about puzzles.
 
 ## What `npm run check` walks
-Every state of every game. Flags that only change which lines are read are left out of the state, so a talkative game stays small enough to walk. The random parts are taken out: a `route` step is walked down every route, a quick-time event counts as a way to game over and is otherwise won, and searches change nothing. Every ending of every route must be reachable.
+Every state of every game. Flags that only change which lines are read are left out of the state, so a talkative game stays small enough to walk. The random parts are taken out: a `route` step is walked down every route, a quick-time event counts as a way to game over and is otherwise won, a timed choice is also walked down its `late` script, and searches change nothing. A `talk` puzzle needs a `solve` step somewhere and no `puzzle` step. Every ending of every route must be reachable.
 
 ## Reader tools
 Text speed (slow / fast / instant), auto-advance, skip (only lines read before, stored across runs), log of 150 lines. Nothing outlines hotspots (rule: no item highlighting); only keyboard focus draws a box. Keys: Space / Enter next line, Esc pause, arrows change view, digits at a keypad.

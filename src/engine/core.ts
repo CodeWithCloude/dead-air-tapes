@@ -71,6 +71,10 @@ export function applyInstant(step: Step, s: State): boolean {
     if (!s.flags.includes(step.set)) s.flags.push(step.set);
     return true;
   }
+  if ('solve' in step) {
+    if (!s.solved.includes(step.solve)) s.solved.push(step.solve);
+    return true;
+  }
   if ('unset' in step) {
     s.flags = s.flags.filter((f) => f !== step.unset);
     return true;
@@ -81,6 +85,9 @@ export function applyInstant(step: Step, s: State): boolean {
   }
   if ('cg' in step) {
     s.cg = step.cg;
+    s.cgFrames = step.cg ? step.frames : undefined;
+    s.cgEvery = step.cg ? step.every : undefined;
+    s.cgLoop = step.cg ? step.loop : undefined;
     return true;
   }
   if ('search' in step) {
@@ -118,6 +125,7 @@ export function sleep(game: Game, s: State): boolean {
   s.scene = game.start;
   s.warned = [];
   s.cg = null;
+  s.cgFrames = undefined;
   s.heat = 0;
   s.queue = structuredClone(n.wake[s.night - 2] ?? []);
   if (game.stalker) {
