@@ -706,3 +706,194 @@ button.slot:hover {
     gap: 0.6rem;
   }
 }
+
+/* ---- quick-time event: one bar, one button, low on the picture so the thing stays in view ---- */
+.qte {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 5%;
+  width: min(92%, 26rem);
+  transform: translateX(-50%);
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.8rem 0.9rem 0.9rem;
+  background: rgba(8, 9, 10, 0.9);
+  border: 1px solid var(--line);
+  text-align: center;
+}
+
+.qte-how {
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.qte-bar {
+  position: relative;
+  height: 1.5rem;
+  background: #000;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.qte-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  background: var(--paper);
+}
+
+/* Timed press: a thin mark runs across, the band is where to press. */
+.qte-bar[data-kind='tap'] .qte-fill {
+  width: 4px;
+  margin-left: -2px;
+}
+
+.qte-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(169, 196, 179, 0.4);
+  border-inline: 1px solid var(--phosphor);
+}
+
+.qte-clock {
+  height: 3px;
+  background: var(--line);
+}
+
+.qte-time {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--red);
+}
+
+.qte-btn {
+  min-height: 3.4rem;
+  border: 1px solid var(--paper);
+  border-radius: 2px;
+  background: var(--bg-raised);
+  font: 700 1.1rem/1 var(--f-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.qte-btn:active {
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+
+/* ---- the recording an ending opens with ---- */
+.ending.ending-tape {
+  padding: 0;
+  background: #000;
+  justify-content: center;
+  align-items: center;
+}
+
+.ending-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.ending-sub {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 9%;
+  text-align: center;
+  font-size: clamp(14px, 2.6cqw, 22px);
+  line-height: 1.5;
+  color: #fff;
+  text-shadow: 0 0 4px #000, 0 1px 2px #000;
+  pointer-events: none;
+}
+
+.ending-sub:empty {
+  display: none;
+}
+
+.ending-skip {
+  position: absolute;
+  top: 3.5%;
+  right: 3.5%;
+  min-height: 44px;
+  opacity: 0.75;
+}
+
+.qte-bar:not([data-kind='tap']) .qte-band {
+  display: none;
+}
+
+/* The stalker's sign is a sentence, not a countdown: it wraps and keeps its case. */
+.notice.notice-sign {
+  width: min(92%, 34em);
+  white-space: normal;
+  text-align: center;
+  text-transform: none;
+  letter-spacing: 0;
+  font: 600 clamp(13px, 2.3cqw, 19px) / 1.35 var(--f-body);
+}
+
+/* ---- scene cuts (tape 05): rooms come up out of black, days open on a black card ---- */
+.art.art-in {
+  animation: art-in 0.55s ease-out;
+}
+
+@keyframes art-in {
+  from { opacity: 0; }
+}
+
+.cutcard {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #000;
+  animation: fade 0.5s ease-out;
+  transition: opacity 0.7s ease-in;
+}
+
+.cutcard p {
+  font: 400 clamp(22px, 6cqw, 54px) / 1 var(--f-osd);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--paper);
+  animation: fade 0.9s 0.35s ease-out both;
+}
+
+.cutcard.cutcard-out {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art.art-in, .cutcard, .cutcard p { animation: none; }
+  .cutcard { transition: none; }
+}
+
+/* An ending card with a picture: the picture is a wide band at its head, the card starts at the top. */
+.ending.ending-pictured {
+  justify-content: flex-start;
+  padding-top: 4cqw;
+}
+
+.ending-art {
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  animation: fade 1.6s ease-out;
+}
+
+.ending-pictured .ending-title {
+  font-size: clamp(22px, 5.5cqw, 52px);
+}

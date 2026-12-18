@@ -5,8 +5,8 @@ import { prefs, setPref } from './prefs';
 export const ui = {
   'site.name': { en: 'Dead Air Tapes', th: 'Dead Air Tapes' },
   'site.lede': {
-    en: 'Short horror stories on tape. Each one plays in a single sitting and ends four different ways.',
-    th: 'เรื่องสั้นสยองขวัญในม้วนเทป แต่ละม้วนเล่นจบในรอบเดียว และจบได้สี่แบบ',
+    en: 'Short horror stories on tape. Each one plays in a single sitting and can end in several ways.',
+    th: 'เรื่องสั้นสยองขวัญในม้วนเทป แต่ละม้วนเล่นจบในรอบเดียว และจบได้หลายแบบ',
   },
   'site.shelf': { en: 'On the shelf', th: 'บนชั้นวาง' },
   'site.count': { en: '{n} tape(s) in', th: 'มีเทป {n} ม้วน' },
@@ -96,6 +96,24 @@ export const ui = {
   'puzzle.up': { en: 'Move up', th: 'เลื่อนขึ้น' },
   'puzzle.down': { en: 'Move down', th: 'เลื่อนลง' },
   'puzzle.wrong': { en: 'That is not it. Try again.', th: 'ไม่ใช่ ลองใหม่อีกที' },
+  'qte.tap': { en: 'Press when the mark is inside the band.', th: 'กดตอนที่ขีดวิ่งเข้ามาอยู่ในแถบ' },
+  'qte.tap.btn': { en: 'Now', th: 'ตอนนี้' },
+  'qte.hold': { en: 'Press and hold. Do not let go until the bar is full.', th: 'กดค้างไว้ อย่าปล่อยจนกว่าแถบจะเต็ม' },
+  'qte.hold.btn': { en: 'Hold', th: 'กดค้าง' },
+  'qte.mash': { en: 'Press again and again until the bar is full.', th: 'กดรัวๆ จนกว่าแถบจะเต็ม' },
+  'qte.mash.btn': { en: 'Press', th: 'กด' },
+  'qte.left': { en: 'Misses left: {n}', th: 'พลาดได้อีก {n}' },
+  'qte.speed': { en: 'Quick-time events', th: 'จังหวะกดปุ่ม' },
+  'qte.normal': { en: 'Normal', th: 'ปกติ' },
+  'qte.slow': { en: 'Slower', th: 'ช้าลง' },
+  'end.skipTape': { en: 'Skip the tape', th: 'ข้ามเทป' },
+  'level.easy': { en: 'Easy', th: 'ง่าย' },
+  'level.normal': { en: 'Normal', th: 'ปกติ' },
+  'brief.level': { en: 'Difficulty', th: 'ระดับ' },
+  'brief.how2days': {
+    en: 'Nothing is timed, but a day only ends once its repair is done. The more you search, the sooner it comes; when its sign shows, leave the room.',
+    th: 'ไม่มีการจับเวลา แต่วันจะจบได้ก็ต่อเมื่อซ่อมบ้านเสร็จ ยิ่งค้นมากมันยิ่งมาเร็ว พอเห็นสัญญาณของมันให้ออกจากห้อง',
+  },
 } satisfies TextTable;
 
 export type UiKey = keyof typeof ui;

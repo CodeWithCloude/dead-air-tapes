@@ -5,16 +5,18 @@ export type Lang = 'en' | 'th';
 export type Row = { en: string; th: string };
 export type TextTable = Record<string, Row>;
 
-/** "item:<id>" | "flag:<id>" | "solved:<puzzleId>" | "night:<n>" | "level:<n>" (at least n), or a combination. */
+/** "item:<id>" | "flag:<id>" | "solved:<puzzleId>" | "night:<n>" | "level:<n>" (at least n) | "route:<id>", or a combination. */
 export type Cond = string | { not: Cond } | { all: Cond[] } | { any: Cond[] };
 
-export type Sfx = 'click' | 'pick' | 'lock' | 'wrong' | 'static' | 'sting' | 'knock' | 'chime' | 'ring' | 'door' | 'bell';
+export type Sfx = 'click' | 'pick' | 'lock' | 'wrong' | 'static' | 'sting' | 'knock' | 'chime' | 'ring' | 'door' | 'bell' | 'sign';
 
 /** One beat of script. Steps are plain JSON so a save can hold the unread remainder. */
 export type Step =
   | { say: string; who?: string }
   | { give: string }
   | { set: string }
+  /** Takes a flag away again. */
+  | { unset: string }
   | { go: string }
   | { puzzle: string }
   /** An option with `if` is only offered while its condition holds. Leave at least one without. */
@@ -26,6 +28,12 @@ export type Step =
   | { level: number }
   /** Runs one script or the other, judged at the moment it comes up. */
   | { when: Cond; then: Step[]; else?: Step[] }
+  /** Picks this run's route (see `Game.routes`); does nothing once one is picked. */
+  | { route: true }
+  /** A search: raises the chance that the tape's stalker turns up (see `Game.stalker`). */
+  | { search: true }
+  /** A quick-time event with the stalker, as its random visits end in; a script can stage one too. `true` draws the kind and shows that kind's picture and lines first. */
+  | { qte: true | QteKind }
   /** Ends the night: the next one starts, or game over on the last night. */
   | { sleep: true }
   /** Remembers this moment; a later `{ end: 'gameover' }` offers to play on from here. */
@@ -83,6 +91,8 @@ export interface Item {
   icon: string;
   /** Counts towards "found everything". */
   key?: boolean;
+  /** Belongs to one route only; left out, it belongs to every run. */
+  route?: string;
 }
 
 interface PuzzleBase {
@@ -90,6 +100,8 @@ interface PuzzleBase {
   name: string;
   prompt: string;
   solved: Step[];
+  /** Belongs to one route only; left out, it belongs to every run. */
+  route?: string;
 }
 
 export type Puzzle = PuzzleBase &
@@ -114,6 +126,38 @@ export interface Deadline {
 
 export type EndingId = 'good' | 'normal' | 'bad' | 'gameover';
 
+export interface Ending {
+  title: string;
+  lines: string[];
+  /** A picture at the head of the card (tape 05: who has the tape now). */
+  art?: string;
+  /** A recording played before the lines: the file, and captions as `[second, text id]`. */
+  video?: { file: string; subs: [number, string][] };
+}
+
+export type QteKind = 'tap' | 'hold' | 'mash';
+
+/**
+ * Something that turns up while the player explores. From night `from` on, every room entered and
+ * every `{ search }` step may bring it: the chance is `base[night]` plus `perSearch` for each search
+ * made that night. First comes a sign (a line on screen and the `sign` cue) for `warn` seconds;
+ * leaving the room in that time avoids it. Otherwise a quick-time event of a random kind follows.
+ * A miss costs one of `misses`; the last one is game over, back to that morning with one miss left.
+ */
+export interface Stalker {
+  from: number;
+  /** Chance per night, from night `from` on; the last entry holds for later nights. */
+  base: number[];
+  perSearch: number;
+  max: number;
+  warn: number;
+  misses: number;
+  /** Rooms it stays out of: scene id to the first night it comes in there after all (leave the night out for never). */
+  safe?: Record<string, number | null>;
+  /** Per route (or "" for a game without routes): the sign line, the lines of the last miss, and for each kind of event its own picture (its own camera angle) and lines. */
+  by: Record<string, { sign: string; over: string[]; kinds: Record<QteKind, { art: Pick; meet: string[]; won: string[]; lost: string[] }> }>;
+}
+
 export interface Game {
   id: string;
   /** Bump when scenes, items or script ids change; older saves are dropped. */
@@ -129,6 +173,17 @@ export interface Game {
   cover: string;
   start: string;
   intro: Step[];
+  /** Scene cuts: a room fades up from black when it changes, and a new night opens on a black card with its label. */
+  cuts?: true;
+  /** Left out: 'easy'. Shown on the shelf and the back of the box. */
+  difficulty?: 'easy' | 'normal';
+  /**
+   * Stories that share the tape: one is picked by a `{ route: true }` step. After a good ending the
+   * next run gets a route not yet finished that way; otherwise it is random. `label` names the counter
+   * on the box ("{n}/{total}"), which counts routes finished with the good ending.
+   */
+  routes?: { ids: string[]; label: string; endings: Record<string, Record<Exclude<EndingId, 'gameover'>, Ending>> };
+  stalker?: Stalker;
   /** Seconds of the day; `scale` in-game seconds pass per real second while exploring. Leave it out for a tape without time. */
   clock?: { start: number; end: number; scale: number };
   /**
@@ -160,7 +215,8 @@ export interface Game {
   scenes: Scene[];
   puzzles: Puzzle[];
   deadlines: Deadline[];
-  endings: Record<EndingId, { title: string; lines: string[] }>;
+  /** With `routes`, good, normal and bad come from there and only `gameover` is read from here. */
+  endings: Record<EndingId, Ending>;
   text: TextTable;
 }
 
@@ -174,6 +230,11 @@ export interface State {
   solved: string[];
   /** The hidden count moved by `{ level }` steps; missing in older saves. */
   level?: number;
+  /** The route this run is on, once picked. */
+  route?: string;
+  /** Searches made this night, and quick-time events missed in the whole run. */
+  heat?: number;
+  misses?: number;
   clock: number;
   /** Event picture on screen, if any. */
   cg?: string | null;

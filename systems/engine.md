@@ -11,9 +11,9 @@
 ## Code map
 | File | Job |
 |---|---|
-| `src/engine/types.ts` | Data model of a game: scenes, hotspots, rules, steps, items, puzzles, nights, cast, deadlines, endings |
-| `src/engine/core.ts` | Pure rules: conditions, rule picking, picture picking, ending verdict, deadlines, nights (`sleep`), per-night art, clock format. No DOM |
-| `src/engine/player.ts` | Stages a game as a visual novel: scene, character sprite, name plate and text box, choices, puzzles (code, pieces, order), clock, tray, pause menu, log, ending card |
+| `src/engine/types.ts` | Data model of a game: scenes, hotspots, rules, steps, items, puzzles, nights, cast, deadlines, endings, routes, stalker |
+| `src/engine/core.ts` | Pure rules: conditions, rule picking, picture picking, ending verdict, deadlines, nights (`sleep`), per-night art, clock format, route draw, stalker chance, ending ids. No DOM |
+| `src/engine/player.ts` | Stages a game as a visual novel: scene, character sprite, name plate and text box, choices, puzzles (code, pieces, order), clock, tray, pause menu, log, the stalker's sign and quick-time events, ending recording and card |
 | `src/engine/typewriter.ts` | Letter reveal by grapheme without re-wrapping |
 | `src/engine/audio.ts` | Plays a game's recorded files (`audio.bed` loops, `audio.sfx` cues; `bed: []` means silent rooms); anything missing or undecodable falls back to the built-in synth |
 | `src/games.ts` | Finds every `games/*/game.ts` and resolves asset URLs |
@@ -31,7 +31,8 @@
 - With `nights`, the clock running out plays `nights.forced`, then the next night starts at `game.start` with `nights.wake`; on the last night that is game over. `night:<n>` works in any condition, and scene `art`, hotspot `art` and `cast` can list one picture per night.
 - `nights.forced` can be one script or a list with one per night; `nights.labels` (text ids) replace "Night {n}" on screen. An item's `desc` can also be a list, one per night.
 - A scene's `still` is a condition; while it holds the clock does not run in that room (a safe room).
-- `clock` can be left out: no time on screen, nothing runs, and the back of the box says so. Such a game has no nights or deadlines.
+- `clock` can be left out: no time on screen, nothing runs, and the back of the box says so. Such a game has no deadlines. It may still have `nights` (days): they only end on a `sleep` step, and the last one ends with `{ end: true }`.
+- `{ unset: flag }` takes a flag away again (tape 05 uses one `rough` flag for whichever repair is today's).
 - `{ end: 'gameover' }` is a wrong move that ends the tape on the spot. `{ mark: true }` before it remembers the moment, and the game over card then offers to play on from there.
 - Event and puzzle pictures of the script ahead (inside choices too) are fetched early, so none comes up late.
 - A choice option can carry `if`; it is offered only while that holds. Every choice needs one option without it.
@@ -47,14 +48,29 @@
 - A `{ cg: file }` step puts an event picture over the scene and hides the hotspots; it stays until the script goes quiet or a `{ cg: null }` step.
 - A deadline whose `unless` is false when the clock reaches `at` gives game over. Going to bed (`end`) or the clock reaching `clock.end` asks `verdict()` for good / normal / bad.
 
+## Routes (tape 05)
+- `routes: { ids, label, endings }`: stories that share a tape. `{ route: true }` draws one: after a good ending, a route not yet finished that way; otherwise at random (`nextRoute`). `route:<id>` works in any condition.
+- An item or puzzle with `route` belongs to that run only; `tally` and `verdict` count shared things plus the run's own. Every route must have as many key items.
+- Good, normal and bad come from `routes.endings[route]`; progress stores them as `a:good`. `endingIds(game)` lists every ending of a tape (4, or 7 with two routes) for the shelf dots and the box.
+- `Progress.cleared` holds routes finished good; the box shows it as `label n/total`.
+- An ending with `video: { file, subs }` plays that recording first (captions `[second, text id]` in the reader's language, a skip button), then the card. `art` puts a picture at the head of the card.
+- `cuts: true` gives a tape scene cuts: a room fades up from black when the picture changes, and a `sleep` step opens the next day on a black card with its label before the morning's lines.
+
+## The stalker (tape 05)
+- `stalker`: from night `from`, every room entered and every `{ search: true }` step may bring it. Chance = `base[night]` + `perSearch` x searches that night (`heat`), up to `max`; 0 in a `safe` room until its night.
+- First a sign: the route's line in the notice strip and the `sign` cue, for `warn` seconds of exploring. Walking to another room avoids it, and that walk brings no new one.
+- Otherwise `{ qte: true }` (a script may stage one too) draws the kind at random: a timed press, a hold or a mash. Each kind has its own picture (its own camera angle) and `meet` / `won` / `lost` lines in `stalker.by[route].kinds`, shown before `{ qte: <kind> }` runs it. One button or Space / Enter. "Slower" in the pause menu gives 1.6 times the time (`prefs.qte`).
+- A miss adds to `misses` (shown as "Misses left"); the last one is game over, and "this morning again" goes back to the start of that day (`sleep` marks it) with one miss left.
+- Nothing else moves during a quick-time event. This is the one timed thing that is not the clock: the rule "the clock never moves in a mini-game" is about puzzles.
+
 ## What `npm run check` walks
-Every state of every game. Flags that only change which lines are read are left out of the state, so a talkative game stays small enough to walk.
+Every state of every game. Flags that only change which lines are read are left out of the state, so a talkative game stays small enough to walk. The random parts are taken out: a `route` step is walked down every route, a quick-time event counts as a way to game over and is otherwise won, and searches change nothing. Every ending of every route must be reachable.
 
 ## Reader tools
 Text speed (slow / fast / instant), auto-advance, skip (only lines read before, stored across runs), log of 150 lines. Nothing outlines hotspots (rule: no item highlighting); only keyboard focus draws a box. Keys: Space / Enter next line, Esc pause, arrows change view, digits at a keypad.
 
 ## Storage keys
-`dat.prefs`, `dat.progress.<id>`, `dat.save.<id>`. A save is dropped when the game's `rev` changes.
+`dat.prefs` (language, text speed, sound, quick-time pace), `dat.progress.<id>` (endings, read lines, routes cleared, whether the last run was good), `dat.save.<id>`. A save is dropped when the game's `rev` changes.
 
 ## Hosting
 Public repo, GitHub Pages at https://codewithcloude.github.io/dead-air-tapes/. Every push to `main` runs `.github/workflows/pages.yml` (check, build, deploy `dist/`). Limits to stay under: 100 MB per file, about 1 GB for the repo and for the published site. Keep art as webp and audio as ogg/mp3; if one tape needs more, host its media elsewhere rather than in git.

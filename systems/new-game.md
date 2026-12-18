@@ -12,7 +12,8 @@ Ask the user these before writing anything, and save the answers in `games/<id>/
 7. **Items**: how many key items, and which one is a tool (light, key).
 8. **Puzzles**: how many, and where each clue is found.
 9. **Time**: a clock or none? Start and end, each deadline and what must be done by then. Without a clock, what wrong move is game over?
-10. **Content notes** to show before play.
+10. **Difficulty** label (easy or normal), and whether there are routes, a stalker or quick-time events (see "Routes" and "The stalker" in `systems/engine.md`).
+11. **Content notes** to show before play.
 
 ## 2. Read the story
 `read_flow` on the StoryFlow project. Card types map like this:
@@ -39,6 +40,8 @@ games/<id>/
 - Hotspot `at` is `[x, y, width, height]` in percent of the 4:3 picture.
 - Every hotspot ends with a rule without `if`.
 - Several nights: `nights` plus `night:<n>` conditions; a `sleep` step ends a night. Puzzle kinds: `code`, `pieces`, `order`.
+- A puzzle the story lets the player skip is a `choice` in front of the `puzzle` step (tape 05: fix it properly, or patch it roughly and set a flag).
+- A `pieces` picture must look different in every tile, or it cannot be solved.
 - Bump `rev` when ids change after release.
 
 ## 4. Art and sound (GeminiBridge)
@@ -48,6 +51,7 @@ games/<id>/
 - Save as `.webp` in `assets/` and point `art` / `cover` at the file names.
 - Photographic tapes: one base room, then edit that same picture for every later version of it. Numbers on signs and buttons are printed by script afterwards. Generate the empty room first, ask Gemini to add the person to that same picture, then cut the changed rectangle with soft edges as the hotspot's `art`. Light, scale and legs then match the room.
 - Event pictures: 4:3 close-ups for the finds that matter, saved as `cg-<name>.webp` and shown with a `{ cg }` step. Keep numbers and dates out of them; Gemini draws them wrong.
+- Video (tape 05's ending recordings): ask Gemini to make a video from a still (about 8 seconds each), save it from the page's `<video>` source, then cut, join and stamp the date with `ffmpeg`. Keep each file small (720p or less, a few MB).
 - Sound: ask Gemini to "create music" as a "sound pack" (about 1 minute each): one music loop, one ambience, one pack per kind of cue (voice, interface clicks). One track can serve many rooms, slowed and dulled by script. Save the track from the page's `<video>` source through the signed-in page (CDP port 9333), cut with `ffmpeg` to `.ogg`, and list the files in `audio` with a volume each.
 
 ## 5. Finish

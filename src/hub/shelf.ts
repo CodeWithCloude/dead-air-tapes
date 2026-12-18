@@ -3,14 +3,16 @@ import { h } from '../dom';
 import { asset, BLANK_SLOTS, games } from '../games';
 import { gt, t } from '../i18n';
 import { loadProgress, loadSave } from '../prefs';
+import { endingIds } from '../engine/core';
 import type { Game } from '../engine/types';
 import { siteFooter, siteHeader } from './chrome';
 
 const pad = (n: number) => String(n).padStart(2, '0');
-const ENDINGS = 4;
 
 function tapeCard(game: Game): HTMLElement {
-  const found = loadProgress(game.id).endings.length;
+  const all = endingIds(game);
+  const ENDINGS = all.length;
+  const found = loadProgress(game.id).endings.filter((e) => all.includes(e)).length;
   const paused = loadSave(game.id, game.rev) !== null;
   const marks = Array.from({ length: ENDINGS }, (_, i) => h('i', { class: i < found ? 'on' : '' }));
   return h(
@@ -35,6 +37,7 @@ function tapeCard(game: Game): HTMLElement {
           'p',
           { class: 'label-meta' },
           h('span', {}, t('card.minutes', { n: game.minutes })),
+          h('span', { class: `level level-${game.difficulty ?? 'easy'}` }, t(`level.${game.difficulty ?? 'easy'}`)),
           h('span', { class: 'marks', role: 'img', 'aria-label': t('card.endings', { found, total: ENDINGS }) }, ...marks),
         ),
         h('span', { class: 'label-open' }, t('card.open'), ' →'),

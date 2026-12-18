@@ -381,3 +381,29 @@ a.tape:focus-visible {
     max-width: 14rem;
   }
 }
+
+/* Difficulty, printed on the rental sticker next to the length. */
+.level {
+  padding: 0.1em 0.45em;
+  border: 1px solid var(--paper-ink);
+}
+
+.level-normal {
+  background: var(--paper-ink);
+  color: var(--paper);
+}
+
+/* A tape with more than four endings: the dots wrap into two rows instead of squeezing the length. */
+.label-meta {
+  gap: 0.4rem;
+}
+
+.label-meta > span:first-child {
+  white-space: nowrap;
+}
+
+.marks {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 3.4rem;
+}

@@ -2,11 +2,12 @@
 // 1. Text coverage: every row has English and Thai, every id a game uses exists.
 // 2. Structure: scenes, items, puzzles and hotspot boxes are valid.
 // 3. Reachability: walks every state of each game and proves that good, normal,
-//    bad and game over can all be reached, and every key item can be picked up.
+//    bad and game over can all be reached (on every route, with the random parts taken out),
+//    and every key item can be picked up.
 import { existsSync, readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { join, resolve } from 'node:path';
-import { applyInstant, branch, forcedSteps, keyItems, newState, openOptions, pickRule, sleep, test, verdict, visibleHotspots } from '../src/engine/core';
+import { applyInstant, branch, endingIds, forcedSteps, keyItems, newState, openOptions, pickRule, sleep, test, verdict, visibleHotspots } from '../src/engine/core';
 import type { Cond, Game, Pick, Row, State, Step } from '../src/engine/types';
 
 const root = resolve(import.meta.dirname, '..');
@@ -97,7 +98,37 @@ function checkStructure(game: Game) {
 
   if (!sceneIds.has(game.start)) fail(where, `start scene "${game.start}" does not exist`);
   if (game.clock && game.clock.end <= game.clock.start) fail(where, 'clock ends before it starts');
-  if (!game.clock && (game.nights || game.deadlines.length)) fail(where, 'nights and deadlines need a clock');
+  if (!game.clock && game.deadlines.length) fail(where, 'deadlines need a clock');
+  const routeIds = game.routes?.ids ?? [];
+  if (game.routes) {
+    used.add(game.routes.label);
+    if (!steps.some((s) => 'route' in s)) fail(where, 'routes are listed but no step picks one');
+    for (const id of routeIds) {
+      const cards = game.routes.endings[id];
+      if (!cards) { fail(where, `route "${id}" has no endings`); continue; }
+      for (const card of Object.values(cards)) {
+        [card.title, ...card.lines, ...(card.video?.subs ?? []).map((x) => x[1]).filter(Boolean)].forEach((t) => used.add(t));
+        if (card.video) files.push(card.video.file);
+        if (card.art) files.push(card.art);
+      }
+      if (keyItems(game, id).length !== keyItems(game).length) fail(where, `route "${id}" has a different number of key items`);
+    }
+    for (const thing of [...game.items, ...game.puzzles]) if (thing.route && !routeIds.includes(thing.route)) fail(where, `"${thing.id}" belongs to missing route "${thing.route}"`);
+  }
+  if (game.stalker) {
+    const k = game.stalker;
+    if (!game.nights || k.from > game.nights.count) fail(where, 'the stalker never gets a night to come');
+    for (const id of routeIds.length ? routeIds : ['']) {
+      const lines = k.by[id];
+      if (!lines) { fail(where, `the stalker has no lines for route "${id}"`); continue; }
+      [lines.sign, ...lines.over].forEach((t) => used.add(t));
+      for (const scene of Object.values(lines.kinds)) {
+        [...scene.meet, ...scene.won, ...scene.lost].forEach((t) => used.add(t));
+        files.push(...filesIn(scene.art));
+      }
+    }
+    for (const scene of Object.keys(k.safe ?? {})) if (!sceneIds.has(scene)) fail(where, `the stalker's safe room "${scene}" does not exist`);
+  } else if (steps.some((s) => 'qte' in s || 'search' in s)) fail(where, 'a qte or search step needs a stalker');
   if (!keyItems(game).length) fail(where, 'no key items');
   if (!game.puzzles.length) fail(where, 'no puzzles');
 
@@ -113,7 +144,10 @@ function checkStructure(game: Game) {
     used.add(d.notice);
     if (game.clock && (d.at <= game.clock.start || d.at > game.clock.end)) fail(where, `deadline "${d.id}" is outside the clock`);
   }
-  for (const e of Object.values(game.endings)) [e.title, ...e.lines].forEach((id) => used.add(id));
+  for (const [kind, e] of Object.entries(game.endings)) if (!game.routes || kind === 'gameover') {
+    [e.title, ...e.lines].forEach((id) => used.add(id));
+    if (e.art) files.push(e.art);
+  }
 
   for (const scene of game.scenes) {
     used.add(scene.name);
@@ -145,7 +179,7 @@ function checkStructure(game: Game) {
   for (const atom of condsOf(game).flatMap(atoms)) {
     const [kind, id] = atom.split(':');
     const nightOk = kind === 'night' && Number(id) >= 1 && Number(id) <= (game.nights?.count ?? 0);
-    const known = kind === 'item' ? itemIds.has(id) : kind === 'flag' ? flagsSet.has(id) : kind === 'solved' ? puzzleIds.has(id) : kind === 'level' ? steps.some((s) => 'level' in s) && Number(id) > 0 : nightOk;
+    const known = kind === 'route' ? routeIds.includes(id) : kind === 'item' ? itemIds.has(id) : kind === 'flag' ? flagsSet.has(id) : kind === 'solved' ? puzzleIds.has(id) : kind === 'level' ? steps.some((s) => 'level' in s) && Number(id) > 0 : nightOk;
     if (!known) fail(where, `condition "${atom}" refers to nothing that exists`);
   }
 
@@ -171,9 +205,20 @@ function settle(game: Game, start: State): { rest: State[]; ends: Set<string> } 
         continue;
       }
       if ('end' in step) {
-        ends.add(step.end === 'gameover' ? 'gameover' : verdict(game, s));
+        ends.add(step.end === 'gameover' ? 'gameover' : (s.route ? `${s.route}:` : '') + verdict(game, s));
         branched = true;
         break;
+      }
+      if ('route' in step) {
+        // The draw is taken out: the walk goes down every route.
+        if (!game.routes || s.route) continue;
+        for (const id of game.routes.ids) todo.push({ ...structuredClone(s), route: id });
+        branched = true;
+        break;
+      }
+      if ('qte' in step) {
+        ends.add('gameover'); // missed often enough, it ends there; the walk carries on as if it was won
+        continue;
       }
       if ('sleep' in step) {
         if (sleep(game, s)) continue;
@@ -239,7 +284,7 @@ function flagsThatMatter(game: Game): Set<string> {
   return matter;
 }
 
-const keyOf = (s: State, matter: Set<string>) => [s.night, s.level ?? 0, s.scene, [...s.items].sort(), s.flags.filter((f) => matter.has(f)).sort(), [...s.solved].sort()].join('|');
+const keyOf = (s: State, matter: Set<string>) => [s.night, s.level ?? 0, s.route ?? '', s.scene, [...s.items].sort(), s.flags.filter((f) => matter.has(f)).sort(), [...s.solved].sort()].join('|');
 
 function checkReach(game: Game) {
   const where = game.id;
@@ -265,17 +310,18 @@ function checkReach(game: Game) {
       ...visibleHotspots(game, s).map((spot) => pickRule(spot, s)),
       ...game.scenes.find((x) => x.id === s.scene)!.exits.map((exit): Step[] => [{ go: exit.to }]),
     ];
-    if (game.nights) moves.push([...forcedSteps(game, s), { sleep: true }]); // the clock running out
+    if (game.nights && game.clock) moves.push([...forcedSteps(game, s), { sleep: true }]); // the clock running out
     for (const steps of moves) admit(settle(game, { ...structuredClone(s), queue: steps }));
   }
 
   // Running out the clock is an ending too: it is judged like going to bed.
   const states = [...seen.values()];
   if (game.clock && !game.nights) for (const s of states) if (game.deadlines.every((d) => test(d.unless, s))) ends.add(verdict(game, s));
+  if (game.stalker && states.some((s) => s.night >= game.stalker!.from)) ends.add('gameover'); // its visits can be missed
   if (game.nights && !ends.has('gameover')) fail(where, 'the game over ending cannot be reached');
   if (!game.nights && !game.deadlines.length && !ends.has('gameover')) fail(where, 'no deadline, no nights and no wrong move, so game over cannot happen');
 
-  for (const kind of ['good', 'normal', 'bad']) if (!ends.has(kind)) fail(where, `the ${kind} ending cannot be reached`);
+  for (const kind of endingIds(game)) if (kind !== 'gameover' && !ends.has(kind)) fail(where, `the ${kind} ending cannot be reached`);
   for (const d of game.deadlines) {
     if (test(d.unless, newState(game))) fail(where, `deadline "${d.id}" is already met at the start, so it can never fail`);
     if (!states.some((s) => test(d.unless, s))) fail(where, `deadline "${d.id}" can never be met`);
@@ -297,7 +343,7 @@ for (const folder of folders) {
   checkStructure(game);
   const before = errors.length;
   const states = checkReach(game);
-  if (errors.length === before) console.log(`ok  ${game.id}: ${Object.keys(game.text).length} lines in 2 languages, ${states} states walked, 4 endings reachable`);
+  if (errors.length === before) console.log(`ok  ${game.id}: ${Object.keys(game.text).length} lines in 2 languages, ${states} states walked, ${endingIds(game).length} endings reachable`);
 }
 
 if (errors.length) {

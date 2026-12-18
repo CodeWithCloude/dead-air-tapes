@@ -1,5 +1,5 @@
 // Pure rules of play: no DOM, no storage. The player and the check script share this.
-import type { Cond, EndingId, Game, Hotspot, Option, Pick, Scene, State, Step } from './types';
+import type { Cond, Ending, EndingId, Game, Hotspot, Option, Pick, Scene, State, Step } from './types';
 
 export function newState(game: Game): State {
   return {
@@ -27,6 +27,7 @@ export function test(cond: Cond | undefined, s: State): boolean {
     if (kind === 'solved') return s.solved.includes(id);
     if (kind === 'night') return s.night === Number(id);
     if (kind === 'level') return (s.level ?? 0) >= Number(id);
+    if (kind === 'route') return s.route === id;
     throw new Error(`Unknown condition "${cond}"`);
   }
   if ('not' in cond) return !test(cond.not, s);
@@ -70,12 +71,20 @@ export function applyInstant(step: Step, s: State): boolean {
     if (!s.flags.includes(step.set)) s.flags.push(step.set);
     return true;
   }
+  if ('unset' in step) {
+    s.flags = s.flags.filter((f) => f !== step.unset);
+    return true;
+  }
   if ('go' in step) {
     s.scene = step.go;
     return true;
   }
   if ('cg' in step) {
     s.cg = step.cg;
+    return true;
+  }
+  if ('search' in step) {
+    s.heat = (s.heat ?? 0) + 1;
     return true;
   }
   if ('level' in step) {
@@ -109,7 +118,13 @@ export function sleep(game: Game, s: State): boolean {
   s.scene = game.start;
   s.warned = [];
   s.cg = null;
+  s.heat = 0;
   s.queue = structuredClone(n.wake[s.night - 2] ?? []);
+  if (game.stalker) {
+    // A run that ends in front of the thing starts this morning again.
+    const { retry: _old, log: _log, ...now } = s;
+    s.retry = structuredClone(now);
+  }
   return true;
 }
 
@@ -138,13 +153,58 @@ export function shuffled(n: number, seed: number): number[] {
   return out;
 }
 
-export const keyItems = (game: Game) => game.items.filter((i) => i.key);
+/** True for a thing that belongs to the run on `route` (or to every run). Before a route is picked, only shared things count. */
+const onRoute = (thing: { route?: string }, route: string | undefined) => !thing.route || thing.route === route;
+
+/** The key items of one run. Without `route`, a game with routes counts the first one, as every route has as many. */
+export const keyItems = (game: Game, route = game.routes?.ids[0]) => game.items.filter((i) => i.key && onRoute(i, route));
+export const runPuzzles = (game: Game, route = game.routes?.ids[0]) => game.puzzles.filter((p) => onRoute(p, route));
 
 export function tally(game: Game, s: State) {
-  const keys = keyItems(game);
+  const keys = keyItems(game, s.route ?? game.routes?.ids[0]);
+  const puzzles = runPuzzles(game, s.route ?? game.routes?.ids[0]);
   const found = keys.filter((i) => s.items.includes(i.id)).length;
-  const solved = game.puzzles.filter((p) => s.solved.includes(p.id)).length;
-  return { found, items: keys.length, solved, puzzles: game.puzzles.length };
+  const solved = puzzles.filter((p) => s.solved.includes(p.id)).length;
+  return { found, items: keys.length, solved, puzzles: puzzles.length };
+}
+
+/** Every ending a tape can show, as stored in the progress: "good", or "a:good" on a tape with routes. */
+export function endingIds(game: Game): string[] {
+  const three = ['good', 'normal', 'bad'];
+  return [...(game.routes ? game.routes.ids.flatMap((r) => three.map((k) => `${r}:${k}`)) : three), 'gameover'];
+}
+
+/** The stored id and the card of the ending `kind` for this run. */
+export function endingOf(game: Game, s: State, kind: EndingId): { id: string; card: Ending } {
+  if (kind === 'gameover' || !game.routes) return { id: kind, card: game.endings[kind] };
+  const route = s.route ?? game.routes.ids[0];
+  return { id: `${route}:${kind}`, card: game.routes.endings[route][kind] };
+}
+
+/** The card behind a stored ending id. */
+export function endingCard(game: Game, id: string): Ending {
+  const [route, kind] = id.includes(':') ? id.split(':') : ['', id];
+  return route ? game.routes!.endings[route][kind as 'good'] : game.endings[kind as EndingId];
+}
+
+/**
+ * The route of a new run. After a good ending it is one not yet finished that way (if any is left);
+ * otherwise `roll` (0 to 1) picks among all of them.
+ */
+export function nextRoute(ids: string[], cleared: string[], lastGood: boolean, roll: number): string {
+  const open = ids.filter((id) => !cleared.includes(id));
+  const pool = lastGood && open.length ? open : ids;
+  return pool[Math.min(pool.length - 1, Math.floor(roll * pool.length))];
+}
+
+/** How likely the stalker is to come right now, 0 to 1. */
+export function stalkChance(game: Game, s: State): number {
+  const k = game.stalker;
+  if (!k || s.night < k.from) return 0;
+  const safeUntil = k.safe && s.scene in k.safe ? (k.safe[s.scene] ?? Infinity) : 0;
+  if (s.night < safeUntil) return 0;
+  const base = k.base[Math.min(s.night - k.from, k.base.length - 1)];
+  return Math.min(k.max, base + (s.heat ?? 0) * k.perSearch);
 }
 
 /**

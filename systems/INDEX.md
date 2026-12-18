@@ -16,10 +16,11 @@
 | 02 | `games/at-the-tone` | At the Tone / เมื่อสิ้นเสียงสัญญาณ | Script and rules complete: 2 hours, 6 scenes, 7 items, 5 puzzles. All pictures done. No music and no ambience, spoken time line in both languages, own text box colours |
 | 03 | `games/lift` | The Lift / ลิฟต์ | Built from the user's answers: 5 floors, 13 scenes, 5 items, 5 puzzles, no clock. 10 event pictures. Elevator music per floor, its voice in both languages |
 | 04 | `games/gamehouse` | GameHouse | Built from the user's answers: 10 scenes, 5 items, 5 puzzles, no clock, four questions with hidden suspicion. 14 event pictures. Her face turns into an analog-horror entity with the suspicion. One tune that decays, every line of the angel spoken in both languages |
+| 05 | `games/my-dog` | My Dog / หมาของผม | Built from the user's answers: 7 days without a clock, two routes drawn at random (0/2 on the box), 7 scenes, 6 of 9 evidence items and 5 of 8 puzzles a run, random visits with three quick-time events, an ending recording per route. Difficulty: normal |
 
 ## Scripts
 | Command | Job |
 |---|---|
 | `npm run dev` | Dev server on port 5183 |
 | `npm run build` | Type check, then static build to `dist/` (relative paths, ready for GitHub Pages) |
-| `npm run check` | Text coverage in both languages, structure, and a walk of every game state proving all four endings are reachable |
+| `npm run check` | Text coverage in both languages, structure, and a walk of every game state proving every ending is reachable (four, or seven on a tape with two routes) |

@@ -1,13 +1,11 @@
 // Back of the box: synopsis and facts for one tape, before the player starts.
 import { h } from '../dom';
-import { formatClock, keyItems } from '../engine/core';
-import type { EndingId } from '../engine/types';
+import { endingCard, endingIds, formatClock, keyItems, runPuzzles } from '../engine/core';
 import { asset, findGame } from '../games';
 import { gt, t } from '../i18n';
 import { loadProgress, loadSave } from '../prefs';
 import { siteFooter, siteHeader } from './chrome';
 
-const ORDER: EndingId[] = ['good', 'normal', 'bad', 'gameover'];
 
 export function mountBrief(root: HTMLElement, id: string) {
   const game = findGame(id);
@@ -20,10 +18,13 @@ export function mountBrief(root: HTMLElement, id: string) {
   const progress = loadProgress(game.id);
   const save = loadSave(game.id, game.rev);
   const fact = (label: string, value: string) => h('div', {}, h('dt', {}, label), h('dd', {}, value));
-  const endings = ORDER.map((kind) => {
-    const found = progress.endings.includes(kind);
-    return h('li', { class: found ? 'found' : '' }, h('span', {}, t(`end.${kind}`)), h('b', {}, found ? gt(game, game.endings[kind].title) : t('brief.locked')));
+  const order = endingIds(game);
+  const endings = order.map((id) => {
+    const found = progress.endings.includes(id);
+    const kind = id.split(':').pop() as 'good' | 'normal' | 'bad' | 'gameover';
+    return h('li', { class: found ? 'found' : '' }, h('span', {}, t(`end.${kind}`)), h('b', {}, found ? gt(game, endingCard(game, id).title) : t('brief.locked')));
   });
+  const routes = game.routes;
 
   root.replaceChildren(
     h(
@@ -56,13 +57,15 @@ export function mountBrief(root: HTMLElement, id: string) {
               'dl',
               { class: 'facts' },
               fact(t('brief.length'), t('card.minutes', { n: game.minutes })),
+              fact(t('brief.level'), t(`level.${game.difficulty ?? 'easy'}`)),
+              routes && fact(gt(game, routes.label), `${progress.cleared.filter((r) => routes.ids.includes(r)).length}/${routes.ids.length}`),
               fact(t('brief.items'), String(keyItems(game).length)),
-              fact(t('brief.puzzles'), String(game.puzzles.length)),
+              fact(t('brief.puzzles'), String(runPuzzles(game).length)),
               fact(t('brief.notes'), gt(game, game.notes)),
             ),
             h('h2', {}, t('brief.howto')),
-            h('ol', { class: 'howto' }, h('li', {}, t('brief.how1')), h('li', {}, t(game.clock ? 'brief.how2' : 'brief.how2free')), h('li', {}, t('brief.how3'))),
-            h('h2', {}, t('brief.endings'), ` ${progress.endings.length}/${ORDER.length}`),
+            h('ol', { class: 'howto' }, h('li', {}, t('brief.how1')), h('li', {}, t(game.clock ? 'brief.how2' : game.stalker ? 'brief.how2days' : 'brief.how2free')), h('li', {}, t('brief.how3'))),
+            h('h2', {}, t('brief.endings'), ` ${progress.endings.filter((e) => order.includes(e)).length}/${order.length}`),
             h('ul', { class: 'endings' }, ...endings),
           ),
         ),

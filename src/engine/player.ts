@@ -5,11 +5,11 @@ import { asset } from '../games';
 import { gt, lang, setLang, t } from '../i18n';
 import { clearSave, loadProgress, loadSave, prefs, saveProgress, setPref, writeSave, type TextSpeed } from '../prefs';
 import { hush, play, setBedLevel, setMusic, speak, startBed, stopBed, useSounds } from './audio';
-import { applyInstant, branch, byNight, clockStands, forcedSteps, formatClock, keyItems, missedDeadline, newState, openOptions, pickRule, rewind, sceneArt, shuffled, sleep, tally, test, verdict, visibleHotspots } from './core';
+import { applyInstant, branch, byNight, clockStands, endingOf, forcedSteps, formatClock, keyItems, missedDeadline, newState, nextRoute, openOptions, pickRule, rewind, sceneArt, shuffled, sleep, stalkChance, tally, test, verdict, visibleHotspots } from './core';
 import { type, type Typing } from './typewriter';
-import type { EndingId, Game, Puzzle, State, Step } from './types';
+import type { EndingId, Game, Puzzle, QteKind, State, Step } from './types';
 
-type Mode = 'explore' | 'say' | 'choice' | 'puzzle' | 'end';
+type Mode = 'explore' | 'say' | 'choice' | 'puzzle' | 'qte' | 'cut' | 'end';
 const LOG_LIMIT = 150;
 const TICK_MS = 200;
 
@@ -38,6 +38,10 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
   let lastHotspot = '';
   let keyboard = false;
   let sinceSave = 0;
+  /** Seconds left of the stalker's sign, while one is up. Not saved: a reload lets it pass. */
+  let sign: number | null = null;
+  let rollDue = false;
+  let qte: { key(down: boolean): void; stop(): void } | null = null;
 
   // ---- frame -------------------------------------------------------------
   const art = h('img', { class: 'art', alt: '', draggable: 'false' });
@@ -55,6 +59,8 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
   const caption = h('div', { class: 'caption', hidden: true }, who, line, h('span', { class: 'caption-next', 'aria-hidden': 'true' }, '▼'));
   const choices = h('div', { class: 'choices', hidden: true });
   const puzzleBox = h('div', { class: 'puzzle', hidden: true });
+  const qteBox = h('div', { class: 'qte', hidden: true });
+  const cutCard = h('div', { class: 'cutcard', hidden: true });
   const ending = h('div', { class: 'ending', hidden: true });
   const stage = h(
     'div',
@@ -72,6 +78,8 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     caption,
     choices,
     puzzleBox,
+    qteBox,
+    cutCard,
     ending,
   );
 
@@ -113,6 +121,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     caption.hidden = next !== 'say';
     choices.hidden = next !== 'choice';
     puzzleBox.hidden = next !== 'puzzle';
+    qteBox.hidden = next !== 'qte';
     deck.querySelector<HTMLElement>('.deck-tools')!.inert = next === 'end';
     drawClock();
   }
@@ -126,7 +135,15 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       if (cg.getAttribute('src') !== picture) cg.src = picture;
     }
     const src = asset(game, sceneArt(sc, state));
-    if (art.getAttribute('src') !== src) art.src = src;
+    if (art.getAttribute('src') !== src) {
+      art.src = src;
+      if (game.cuts) {
+        // A cut to another room comes up out of black.
+        art.classList.remove('art-in');
+        void art.offsetWidth;
+        art.classList.add('art-in');
+      }
+    }
     setMusic(sc.music ? asset(game, byNight(sc.music, state)) : null, game.audio?.music);
     setBedLevel(sc.bed ?? 1);
     stage.classList.toggle('lit', hasLight());
@@ -171,7 +188,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
   }
 
   function drawTray() {
-    const keys = keyItems(game);
+    const keys = keyItems(game, state.route ?? game.routes?.ids[0]);
     const held = game.items.filter((i) => state.items.includes(i.id));
     const cells = held.map((item) =>
       h(
@@ -199,11 +216,20 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
 
   const clockRuns = () => mode === 'explore' && !menu.open && !logSheet.open;
 
-  osdClock.hidden = !game.clock;
+  osdClock.hidden = !game.clock && !game.stalker;
+  const stalker = () => (game.stalker ? game.stalker.by[state.route ?? ''] : undefined);
 
   function drawClock() {
     if (game.clock) osdClock.textContent = formatClock(state.clock);
+    else if (game.stalker) osdClock.textContent = state.night >= game.stalker.from && mode !== 'end' ? t('qte.left', { n: Math.max(0, game.stalker.misses - (state.misses ?? 0)) }) : '';
     osdState.textContent = game.nights && mode !== 'end' ? nightLabel() : '';
+    if (sign !== null && mode !== 'end') {
+      notice.hidden = false;
+      notice.classList.add('notice-sign');
+      notice.textContent = gt(game, stalker()!.sign);
+      return;
+    }
+    notice.classList.remove('notice-sign');
     const pending = game.deadlines.find((d) => state.clock >= d.at - d.warn && state.clock < d.at && !test(d.unless, state));
     notice.hidden = !pending || mode === 'end';
     if (pending) {
@@ -250,6 +276,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
   /** Runs the queue until something needs the player: a line, a choice, a puzzle or the end. */
   function pump() {
     clearTimeout(lineTimer);
+    cutCard.hidden = true;
     typing?.cancel();
     typing = null;
     hush();
@@ -263,11 +290,42 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
         continue;
       }
       if ('end' in step) return finish(step.end === 'gameover' ? 'gameover' : verdict(game, state));
+      if ('qte' in step) {
+        if (step.qte !== true) return showQte(step.qte);
+        // The kind is drawn first, so the picture and the lines on the way in belong to it.
+        const kind = (['tap', 'hold', 'mash'] as const)[Math.floor(Math.random() * 3)];
+        const scene = stalker()!.kinds[kind];
+        state.queue.splice(0, 1, { cg: byNight(scene.art, state) }, ...scene.meet.map((id): Step => ({ say: id })), { qte: kind });
+        continue;
+      }
+      if ('route' in step) {
+        if (game.routes && !state.route) state.route = nextRoute(game.routes.ids, progress.cleared, progress.lastGood, Math.random());
+        state.queue.shift();
+        continue;
+      }
       if ('sleep' in step) {
         if (!sleep(game, state)) return finish('gameover');
         play('static');
-        showToast(nightLabel());
         sprite.hidden = true;
+        if (game.cuts) {
+          // Black, the new day's label, then the morning.
+          setMode('cut');
+          drawScene();
+          drawTray();
+          save();
+          cutCard.replaceChildren(h('p', {}, nightLabel()));
+          cutCard.hidden = false;
+          cutCard.classList.remove('cutcard-out');
+          lineTimer = window.setTimeout(() => {
+            cutCard.classList.add('cutcard-out');
+            lineTimer = window.setTimeout(() => {
+              cutCard.hidden = true;
+              pump();
+            }, 700);
+          }, 1900);
+          return;
+        }
+        showToast(nightLabel());
         continue; // the queue is now the next night's opening
       }
       if ('puzzle' in step) {
@@ -282,6 +340,12 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
         }
         if ('sfx' in step) play(step.sfx);
         if ('cg' in step && step.clear) sprite.hidden = true;
+        if ('search' in step) rollDue = true;
+        if ('go' in step && step.go !== state.scene) {
+          // Walking out while its sign is up is how it is avoided; that walk brings no new one.
+          rollDue = sign === null;
+          sign = null;
+        }
         applyInstant(step, state);
       }
       state.queue.shift();
@@ -293,7 +357,108 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     setMode('explore');
     drawScene();
     drawTray();
+    if (rollDue && sign === null && Math.random() < stalkChance(game, state)) {
+      sign = (game.stalker!.warn) * pace();
+      play('sign');
+    }
+    rollDue = false;
+    drawClock();
     save();
+  }
+
+  /** Quick-time events run this much longer for a player who asked for the slow ones. */
+  const pace = () => (prefs.qte === 'slow' ? 1.6 : 1);
+
+  /**
+   * One of three quick-time events, picked at random: press as the marker crosses the band,
+   * hold until the bar is full, or press fast enough to fill it. One button, or Space / Enter.
+   */
+  function showQte(kind: QteKind) {
+    setSkip(false);
+    setMode('qte');
+    save();
+    const k = pace();
+    const fill = h('i', { class: 'qte-fill' });
+    const band = h('i', { class: 'qte-band' });
+    const bar = h('div', { class: 'qte-bar', 'data-kind': kind }, band, fill);
+    const button = h('button', { class: 'qte-btn', type: 'button' }, t(`qte.${kind}.btn`));
+    const time = h('i', { class: 'qte-time' });
+    qteBox.replaceChildren(h('p', { class: 'qte-how' }, t(`qte.${kind}`)), bar, h('div', { class: 'qte-clock' }, time), button);
+    if (keyboard) button.focus();
+
+    const READY = 1100 * k; // time to read what to do before anything moves
+    const start = performance.now() + READY;
+    let frame = 0;
+    let over = false;
+    let held = false;
+    let heldSince = 0;
+    let presses = 0;
+    const bandAt = 0.2 + Math.random() * 0.5;
+    const BAND = 0.2;
+    const SWEEP = 1500 * k;
+    const PASSES = 3;
+    const HOLD_FOR = 3000;
+    const HOLD_GRACE = 2200 * k;
+    const MASH = 14;
+    const MASH_TIME = 4200 * k;
+    if (kind === 'tap') band.style.cssText = `left:${bandAt * 100}%;width:${BAND * 100}%`;
+    const limit = kind === 'tap' ? SWEEP * PASSES : kind === 'hold' ? HOLD_GRACE + HOLD_FOR : MASH_TIME;
+
+    const done = (won: boolean) => {
+      if (over) return;
+      over = true;
+      cancelAnimationFrame(frame);
+      qte = null;
+      const lines = stalker()!;
+      const scene = lines.kinds[kind];
+      const limitHit = !won && (state.misses = (state.misses ?? 0) + 1) >= game.stalker!.misses;
+      state.heat = 0;
+      play(won ? 'click' : 'wrong');
+      state.queue.shift();
+      const say = (ids: string[]): Step[] => ids.map((id) => ({ say: id }));
+      state.queue.unshift(...(won ? say(scene.won) : limitHit ? [...say(scene.lost), ...say(lines.over), { end: 'gameover' } as Step] : say(scene.lost)));
+      pump();
+    };
+    /** Where the marker is on its way back and forth, 0 to 1. */
+    const marker = (now: number) => {
+      const turn = (now - start) / SWEEP;
+      const part = turn % 1;
+      return Math.floor(turn) % 2 ? 1 - part : part;
+    };
+    const tick = () => {
+      const now = performance.now();
+      const passed = now - start;
+      time.style.width = `${Math.max(0, Math.min(1, 1 - passed / limit)) * 100}%`;
+      if (passed >= 0) {
+        if (kind === 'tap') fill.style.left = `${marker(now) * 100}%`;
+        if (kind === 'hold') {
+          const got = held ? now - heldSince : 0;
+          fill.style.width = `${Math.min(1, got / HOLD_FOR) * 100}%`;
+          if (got >= HOLD_FOR) return done(true);
+          if (!held && passed > HOLD_GRACE) return done(false);
+        }
+        if (kind === 'mash') fill.style.width = `${(presses / MASH) * 100}%`;
+        if (kind !== 'hold' && passed >= limit) return done(false);
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    const key = (down: boolean) => {
+      const now = performance.now();
+      if (over || now < start) return;
+      if (kind === 'tap' && down) return done(Math.abs(marker(now) - (bandAt + BAND / 2)) <= BAND / 2);
+      if (kind === 'mash' && down && ++presses >= MASH) return done(true);
+      if (kind === 'hold') {
+        if (down && !held) (held = true), (heldSince = now);
+        else if (!down && held) return done(now - heldSince >= HOLD_FOR); // let go too soon, unless the bar was full
+      }
+    };
+    button.addEventListener('pointerdown', (e) => (e.preventDefault(), key(true)));
+    button.addEventListener('pointerup', () => key(false));
+    button.addEventListener('pointercancel', () => key(false));
+    button.addEventListener('pointerleave', () => held && key(false));
+    button.addEventListener('contextmenu', (e) => e.preventDefault());
+    qte = { key, stop: () => ((over = true), cancelAnimationFrame(frame)) };
+    frame = requestAnimationFrame(tick);
   }
 
   function showLine(step: Extract<Step, { say: string }>) {
@@ -518,14 +683,26 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     const stoppedAt = formatClock(state.clock).slice(0, 5);
     setMode('end');
     sprite.hidden = true;
+    sign = null;
+    qte?.stop();
+    qte = null;
+    const { id: endingId, card: data } = endingOf(game, state, kind);
+    if (kind !== 'gameover' && game.routes && state.route) {
+      progress.lastGood = kind === 'good';
+      if (kind === 'good' && !progress.cleared.includes(state.route)) progress.cleared.push(state.route);
+    }
     const again = kind === 'gameover' && rewind(state);
+    if (again && game.stalker) {
+      // That morning again, with one miss left.
+      state.misses = game.stalker.misses - 1;
+      if (state.retry) state.retry.misses = state.misses;
+    }
     if (again) writeSave(game.id, state); // ejecting here keeps the place too
     else clearSave(game.id);
-    if (!progress.endings.includes(kind)) progress.endings.push(kind);
-    saveProgress(game.id, { endings: progress.endings, seen: [...seen] });
-    play(kind === 'good' || kind === 'normal' ? 'static' : 'sting');
+    if (!progress.endings.includes(endingId)) progress.endings.push(endingId);
+    saveProgress(game.id, { ...progress, seen: [...seen] });
+    if (!data.video) play(kind === 'good' || kind === 'normal' ? 'static' : 'sting');
 
-    const data = game.endings[kind];
     const lines = h('div', { class: 'ending-lines' });
     const after = h(
       'div',
@@ -540,8 +717,41 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       ),
     );
     ending.dataset.kind = kind;
-    ending.replaceChildren(h('p', { class: 'ending-kind' }, t(`end.${kind}`)), h('h2', { class: 'ending-title' }, gt(game, data.title)), lines, after);
+    const picture = data.art ? h('img', { class: 'ending-art', alt: '', draggable: 'false', src: asset(game, data.art) }) : null;
+    ending.classList.toggle('ending-pictured', !!picture);
+    const card: HTMLElement[] = [...(picture ? [picture] : []), h('p', { class: 'ending-kind' }, t(`end.${kind}`)), h('h2', { class: 'ending-title' }, gt(game, data.title)), lines, after];
     ending.hidden = false;
+    const showCard = () => {
+      ending.classList.remove('ending-tape');
+      ending.replaceChildren(...card);
+      lineTimer = window.setTimeout(next, 1200);
+    };
+    if (data.video) {
+      // The recording first, captions in the reader's language; then the card says who watched it.
+      const subs = data.video.subs;
+      const sub = h('p', { class: 'ending-sub' });
+      const film = h('video', { class: 'ending-video', src: asset(game, data.video.file), playsinline: true, preload: 'auto' });
+      film.muted = !prefs.sound;
+      const close = () => {
+        if (!film.isConnected) return;
+        film.pause();
+        if (prefs.sound) startBed();
+        showCard();
+      };
+      film.addEventListener('timeupdate', () => {
+        const now = subs.filter(([at]) => at <= film.currentTime).at(-1);
+        sub.textContent = now && now[1] ? gt(game, now[1]) : '';
+      });
+      film.addEventListener('ended', close);
+      film.addEventListener('error', close);
+      const skipFilm = h('button', { class: 'btn ending-skip', type: 'button', onclick: close }, t('end.skipTape'), ' ▶▶');
+      ending.classList.add('ending-tape');
+      ending.replaceChildren(film, sub, skipFilm);
+      setMusic(null);
+      stopBed();
+      film.play().catch(() => film.setAttribute('controls', ''));
+      if (keyboard) skipFilm.focus();
+    }
 
     let index = 0;
     const next = () => {
@@ -557,7 +767,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       const spoken = voice(`|${id}`);
       typing = type(p, gt(game, id), () => (lineTimer = window.setTimeout(() => void spoken.then(next), 900)));
     };
-    lineTimer = window.setTimeout(next, 1200);
+    if (!data.video) showCard();
   }
 
   function restart() {
@@ -572,6 +782,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     typing?.cancel();
     hush();
     ending.hidden = true;
+    ending.replaceChildren(); // stops a recording that is still playing
     lastHotspot = '';
     detail.textContent = '';
     menu.close();
@@ -636,6 +847,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
         if (prefs.sound) startBed();
         else (stopBed(), hush());
       }),
+      ...(game.stalker ? [group(t('qte.speed'), [['normal', t('qte.normal')], ['slow', t('qte.slow')]], prefs.qte, (v) => setPref('qte', v))] : []),
       group(t('site.lang'), [['en', 'English'], ['th', 'ไทย']], lang(), (v) => (save(), setLang(v))),
       h('button', { class: 'btn', type: 'button', onclick: restart }, '◀◀ ', t('play.restart')),
       h('a', { class: 'btn', href: `#/tape/${game.id}` }, '⏏ ', t('play.quit')),
@@ -660,7 +872,12 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     keyboard = true;
     if (menu.open || logSheet.open) return;
     const onButton = (e.target as Element).closest?.('button, a');
-    if (e.key === 'Escape') {
+    if (mode === 'qte') {
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        if (!e.repeat) qte?.key(true);
+      }
+    } else if (e.key === 'Escape') {
       if (mode === 'puzzle') leavePuzzle();
       else if (mode !== 'end') openMenu();
     } else if (mode === 'say' && (e.key === ' ' || e.key === 'Enter') && !onButton) {
@@ -676,12 +893,16 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       if (exit) run([{ go: exit.to }]);
     }
   };
+  const onKeyUp = (e: KeyboardEvent) => {
+    if (mode === 'qte' && (e.key === ' ' || e.key === 'Enter')) qte?.key(false);
+  };
   const onPointer = () => (keyboard = false);
   const onSheetClose = () => drawClock();
 
   stage.addEventListener('click', onStageClick);
   stage.addEventListener('pointermove', onMove);
   document.addEventListener('keydown', onKey);
+  document.addEventListener('keyup', onKeyUp);
   document.addEventListener('pointerdown', onPointer);
   menu.addEventListener('close', onSheetClose);
   logSheet.addEventListener('close', onSheetClose);
@@ -691,6 +912,14 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     const now = performance.now();
     const dt = Math.min(1, (now - last) / 1000);
     last = now;
+    if (sign !== null && clockRuns() && !document.hidden) {
+      // Its sign is up: the time to walk out of the room is running.
+      sign -= dt;
+      if (sign <= 0) {
+        sign = null;
+        return run([{ qte: true }]);
+      }
+    }
     if (!game.clock || !clockRuns() || document.hidden || clockStands(game, state)) return;
     state.clock += dt * game.clock.scale;
     drawClock();
@@ -720,7 +949,9 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     setMusic(null);
     stopBed();
     useSounds(null);
+    qte?.stop();
     document.removeEventListener('keydown', onKey);
+    document.removeEventListener('keyup', onKeyUp);
     document.removeEventListener('pointerdown', onPointer);
   };
 }

@@ -161,6 +161,11 @@ export function play(name: Sfx) {
     case 'bell':
       chime(c, 2093, 0);
       break;
+    case 'sign': // a floorboard giving under a weight, somewhere close
+      tone(c, 'sawtooth', 96, 70, 0.14, 0.5);
+      burst(c, 520, 6, 0.16, 0.35);
+      tone(c, 'sine', 62, 48, 0.3, 0.7, 0.45);
+      break;
     case 'chime':
       chime(c, 1318, 0);
       chime(c, 1046, 0.35);

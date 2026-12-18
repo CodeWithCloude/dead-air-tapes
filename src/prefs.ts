@@ -1,16 +1,22 @@
 // Everything kept in localStorage: player preferences, per-tape progress shared by
 // all runs (endings found, lines already read), and the one resume save per tape.
-import type { EndingId, Lang, State } from './engine/types';
+import type { Lang, State } from './engine/types';
 
 export type TextSpeed = 'slow' | 'fast' | 'instant';
 export interface Prefs {
   lang: Lang;
   textSpeed: TextSpeed;
   sound: boolean;
+  /** Quick-time events at their own pace or with longer windows. */
+  qte: 'normal' | 'slow';
 }
 export interface Progress {
-  endings: EndingId[];
+  /** Ending ids as `endingIds()` lists them: "good", or "a:good" on a tape with routes. */
+  endings: string[];
   seen: string[];
+  /** Routes finished with the good ending, and whether the last run ended that way. */
+  cleared: string[];
+  lastGood: boolean;
 }
 
 const KEY = 'dat.';
@@ -32,7 +38,7 @@ function write(key: string, value: unknown) {
   }
 }
 
-export const prefs: Prefs = read<Prefs>('prefs', { lang: 'en', textSpeed: 'fast', sound: true });
+export const prefs: Prefs = read<Prefs>('prefs', { lang: 'en', textSpeed: 'fast', sound: true, qte: 'normal' });
 
 export function setPref<K extends keyof Prefs>(key: K, value: Prefs[K]) {
   prefs[key] = value;
@@ -40,7 +46,7 @@ export function setPref<K extends keyof Prefs>(key: K, value: Prefs[K]) {
 }
 
 export const loadProgress = (gameId: string) =>
-  read<Progress>(`progress.${gameId}`, { endings: [], seen: [] });
+  read<Progress>(`progress.${gameId}`, { endings: [], seen: [], cleared: [], lastGood: false });
 
 export const saveProgress = (gameId: string, p: Progress) => write(`progress.${gameId}`, p);
 

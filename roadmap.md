@@ -5,6 +5,7 @@
 3. **Publish**: GitHub Pages build from `dist/`.
 4. **Tape 02 "At the Tone"** (done): playable from start to end with final pictures and voices; published.
 5. **Tape 03 "The Lift"** (done): playable from start to end with final pictures, music and voice; published.
-6. **Tape 04 "GameHouse"** (now): built with final pictures, tune and voices; published.
-7. **More tapes**: one folder each; add puzzle kinds to the engine only when a story needs one (item combine, dial, sequence).
-8. **Shelf extras** once there are three or more tapes: sort, an endings gallery, a hidden tape unlocked by finishing the others.
+6. **Tape 04 "GameHouse"** (done): built with final pictures, tune and voices; published.
+7. **Tape 05 "My Dog"** (now): two routes, days without a clock, random visits with quick-time events, difficulty labels, ending recordings.
+8. **More tapes**: one folder each; add puzzle kinds to the engine only when a story needs one (item combine, dial, sequence).
+9. **Shelf extras** once there are three or more tapes: sort, an endings gallery, a hidden tape unlocked by finishing the others.
