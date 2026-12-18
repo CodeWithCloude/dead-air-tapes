@@ -15,8 +15,5 @@
 - [ ] GameHouse: user to listen to the angel (Thai and English), the tune as it decays, and the made sounds
 - [ ] My Dog: user play-through and feedback on story, pictures, puzzles and how hard the quick-time events are
 - [ ] My Dog: user to watch both ending recordings with sound (the muttering is Gemini's; nobody has listened to it, and the captions are the lines it was asked to say)
-- [ ] My Dog: route B days 5 to 7 of the recording are stills without his voice: Gemini's daily video limit ran out after six clips. Run `vbatch.sh` for b5, b6, b7 (notes folder, `art-sources/my-dog/`), then recut with `cut_tape.py` and add the captions
-- [ ] My Dog: route A days 5 and 6 of the recording are stills too, because Gemini's video drew the animal ordinary again; try once more with the whole body kept in frame
 - [ ] My Dog: the sign has one synth cue for both routes; record claws for A and a man clearing his throat for B (needs a per-route cue in `stalker.by`)
 - [ ] My Dog: no recorded room tone or cues yet (engine synth)
-- [ ] My Dog: the three ending pictures of route B (`end-b-good/normal/bad`) are missing: Gemini's daily picture limit ran out. Run the last three lines of `batch3.sh`, `build_mydog.py`, then give route B its `art` in `game.ts`

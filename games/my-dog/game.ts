@@ -98,8 +98,7 @@ const wake: Step[][] = [
 const tape = (route: string, kind: string, video?: Ending['video']): Ending => ({
   title: `end.${route}.${kind}`,
   lines: [1, 2, 3].map((n) => `end.${route}.${kind}.${n}`),
-  // Route B's three pictures are not made yet (Gemini's daily limit): see todo.md.
-  art: route === 'a' ? `end-${route}-${kind}.webp` : undefined,
+  art: `end-${route}-${kind}.webp`,
   video,
 });
 const endingsOf = (route: string, video?: Ending['video']) => ({ good: tape(route, 'good', video), normal: tape(route, 'normal', video), bad: tape(route, 'bad', video) });
@@ -128,7 +127,7 @@ const game: Game = {
     endings: {
       // Caption times come from art-sources/my-dog/cut_tape.py, which prints them.
       a: endingsOf('a', { file: 'tape-a.mp4', subs: [[0.7, 'sub.d1'], [6.8, ''], [7.5, 'sub.a4'], [13.6, ''], [14.3, 'sub.a5'], [20.4, ''], [21.1, 'sub.a6'], [27.2, ''], [27.9, 'sub.a7'], [35.5, '']] }),
-      b: endingsOf('b', { file: 'tape-b.mp4', subs: [[0.7, 'sub.d1'], [6.8, ''], [7.5, 'sub.b4'], [13.6, '']] }),
+      b: endingsOf('b', { file: 'tape-b.mp4', subs: [[0.7, 'sub.d1'], [6.8, ''], [7.5, 'sub.b4'], [13.6, ''], [14.3, 'sub.b5'], [20.4, ''], [21.1, 'sub.b6'], [27.2, ''], [27.9, 'sub.b7'], [35.5, '']] }),
     },
   },
   stalker: {

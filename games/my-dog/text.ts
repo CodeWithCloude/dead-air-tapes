@@ -847,6 +847,9 @@ export const text: TextTable = {
   'sub.a6': { en: 'Don\'t look at me like that. Good boy. Good boy. Please. I\'m trying, okay? I\'m trying.', th: 'อย่ามองผมแบบนั้น เด็กดี เด็กดีนะ ขอร้อง ผมพยายามอยู่ โอเคไหม ผมพยายามอยู่' },
   'sub.a7': { en: 'It\'s not Duke. Oh God, it\'s not Duke. Sis, if you get this tape...', th: 'มันไม่ใช่ดุ๊ก พระเจ้า มันไม่ใช่ดุ๊ก พี่ ถ้าพี่ได้เทปม้วนนี้...' },
   'sub.b4': { en: 'He came back this morning. He keeps watching my hands. He doesn\'t want the leash. He just watches my hands.', th: 'มันกลับมาเมื่อเช้า มันเอาแต่มองมือผม มันไม่เอาสายจูง มันมองแต่มือผม' },
+  'sub.b5': { en: 'Those aren\'t paws. Tell me those aren\'t... look at its feet. It picked up my spoon.', th: 'นั่นไม่ใช่อุ้งเท้า บอกผมทีว่าไม่ใช่... ดูเท้ามันสิ มันหยิบช้อนของผมขึ้นมา' },
+  'sub.b6': { en: 'It\'s doing what I did yesterday. Everything I did yesterday. It measured itself on the door.', th: 'มันทำสิ่งที่ผมทำเมื่อวาน ทุกอย่างที่ผมทำเมื่อวาน มันวัดตัวเองกับประตู' },
+  'sub.b7': { en: 'It\'s got a face. That\'s my... no. No, stay there. Stay there.', th: 'มันมีหน้า นั่นมันหน้าของ... ไม่ ไม่ อยู่ตรงนั้น อยู่ตรงนั้นนะ' },
 
   // ---- endings: who played the tape ----
   'end.a.good': { en: 'The Barn', th: 'โรงนา' },

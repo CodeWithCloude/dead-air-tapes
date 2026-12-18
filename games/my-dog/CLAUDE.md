@@ -40,6 +40,6 @@ Rooms by id, each `-d` (day), `-n` (dark) and `-n2` (darker, days 6 and 7); `cg-
 Its visits: `qte-<route>-<tap|hold|mash>-<1|2>`, one camera angle per kind of event (his hand held out; from under the table or behind the door; the door being held), `1` for days 4 and 5, `2` after. Each kind has its own lines (`meet/won/lost.<route>.<kind>`).
 Endings: `end-<route>-<kind>` shows who has the tape now; `tape-a.mp4`, `tape-b.mp4` are the recordings (640x480, date burnt in top left, a camcorder cut between days). Dates and numbers are printed by script.
 
-Where Gemini's clip drew the animal ordinary again (A days 5 and 6), the recording uses the still with hand-held movement under the clip's sound. Route B days 5 to 7 are stills without his voice until Gemini's daily video limit allows the clips (`vbatch.sh`), then `cut_tape.py` needs its `PLAN` and the captions in `game.ts` updated.
+Every shot of both recordings is a Gemini clip made from that day's still. Ask for the whole animal to stay in frame with its proportions as drawn, or the video turns it back into an ordinary dog. `cut_tape.py` can also move a still like a hand-held camera where a clip is missing.
 
 Sources and scripts (`build_mydog.py`, `cut_tape.py`, `gen.mjs`, `vid.mjs`, `prompts/`, `video/`) are outside the repo, in the session notes folder, `art-sources/my-dog/`. The sign has one synth cue for both routes; the room tone is the engine's synth.
