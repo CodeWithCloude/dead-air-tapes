@@ -1,5 +1,6 @@
 # To do
 
+- [ ] Tape 07: design again from the start with the user (old build removed, off the shelf)
 - [ ] My Room: user play-through and feedback on story, art and puzzles
 - [ ] My Room: let one night's clock run out for real (15 min) to see the forced sleep in the browser
 - [ ] My Room: user to listen to `night`, `knock`, `click`, `lock`, `pick`, `wrong` (cut by waveform, not by ear)
@@ -21,5 +22,3 @@
 - [ ] Ajumma: user to judge how far the one from his head is distorted each night, and the rolling eyes in the peephole (night 3) and on the losing-his-mind picture
 - [ ] Ajumma: no recorded sound yet (engine synth): slippers, keys, the bolt of 301, a knock, room tone
 - [ ] Ajumma: read the ending file on a real phone (long scroll, small photos)
-- [ ] Hare: user play-through and feedback on story, the three art stages, puzzles and how tight the clapping is
-- [ ] Hare: user to listen to the bright tune, its worn loops, the opening chorus and the ring's song in both languages (Gemini's singing; nobody has checked the words by ear)

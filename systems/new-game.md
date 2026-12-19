@@ -7,7 +7,7 @@ Ask the user these before writing anything, and save the answers in `games/<id>/
 2. **Characters**: who is the player, who else appears, who or what is the threat?
 3. **Setting**: which country and place, when (year), how many rooms? Ask for names too: never pick Thai names yourself.
 4. **Story shape**: opening, the twist, and how many endings (any number, decided per tape) and one sentence for each.
-5. **Art**: drawing style for backgrounds and for the character sprites, palette, references.
+5. **Art**: drawing style for backgrounds and for the character sprites, palette, references. For an Entity, bring analog-horror references for its shape before designing it.
 6. **Sound**: room tone, key cues, any voice.
 7. **Items**: how many key items, and which one is a tool (light, key).
 8. **Puzzles**: how many, and where each clue is found. Keep them easy: the clue is close by and in plain sight, and the prompt says what to look for; the engine adds help after wrong tries.
