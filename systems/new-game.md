@@ -15,6 +15,8 @@ Ask the user these before writing anything, and save the answers in `games/<id>/
 10. **Difficulty** label (easy or normal), and whether there are routes, a stalker, quick-time events or timed choices (see "Routes" and "The stalker" in `systems/engine.md`).
 11. **Content notes** to show before play.
 
+The box text (`tagline`, `synopsis`, `notes`) is what a player reads before playing: it sets up the premise and stops there. No twist, no later day, nothing an ending decides, and content notes name kinds of content (a child in danger, death), never who or how (user, 2026-12-19).
+
 ## 2. Read the story
 `read_flow` on the StoryFlow project. Card types map like this:
 

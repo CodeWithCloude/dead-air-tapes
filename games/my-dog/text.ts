@@ -6,14 +6,14 @@ import type { TextTable } from '../../src/engine/types';
 
 export const text: TextTable = {
   title: { en: 'My Dog', th: 'หมาของผม' },
-  tagline: { en: 'Duke was gone for one night. Something came back wearing his collar.', th: 'ดุ๊กหายไปคืนเดียว แล้วก็มีบางอย่างใส่ปลอกคอของมันกลับมา' },
+  tagline: { en: 'Seven days on a farm, with a dog who has never once left your side.', th: 'เจ็ดวันในบ้านไร่ กับหมาที่ไม่เคยห่างตัวเลยสักครั้ง' },
   synopsis: {
-    en: 'October 1997. Jonathan sold his apartment in the city and moved to a farmhouse with nobody else in sight, just him, his dog Duke and a camcorder he promised his sister he would use. The house needs something fixed every single day. On the third day Duke is gone, and on the fourth he is sitting at the front door, cleaner than when he left, taking half a beat too long to answer to his name. There are four days left, the house still needs fixing, and the more Jonathan goes looking through it, the more often the thing comes to see what he is doing.',
-    th: 'ตุลาคม 1997 โจนาธานขายห้องในเมืองแล้วย้ายมาอยู่บ้านไร่ที่มองไปทางไหนก็ไม่เห็นบ้านใคร มีแค่เขา หมาชื่อดุ๊ก กับกล้องวิดีโอที่สัญญากับพี่สาวไว้ว่าจะถ่ายให้ดู บ้านหลังนี้มีอะไรให้ซ่อมทุกวัน พอวันที่สามดุ๊กก็หายไป และวันที่สี่มันกลับมานั่งอยู่หน้าประตู ตัวสะอาดกว่าตอนที่หาย และหันมาช้าไปครึ่งจังหวะเวลาถูกเรียกชื่อ เหลืออีกสี่วัน บ้านยังต้องซ่อม และยิ่งโจนาธานรื้อค้นบ้านมากเท่าไหร่ มันก็ยิ่งเดินมาดูบ่อยขึ้นว่าเขากำลังทำอะไร',
+    en: 'October 1997. Jonathan sold his apartment in the city and moved to a farmhouse with not one other house in sight: just him, his dog Duke, and a camcorder he promised his sister he would use to show her the place. The house was cheap enough that he did not dare ask why, and something in it needs fixing every single day. Duke follows him everywhere, as he always has, except that there are two spots on this farm he will not go near.',
+    th: 'ตุลาคม 1997 โจนาธานขายห้องในเมืองแล้วย้ายมาอยู่บ้านไร่ที่มองไปทางไหนก็ไม่เห็นบ้านใคร มีแค่เขา หมาชื่อดุ๊ก กับกล้องวิดีโอที่สัญญากับพี่สาวไว้ว่าจะถ่ายที่นี่ให้ดู บ้านหลังนี้ราคาถูกจนเขาไม่กล้าถามเหตุผล และมีอะไรให้ซ่อมทุกวัน ส่วนดุ๊กก็เดินตามเขาไปทุกที่เหมือนที่ทำมาตลอด เว้นแต่มีอยู่สองจุดในไร่นี้ที่มันไม่ยอมเข้าใกล้เลย',
   },
   notes: {
-    en: 'A pet that does not come back, an animal body and a face out of shape, the lead dies in every ending, isolation, timed button presses. No blood, no body shown, no harm to an animal on screen.',
-    th: 'สัตว์เลี้ยงที่หายแล้วไม่ได้กลับมา ร่างกายสัตว์และใบหน้าที่ผิดรูป ตัวเอกตายทุกฉากจบ ความโดดเดี่ยว มีช่วงที่ต้องกดปุ่มให้ทันเวลา ไม่มีเลือด ไม่มีภาพศพ และไม่มีภาพทำร้ายสัตว์',
+    en: 'An animal in danger, bodies and faces out of shape, death, isolation, timed button presses. No blood and no harm to an animal on screen.',
+    th: 'สัตว์ตกอยู่ในอันตราย ร่างกายและใบหน้าที่ผิดรูป ความตาย ความโดดเดี่ยว มีช่วงที่ต้องกดปุ่มให้ทันเวลา ไม่มีเลือด และไม่มีภาพทำร้ายสัตว์',
   },
   retry: { en: 'This morning again', th: 'เริ่มเช้าวันนี้ใหม่' },
   routes: { en: 'Entities', th: 'Entity' },

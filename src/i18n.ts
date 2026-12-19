@@ -111,8 +111,8 @@ export const ui = {
   'level.normal': { en: 'Normal', th: 'ปกติ' },
   'brief.level': { en: 'Difficulty', th: 'ระดับ' },
   'brief.how2days': {
-    en: 'Nothing is timed, but a day only ends once its repair is done. The more you search, the sooner it comes; when its sign shows, leave the room.',
-    th: 'ไม่มีการจับเวลา แต่วันจะจบได้ก็ต่อเมื่อซ่อมบ้านเสร็จ ยิ่งค้นมากมันยิ่งมาเร็ว พอเห็นสัญญาณของมันให้ออกจากห้อง',
+    en: 'Nothing is timed, but a day only ends once its repair is done. The more you search the house, the greater the risk; when a warning comes up on screen, leave that room.',
+    th: 'ไม่มีการจับเวลา แต่วันจะจบได้ก็ต่อเมื่อซ่อมบ้านเสร็จ ยิ่งค้นบ้านมากก็ยิ่งเสี่ยง เมื่อมีคำเตือนขึ้นบนจอให้ออกจากห้องนั้น',
   },
 } satisfies TextTable;
 
