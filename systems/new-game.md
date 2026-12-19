@@ -17,18 +17,8 @@ Ask the user these before writing anything, and save the answers in `games/<id>/
 
 The box text (`tagline`, `synopsis`, `notes`) is what a player reads before playing: it sets up the premise and stops there. No twist, no later day, nothing an ending decides, and content notes name kinds of content (a child in danger, death), never who or how (user, 2026-12-19).
 
-## 2. Read the story
-`read_flow` on the StoryFlow project. Card types map like this:
-
-| StoryFlow card | Becomes |
-|---|---|
-| location | a scene (`scenes[]`), one picture each |
-| item | an item; key items count towards the ending |
-| story | `say` lines in a hotspot rule or the intro |
-| choice | a `choice` step |
-| character | a speaker (`who`) |
-| ending | text of good / normal / bad / game over |
-| note | rules for the designer, not shown in game |
+## 2. Write the plan
+No StoryFlow (user, 2026-12-20). Write the story plan under the answers in `games/<id>/CLAUDE.md`: scenes, story beats, items, puzzles, endings, short. Check every line against the answers before building.
 
 ## 3. Build the folder
 ```

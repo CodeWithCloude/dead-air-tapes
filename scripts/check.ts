@@ -42,7 +42,7 @@ function stepsOf(game: Game): Step[] {
   walk(game.intro);
   if (game.nights) [...forcedOf(game), ...game.nights.wake].forEach(walk);
   game.scenes.forEach((s) => s.hotspots.forEach((h) => h.rules.forEach((r) => walk(r.do))));
-  game.puzzles.forEach((p) => walk(p.solved));
+  game.puzzles.forEach((p) => [p.solved, 'fail' in p ? p.fail : []].forEach(walk));
   return out;
 }
 
@@ -133,7 +133,7 @@ function checkStructure(game: Game) {
     }
     for (const scene of Object.keys(k.safe ?? {})) if (!sceneIds.has(scene)) fail(where, `the stalker's safe room "${scene}" does not exist`);
   } else if (steps.some((s) => 'qte' in s || 'search' in s)) fail(where, 'a qte or search step needs a stalker');
-  if (!keyItems(game).length) fail(where, 'no key items');
+  if (!keyItems(game).length && !game.oneEnding) fail(where, 'no key items');
   if (!game.puzzles.length) fail(where, 'no puzzles');
 
   for (const item of game.items) [item.name, item.desc].flat().forEach((id) => used.add(id));
@@ -144,6 +144,7 @@ function checkStructure(game: Game) {
     if (puzzle.kind === 'order') puzzle.cards.forEach((id) => used.add(id));
     if ((puzzle.kind === 'order' || puzzle.kind === 'code') && puzzle.art) files.push(puzzle.art);
     if (puzzle.kind === 'pieces') files.push(puzzle.art);
+    if (puzzle.kind === 'walk') files.push(...puzzle.art);
     if (puzzle.kind === 'talk') {
       if (!steps.some((s) => 'solve' in s && s.solve === puzzle.id)) fail(where, `talk puzzle "${puzzle.id}" has no answer that solves it`);
       if (steps.some((s) => 'puzzle' in s && s.puzzle === puzzle.id)) fail(where, `talk puzzle "${puzzle.id}" cannot be opened as a puzzle`);
@@ -254,6 +255,7 @@ function settle(game: Game, start: State): { rest: State[]; ends: Set<string> } 
         win.solved.push(puzzle.id);
         win.queue.unshift(...structuredClone(puzzle.solved));
         todo.push(win); // solved; the loop carries on as "stepped away"
+        if ('fail' in puzzle) todo.push({ ...structuredClone(s), queue: [...structuredClone(puzzle.fail), ...structuredClone(s.queue)] });
       }
     }
     if (!branched) rest.push(s);
@@ -295,7 +297,7 @@ function flagsThatMatter(game: Game): Set<string> {
         if (effects.size > 1) flagsIn(spot.rules.map((r) => r.if)).forEach((f) => matter.add(f));
         if (effects.size > 1 || !effects.has('[]')) flagsIn([spot.show]).forEach((f) => matter.add(f));
       }
-    [game.intro, ...forcedOf(game), ...(game.nights?.wake ?? []), ...game.puzzles.map((p) => p.solved)].forEach(effect);
+    [game.intro, ...forcedOf(game), ...(game.nights?.wake ?? []), ...game.puzzles.flatMap((p) => ('fail' in p ? [p.solved, p.fail] : [p.solved]))].forEach(effect);
     flagsIn(game.deadlines.map((d) => d.unless)).forEach((f) => matter.add(f));
   }
   return matter;
@@ -351,7 +353,8 @@ function checkReach(game: Game) {
 const { ui } = await import('../src/i18n');
 checkTable('ui', ui);
 
-const folders = readdirSync(join(root, 'games'), { withFileTypes: true }).filter((d) => d.isDirectory());
+// A folder without game.ts is a tape still being planned (CLAUDE.md only).
+const folders = readdirSync(join(root, 'games'), { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(join(root, 'games', d.name, 'game.ts')));
 for (const folder of folders) {
   const mod = await import(pathToFileURL(join(root, 'games', folder.name, 'game.ts')).href);
   const game: Game = mod.default;

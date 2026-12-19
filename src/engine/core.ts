@@ -100,7 +100,8 @@ export function applyInstant(step: Step, s: State): boolean {
   }
   if ('mark' in step) {
     const { retry: _old, log: _log, ...now } = s;
-    s.retry = structuredClone({ ...now, queue: s.queue.slice(1) });
+    // `level` is written even at 0, or going back would leave the later count in place.
+    s.retry = structuredClone({ ...now, level: now.level ?? 0, queue: s.queue.slice(1) });
     return true;
   }
   return 'sfx' in step;
@@ -179,12 +180,13 @@ export function tally(game: Game, s: State) {
 /** Every ending a tape can show, as stored in the progress: "good", or "a:good" on a tape with routes. */
 export function endingIds(game: Game): string[] {
   const three = ['good', 'normal', 'bad'];
+  if (game.oneEnding) return ['good', 'gameover'];
   return [...(game.routes ? game.routes.ids.flatMap((r) => three.map((k) => `${r}:${k}`)) : three), 'gameover'];
 }
 
 /** The stored id and the card of the ending `kind` for this run. */
 export function endingOf(game: Game, s: State, kind: EndingId): { id: string; card: Ending } {
-  if (kind === 'gameover' || !game.routes) return { id: kind, card: game.endings[kind] };
+  if (kind === 'gameover' || !game.routes) return { id: kind, card: game.endings[kind]! };
   const route = s.route ?? game.routes.ids[0];
   return { id: `${route}:${kind}`, card: game.routes.endings[route][kind] };
 }
@@ -192,7 +194,7 @@ export function endingOf(game: Game, s: State, kind: EndingId): { id: string; ca
 /** The card behind a stored ending id. */
 export function endingCard(game: Game, id: string): Ending {
   const [route, kind] = id.includes(':') ? id.split(':') : ['', id];
-  return route ? game.routes!.endings[route][kind as 'good'] : game.endings[kind as EndingId];
+  return route ? game.routes!.endings[route][kind as 'good'] : game.endings[kind as EndingId]!;
 }
 
 /**
@@ -222,6 +224,7 @@ export function stalkChance(game: Game, s: State): number {
  * (gameover is not judged here: it comes from a missed deadline, the last night running out or an `{ end: 'gameover' }` step.)
  */
 export function verdict(game: Game, s: State): Exclude<EndingId, 'gameover'> {
+  if (game.oneEnding) return 'good';
   const t = tally(game, s);
   const allItems = t.found === t.items;
   const allPuzzles = t.solved === t.puzzles;

@@ -3,7 +3,7 @@
 | Need | Read |
 |---|---|
 | How the site and engine are built, which file does what | `systems/engine.md` |
-| Starting a new tape: questions to ask, file format, StoryFlow and GeminiBridge steps | `systems/new-game.md` |
+| Starting a new tape: questions to ask, the plan, file format, GeminiBridge steps | `systems/new-game.md` |
 | Look of the site and player | `systems/art-direction.md` |
 | What is left to do | `todo.md` |
 | Where the project is going | `roadmap.md` |
@@ -18,7 +18,7 @@
 | 04 | `games/gamehouse` | GameHouse | Built from the user's answers: 10 scenes, 5 items, 5 puzzles, no clock, four questions with hidden suspicion. 14 event pictures. Her face turns into an analog-horror entity with the suspicion. One tune that decays, every line of the angel spoken in both languages |
 | 05 | `games/my-dog` | My Dog / หมาของผม | Built from the user's answers: 7 days without a clock, two routes drawn at random (0/2 on the box), 7 scenes, 6 of 9 evidence items and 5 of 8 puzzles a run, random visits with three quick-time events, an ending recording per route. Difficulty: normal |
 | 06 | `games/ajumma` | Ajumma / ป้า | Built from the user's answers: 5 nights without a clock, 7 scenes, 5 traces (key items), 10 puzzles (5 obstacles, 5 one-try questions), timed choices, endings as a file to scroll (newspaper cutting, then police summary) that changes with every trace and answer. Difficulty: normal. No recorded sound yet |
-| 07 | (none) | The Hare and the Tortoise / กระต่ายกับเต่า | Off the shelf since 2026-12-20: the first build went against the user's design choices, so the tape is being designed again from the start |
+| 07 | `games/hare` | The Hare and the Tortoise / กระต่ายกับเต่า | Built from the user's answers: 4 parts (race, loop, ritual, walk out), no clock, no items, 6 scenes, 3 puzzles (the way by the map, clapping back, walking beside), one ending and four game overs. Cartoon turning to analog-horror photographs. A bright tune that wears out, a ritual song sung in both languages. Difficulty: easy |
 
 ## Scripts
 | Command | Job |

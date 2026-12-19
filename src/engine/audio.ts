@@ -124,6 +124,12 @@ export function play(name: Sfx) {
   if (!c) return;
   if (cues[name]) return void sample(c, cues[name]);
   switch (name) {
+    case 'clap':
+      burst(c, 1500, 0.8, 0.5, 0.08);
+      break;
+    case 'step':
+      burst(c, 260, 1, 0.35, 0.3);
+      break;
     case 'click':
       burst(c, 2400, 2, 0.12, 0.04);
       break;

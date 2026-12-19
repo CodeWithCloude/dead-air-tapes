@@ -8,7 +8,7 @@ export type TextTable = Record<string, Row>;
 /** "item:<id>" | "flag:<id>" | "solved:<puzzleId>" | "night:<n>" | "level:<n>" (at least n) | "route:<id>", or a combination. */
 export type Cond = string | { not: Cond } | { all: Cond[] } | { any: Cond[] };
 
-export type Sfx = 'click' | 'pick' | 'lock' | 'wrong' | 'static' | 'sting' | 'knock' | 'chime' | 'ring' | 'door' | 'bell' | 'sign';
+export type Sfx = 'clap' | 'step' | 'click' | 'pick' | 'lock' | 'wrong' | 'static' | 'sting' | 'knock' | 'chime' | 'ring' | 'door' | 'bell' | 'sign';
 
 /** One beat of script. Steps are plain JSON so a save can hold the unread remainder. */
 export type Step =
@@ -119,6 +119,16 @@ export type Puzzle = PuzzleBase &
     | { kind: 'order'; cards: string[]; art?: string }
     /** A question answered once, in a `choice`; never opened as a puzzle. A `{ solve }` step in the right answer counts it. */
     | { kind: 'talk' }
+    /**
+     * Clap back a rhythm (tape 07): each round is played, then tapped back. `rounds` are the pauses between claps in ms,
+     * `sound` the clap. A third miss runs `fail`.
+     */
+    | { kind: 'clap'; rounds: number[][]; sound: Sfx; fail: Step[] }
+    /**
+     * Walk beside somebody without getting ahead (tape 07): they step every `every` ms, the player steps with a button.
+     * One step ahead of them is warned once; the next time runs `fail`. `art` is shown as the walk goes, first to last.
+     */
+    | { kind: 'walk'; steps: number; every: number; art: string[]; sound: Sfx; fail: Step[] }
   );
 
 export interface Deadline {
@@ -242,7 +252,9 @@ export interface Game {
   puzzles: Puzzle[];
   deadlines: Deadline[];
   /** With `routes`, good, normal and bad come from there and only `gameover` is read from here. */
-  endings: Record<EndingId, Ending>;
+  endings: Record<'good' | 'gameover', Ending> & Partial<Record<'normal' | 'bad', Ending>>;
+  /** The story has one way to finish: every `{ end: true }` is it (`endings.good`), and there is no tally (tape 07). */
+  oneEnding?: true;
   text: TextTable;
 }
 

@@ -47,6 +47,8 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
   let choiceTimer = 0;
   let frameTimer = 0;
   let framesOf = '';
+  /** Stops the timers of a clapping or walking puzzle. */
+  let puzzleStop: (() => void) | null = null;
 
   // ---- frame -------------------------------------------------------------
   const art = h('img', { class: 'art', alt: '', draggable: 'false' });
@@ -103,6 +105,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
   const slots = h('ul', { class: 'tray-slots' });
   const detail = h('p', { class: 'tray-detail', 'aria-live': 'polite' });
   const tray = h('footer', { class: 'tray' }, h('p', { class: 'tray-label' }, t('play.tray')), slots, detail);
+  tray.hidden = !game.items.length;
 
   const menu = h('dialog', { class: 'sheet' });
   const logSheet = h('dialog', { class: 'sheet sheet-log' });
@@ -126,6 +129,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     caption.hidden = next !== 'say';
     choices.hidden = next !== 'choice';
     puzzleBox.hidden = next !== 'puzzle';
+    if (next !== 'puzzle') (puzzleStop?.(), (puzzleStop = null));
     qteBox.hidden = next !== 'qte';
     deck.querySelector<HTMLElement>('.deck-tools')!.inert = next === 'end';
     drawClock();
@@ -283,8 +287,10 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       if ('choice' in step && step.late) fetchAhead(step.late);
       if ('when' in step) [step.then, step.else ?? []].forEach(fetchAhead);
       const puzzle = 'puzzle' in step ? game.puzzles.find((p) => p.id === step.puzzle) : undefined;
-      const file = 'cg' in step ? step.cg : puzzle && puzzle.kind !== 'talk' ? (puzzle.art ?? null) : null;
-      for (const one of [file, ...('cg' in step ? (step.frames ?? []) : [])]) {
+      // What a puzzle leads to as well, so the picture after it is not late.
+      if (puzzle) [puzzle.solved, 'fail' in puzzle ? puzzle.fail : []].forEach(fetchAhead);
+      const file = 'cg' in step ? step.cg : puzzle && 'art' in puzzle && typeof puzzle.art === 'string' ? puzzle.art : null;
+      for (const one of [file, ...('cg' in step ? (step.frames ?? []) : []), ...(puzzle?.kind === 'walk' ? puzzle.art : [])]) {
         if (!one || fetched.has(one)) continue;
         const image = new Image();
         image.src = asset(game, one);
@@ -603,6 +609,8 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     const leave = h('button', { class: 'puzzle-leave', type: 'button', onclick: leavePuzzle }, t('puzzle.leave'));
     if (puzzle.kind === 'pieces') return showPieces(puzzle, head, message, leave);
     if (puzzle.kind === 'order') return showOrder(puzzle, head, message, leave);
+    if (puzzle.kind === 'clap') return showClap(puzzle, head, message, leave);
+    if (puzzle.kind === 'walk') return showWalk(puzzle, head, message, leave);
     const cells = h('p', { class: 'code', 'aria-live': 'polite' });
     const key = (label: string, fn: () => void, cls = '') => h('button', { class: `key ${cls}`, type: 'button', onclick: fn }, label);
     const pad = h('div', { class: 'keys' });
@@ -623,6 +631,134 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     state.queue.unshift(...structuredClone(puzzle.solved));
     activePuzzle = null;
     pump();
+  }
+
+  /** A puzzle that can be lost: its `fail` script takes the place of the puzzle. */
+  function lose(puzzle: Extract<Puzzle, { fail: Step[] }>) {
+    state.queue.shift();
+    state.queue.unshift(...structuredClone(puzzle.fail));
+    activePuzzle = null;
+    pump();
+  }
+
+  const paused = () => menu.open || logSheet.open || document.hidden;
+
+  /** A rhythm is clapped, then clapped back. Only the gaps between claps are judged, loosely. */
+  function showClap(puzzle: Extract<Puzzle, { kind: 'clap' }>, head: HTMLElement[], message: HTMLElement, leave: HTMLElement) {
+    let round = 0;
+    let misses = 0;
+    let listening = true;
+    let taps: number[] = [];
+    let timers: number[] = [];
+    const clear = () => (timers.forEach(clearTimeout), (timers = []));
+    puzzleStop = clear;
+    const later = (fn: () => void, ms: number) => timers.push(window.setTimeout(fn, ms));
+    const status = h('p', { class: 'clap-state', 'aria-live': 'polite' });
+    const beats = h('div', { class: 'clap-beats', 'aria-hidden': 'true' });
+    const hands = h('button', { class: 'qte-btn clap-btn', type: 'button' }, t('clap.btn'));
+    const again = h('button', { class: 'key key-ok', type: 'button', onclick: () => demo() }, t('clap.again'));
+    const dots = () => [...beats.children] as HTMLElement[];
+    const demo = () => {
+      clear();
+      listening = true;
+      taps = [];
+      hands.disabled = again.disabled = true;
+      status.textContent = `${t('clap.round', { n: round + 1, total: puzzle.rounds.length })} · ${t('clap.listen')}`;
+      const gaps = puzzle.rounds[round];
+      const total = gaps.reduce((a, b) => a + b, 0) || 1;
+      let at = 0;
+      beats.replaceChildren(...[0, ...gaps].map((gap) => h('i', { style: `left:${((at += gap) / total) * 100}%` })));
+      let when = 700;
+      [0, ...gaps].forEach((gap, i) => {
+        when += gap;
+        const clapAt = () => {
+          if (paused()) return later(clapAt, 300);
+          play(puzzle.sound);
+          dots()[i]?.classList.add('lit');
+        };
+        later(clapAt, when);
+      });
+      later(() => {
+        listening = false;
+        hands.disabled = again.disabled = false;
+        dots().forEach((d) => d.classList.remove('lit'));
+        status.textContent = `${t('clap.round', { n: round + 1, total: puzzle.rounds.length })} · ${t('clap.turn')}`;
+        if (keyboard) hands.focus();
+      }, when + 600);
+    };
+    const judge = () => {
+      const want = puzzle.rounds[round];
+      // Each miss makes the crowd a little more forgiving.
+      const loose = 0.35 + 0.1 * misses;
+      const ok = want.every((gap, i) => Math.abs(taps[i + 1] - taps[i] - gap) <= Math.max(220, gap * loose));
+      hands.disabled = again.disabled = true;
+      if (!ok) {
+        if (++misses >= 3) return lose(puzzle);
+        play('wrong');
+        message.textContent = t(misses === 2 ? 'clap.last' : 'clap.miss');
+        later(demo, 1400);
+        return;
+      }
+      message.textContent = '';
+      if (++round >= puzzle.rounds.length) return solve(puzzle);
+      later(demo, 900);
+    };
+    hands.addEventListener('pointerdown', (e) => (e.preventDefault(), tap()));
+    hands.addEventListener('click', (e) => e.detail === 0 && tap()); // Space or Enter
+    function tap() {
+      if (listening || paused() || hands.disabled) return;
+      play(puzzle.sound);
+      dots()[taps.length]?.classList.add('lit');
+      taps.push(performance.now());
+      if (taps.length === puzzle.rounds[round].length + 1) judge();
+    }
+    puzzleBox.replaceChildren(...head, status, beats, hands, again, message, leave);
+    demo();
+  }
+
+  /** They walk at their own pace; the player steps behind them. Lagging costs nothing. */
+  function showWalk(puzzle: Extract<Puzzle, { kind: 'walk' }>, head: HTMLElement[], message: HTMLElement, leave: HTMLElement) {
+    let him = 0;
+    let you = 0;
+    let warned = false;
+    let since = 0;
+    const picture = h('img', { class: 'walk-art', alt: '', draggable: 'false' });
+    const count = h('p', { class: 'walk-count', 'aria-live': 'polite' });
+    const button = h('button', { class: 'qte-btn', type: 'button', onclick: () => step() }, t('walk.btn'));
+    const draw = () => {
+      const src = asset(game, puzzle.art[Math.min(puzzle.art.length - 1, Math.floor((you / puzzle.steps) * puzzle.art.length))]);
+      if (picture.getAttribute('src') !== src) picture.src = src;
+      count.replaceChildren(h('span', {}, t('walk.him', { n: him })), h('span', {}, t('walk.you', { n: you })));
+    };
+    const timer = window.setInterval(() => {
+      if (paused() || him >= puzzle.steps || (since += 100) < puzzle.every) return;
+      since = 0;
+      him++;
+      play(puzzle.sound);
+      count.classList.remove('walk-beat');
+      void count.offsetWidth;
+      count.classList.add('walk-beat');
+      draw();
+    }, 100);
+    puzzleStop = () => clearInterval(timer);
+    function step() {
+      if (paused()) return;
+      if (you >= him) {
+        if (warned) return lose(puzzle);
+        warned = true;
+        play('wrong');
+        message.textContent = t('walk.ahead');
+        return;
+      }
+      you++;
+      message.textContent = '';
+      play('click');
+      if (you >= puzzle.steps) return solve(puzzle);
+      draw();
+    }
+    puzzleBox.replaceChildren(...head, picture, count, button, message, leave);
+    draw();
+    if (keyboard) button.focus();
   }
 
   function wrong(remark?: string, aid?: 'puzzle.kept' | 'puzzle.gave' | 'puzzle.keptCards' | 'puzzle.gaveCard') {
@@ -811,7 +947,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     const after = h(
       'div',
       { class: 'ending-after', hidden: true },
-      h('p', { class: 'ending-tally' }, game.clock ? t('end.tally', { ...stats, time: stoppedAt }) : t('end.tallyFree', stats)),
+      !game.oneEnding && h('p', { class: 'ending-tally' }, game.clock ? t('end.tally', { ...stats, time: stoppedAt }) : t('end.tallyFree', stats)),
       h(
         'div',
         { class: 'ending-actions' },
@@ -823,7 +959,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     ending.dataset.kind = kind;
     const picture = data.art ? h('img', { class: 'ending-art', alt: '', draggable: 'false', src: asset(game, data.art) }) : null;
     ending.classList.toggle('ending-pictured', !!picture);
-    const card: HTMLElement[] = [...(picture ? [picture] : []), h('p', { class: 'ending-kind' }, t(`end.${kind}`)), h('h2', { class: 'ending-title' }, gt(game, data.title)), lines, after];
+    const card: HTMLElement[] = [...(picture ? [picture] : []), h('p', { class: 'ending-kind' }, t(game.oneEnding && kind === 'good' ? 'end.only' : `end.${kind}`)), h('h2', { class: 'ending-title' }, gt(game, data.title)), lines, after];
     ending.hidden = false;
     const showCard = () => {
       ending.classList.remove('ending-tape');
@@ -999,6 +1135,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
   const onKey = (e: KeyboardEvent) => {
     keyboard = true;
     if (menu.open || logSheet.open) return;
+    startBed(); // a player on the keyboard alone never clicks the stage, and would hear no music
     const onButton = (e.target as Element).closest?.('button, a');
     if (mode === 'qte') {
       if (e.key === ' ' || e.key === 'Enter') {
@@ -1080,6 +1217,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     stopBed();
     useSounds(null);
     qte?.stop();
+    puzzleStop?.();
     document.removeEventListener('keydown', onKey);
     document.removeEventListener('keyup', onKeyUp);
     document.removeEventListener('pointerdown', onPointer);

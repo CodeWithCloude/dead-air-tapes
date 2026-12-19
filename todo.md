@@ -1,6 +1,8 @@
 # To do
 
-- [ ] Tape 07: design again from the start with the user (old build removed, off the shelf)
+- [ ] Tape 07: user play-through and feedback on story, pictures, the clapping and walking puzzles
+- [ ] Tape 07: user to listen to the music (bright tune and worn copies, the sung ritual in Thai and English) and made sounds; nobody has listened to them yet
+- [ ] Tape 07: play on a real phone (clap timing by touch)
 - [ ] My Room: user play-through and feedback on story, art and puzzles
 - [ ] My Room: let one night's clock run out for real (15 min) to see the forced sleep in the browser
 - [ ] My Room: user to listen to `night`, `knock`, `click`, `lock`, `pick`, `wrong` (cut by waveform, not by ear)

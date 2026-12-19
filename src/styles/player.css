@@ -1082,3 +1082,23 @@ button.slot:hover {
     display: block;
   }
 }
+
+/* ---- clapping and walking (tape 07) ---- */
+.puzzle[data-kind='clap'] { width: min(94%, 26rem); top: auto; bottom: 3%; transform: translateX(-50%); }
+.puzzle[data-kind='walk'] { width: min(96%, 40rem); }
+.puzzle[data-kind='clap'].shake, .puzzle[data-kind='walk'].shake { animation: none; }
+.clap-state { margin-top: 0.5rem; font: 400 1.25rem/1 var(--f-osd); text-transform: uppercase; }
+.clap-beats { position: relative; height: 1.4rem; margin: 0.5rem 0.8rem; border-bottom: 1px solid var(--line); }
+.clap-beats i { position: absolute; bottom: 3px; width: 14px; height: 14px; margin-left: -7px; border: 2px solid var(--paper); border-radius: 50%; }
+.clap-beats i.lit { background: var(--paper); }
+.puzzle[data-kind='clap'] .qte-btn, .puzzle[data-kind='walk'] .qte-btn { display: block; width: 100%; min-height: 3rem; margin-bottom: 0.4rem; touch-action: manipulation; }
+.puzzle[data-kind='clap'] .qte-btn:disabled { opacity: 0.4; }
+.walk-art { display: block; max-width: 100%; max-height: 38cqh; margin: 0.4rem auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.walk-count { display: flex; justify-content: space-between; margin: 0.3rem 0 0.5rem; font: 400 1.25rem/1 var(--f-osd); text-transform: uppercase; }
+.walk-beat span:first-child { animation: walk-beat 0.6s ease-out; }
+@keyframes walk-beat { from { color: var(--phosphor); transform: scale(1.3); } }
+@media (prefers-reduced-motion: reduce) { .walk-beat span:first-child { animation: none; } }
+
+/* tape 07: the last picture is a standing figure; keep its head in the frame */
+.ending-art[src*="cg-out"] { object-position: 50% 18%; }
+.tray[hidden] { display: none; }

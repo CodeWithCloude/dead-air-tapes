@@ -13,7 +13,7 @@
 |---|---|
 | `src/engine/types.ts` | Data model of a game: scenes, hotspots, rules, steps, items, puzzles, nights, cast, deadlines, endings, routes, stalker |
 | `src/engine/core.ts` | Pure rules: conditions, rule picking, picture picking, ending verdict, deadlines, nights (`sleep`), per-night art, clock format, route draw, stalker chance, ending ids. No DOM |
-| `src/engine/player.ts` | Stages a game as a visual novel: scene, character sprite, name plate and text box, choices, puzzles (code, pieces, order), clock, tray, pause menu, log, the stalker's sign and quick-time events, ending recording and card |
+| `src/engine/player.ts` | Stages a game as a visual novel: scene, character sprite, name plate and text box, choices, puzzles (code, pieces, order, clap, walk), clock, tray, pause menu, log, the stalker's sign and quick-time events, ending recording and card |
 | `src/engine/typewriter.ts` | Letter reveal by grapheme without re-wrapping |
 | `src/engine/audio.ts` | Plays a game's recorded files (`audio.bed` loops, `audio.sfx` cues; `bed: []` means silent rooms); anything missing or undecodable falls back to the built-in synth |
 | `src/games.ts` | Finds every `games/*/game.ts` and resolves asset URLs |
@@ -67,6 +67,12 @@
 - A `cg` step with `frames` shows more stills after the first, `every` ms apart (default 700), and holds on the last, or with `loop` goes round for as long as the picture is up, through lines and a timed choice alike: one small movement in a still (tape 06: the eyes of the one from his head rolling in the peephole and on the losing-his-mind picture).
 - A tape without a stalker that wants "this night again" after a game over puts `{ mark: true }` first in the intro and in every `wake`.
 
+## Clapping, walking, one ending (tape 07)
+- Puzzle `clap`: each round of `rounds` (pauses in ms) is played with the `sound` cue and dots, then tapped back. Only the pauses are judged, loosely, more so after a miss. The third miss runs `fail`.
+- Puzzle `walk`: the other one steps every `every` ms; the player steps with a button. Lagging costs nothing; stepping ahead is warned once, the next time runs `fail`. `art` changes as the walk goes; `steps` ends it.
+- Both stop under the pause menu, the log and a hidden tab. `npm run check` walks `solved` and `fail`.
+- `oneEnding: true`: `{ end: true }` is always `endings.good`, the card says "The end of the tape" with no tally, only that and game over are counted, and key items are not required. A game without items shows no tray.
+
 ## The stalker (tape 05)
 - `stalker`: from night `from`, every room entered and every `{ search: true }` step may bring it. Chance = `base[night]` + `perSearch` x searches that night (`heat`), up to `max`; 0 in a `safe` room until its night.
 - First a sign: the route's line in the notice strip and the `sign` cue, for `warn` seconds of exploring. Walking to another room avoids it, and that walk brings no new one.
@@ -78,7 +84,7 @@
 Every state of every game. Flags that only change which lines are read are left out of the state, so a talkative game stays small enough to walk. The random parts are taken out: a `route` step is walked down every route, a quick-time event counts as a way to game over and is otherwise won, a timed choice is also walked down its `late` script, and searches change nothing. A `talk` puzzle needs a `solve` step somewhere and no `puzzle` step. Every ending of every route must be reachable.
 
 ## Reader tools
-Text speed (slow / fast / instant), auto-advance, skip (only lines read before, stored across runs), log of 150 lines. Every hotspot shows one faint ring at its centre while exploring (`.hotspot::after` in `player.css`, still under reduced motion); keyboard focus also draws a box. Keys: Space / Enter next line, Esc pause, arrows change view, digits at a keypad.
+Text speed (slow / fast / instant), auto-advance, skip (only lines read before, stored across runs), log of 150 lines. Every hotspot shows one clear ring at its centre while exploring (`.hotspot::after` in `player.css`, still under reduced motion); keyboard focus also draws a box. Keys: Space / Enter next line, Esc pause, arrows change view, digits at a keypad.
 
 ## Storage keys
 `dat.prefs` (language, text speed, sound, quick-time pace), `dat.progress.<id>` (endings, read lines, routes cleared, whether the last run was good), `dat.save.<id>`. A save is dropped when the game's `rev` changes.
