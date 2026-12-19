@@ -9,7 +9,7 @@ Approved by the user. Source of truth: StoryFlow board `lift`. Do not change the
 | The thing | "มัน", a demon: pure black, flat as a sheet, wide flat head, only two eyes and a mouth, on the ceiling, long grown-out limbs. Must also be seen outside the elevator doors from inside. Slow, polite, never threatens; believes "ที่นี่ดีกว่า" |
 | Others | Dead tenant of 1904 (his notes only, unnamed), night guard in the lobby, writers of the rules on the walls |
 | Why this elevator | The ritual needed a door that shuts in one place and opens in another. He laid a way from the elevator to 1904 with four things on four floors; the bell, last, had to be rung in the room, and his heart gave out first. So every floor leads to 1904, and the last button has no number |
-| Never | A clock or any talk of a time limit; names; food in an ending; his reason for the ritual (the notes refuse to say); blood, jump scares; highlighted items |
+| Never | A clock or any talk of a time limit; names; food in an ending; his reason for the ritual (the notes refuse to say); blood, jump scares; highlights beyond the shared faint ring |
 | Voice | Flowing narration, as if told aloud. Key facts said outright (guard, five notes) |
 | Art | The look of tape 02: photographs pushed into an early-90s game look. Mild in the real building, stronger on every floor down |
 | Sound | One Gemini elevator tune, slower and lower per floor, none in the third floor corridor; motor, door, ding and bell made by script; only the thing speaks, in both languages (Windows voices David / Pattara, lowered) |

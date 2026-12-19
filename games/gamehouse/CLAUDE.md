@@ -10,7 +10,7 @@ Approved by the user. Source of truth: StoryFlow board `gamehouse`. Do not chang
 | Tommy | The real boy, nine, inside since 1979. Writes the pencil notes, hid the five things. Seen in the mirror |
 | The truth | The thing lived in a dollhouse, then a board game (1978), then this disc. It kept Tommy and sent home a copy so that nobody would look for him. The copy is Thomas. He only came back to play; nobody called him. **Said in the good ending only** |
 | Why glitches | Doing her lessons makes the house real. Breaking it in five places makes the front door forget to bring you back |
-| Never | A clock, a suspicion meter, a smile, scars, phone calls to the mother (the user cut them), blood, jump scares, highlighted items |
+| Never | A clock, a suspicion meter, a smile, scars, phone calls to the mother (the user cut them), blood, jump scares, highlights beyond the shared faint ring |
 | Voice | Running narration told aloud, no clipped lines |
 | Art | In the house: crude polygons with photographs as textures. His room and the outside: photographs, mild look of tapes 02 and 03. She as she is: black-and-white old recording, no movie-monster detail. The rooms dim for good after the third break (`-2` pictures) |
 | Sound | One sweet console tune, a step further gone for each broken place. Her voice is never a plain woman's: a lower voice says the same words under hers in every line, and where she shows herself the low voices lead and the line drags and sticks. Every line of hers is spoken in both languages (Thai: local F5 server `female_04`; English: Windows Zira) |

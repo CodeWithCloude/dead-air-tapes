@@ -25,4 +25,4 @@
 |---|---|
 | `npm run dev` | Dev server on port 5183 |
 | `npm run build` | Type check, then static build to `dist/` (relative paths, ready for GitHub Pages) |
-| `npm run check` | Text coverage in both languages, structure, and a walk of every game state proving every ending is reachable (four, or seven on a tape with two routes) |
+| `npm run check` | Text coverage in both languages, structure, and a walk of every game state proving every ending is reachable (however many the tape has) |

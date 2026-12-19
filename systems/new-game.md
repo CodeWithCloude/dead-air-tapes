@@ -6,7 +6,7 @@ Ask the user these before writing anything, and save the answers in `games/<id>/
 1. **Theme**: what kind of fear (being watched, the wrong house, a broadcast, a missing person)?
 2. **Characters**: who is the player, who else appears, who or what is the threat?
 3. **Setting**: which country and place, when (year), how many rooms? Ask for names too: never pick Thai names yourself.
-4. **Story shape**: opening, the twist, and one sentence for each of the four endings.
+4. **Story shape**: opening, the twist, and how many endings (any number, decided per tape) and one sentence for each.
 5. **Art**: drawing style for backgrounds and for the character sprites, palette, references.
 6. **Sound**: room tone, key cues, any voice.
 7. **Items**: how many key items, and which one is a tool (light, key).

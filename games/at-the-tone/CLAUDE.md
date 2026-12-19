@@ -8,7 +8,7 @@ Approved by the user. Source of truth: StoryFlow board `at-the-tone` (hidden tru
 | Player | "ผม", night technician, six years on nights. Narrates the whole tape |
 | Co-worker | "พี่เขา", man in his fifties, unnamed. The player's safe place, and the same thing as the voice on the line. Knows only what went through a telephone; never gives a wrong hint; avoids 1:51; stays kind to the end. No line may say what he is |
 | Others | Time lady on the line (mixes other people's voices in hour two), the old man who calls nightly, the 1967 operator (photo, card, book only), the real co-worker outside (grumpy) |
-| Never | Him and the line speaking at once; threats, transformations, jump scares, blood; names for anyone; highlighted items |
+| Never | Him and the line speaking at once; threats, transformations, jump scares, blood; names for anyone; highlights beyond the shared faint ring |
 | Voice | Flowing narration with joined sentences, as if told aloud. No clipped punch lines |
 | Art | User's choice: photographs pushed into an early-90s game look (low resolution, crushed blacks, burnt orange skin, violet shadows, hard sharpening). Mild in hour one, strong in hour two. All of it is inside the pictures, nothing is added by the player. Every pose of the co-worker is edited from one base photo. Hour two: same poses, eyes very slightly wider apart, smile identical, wearing the player's navy jacket |
 | Music | None, and no room ambience either, by the user's choice (both were tried and rejected; `bed: []`) |

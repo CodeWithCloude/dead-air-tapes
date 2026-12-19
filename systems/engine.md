@@ -39,7 +39,7 @@
 - `{ level: n }` moves the one hidden count of a tape (never below 0); `level:<n>` in a condition means "at least n". Nothing on screen shows it: the tape tells it through pictures and lines.
 - `{ when, then, else }` runs one script or the other, judged when it comes up.
 - Scene `art` and `music`, hotspot `art` and `cast` take a `Pick`: one file, a list per night (or per `level`, from 0), or a list of `{ if, file }` where the first that holds is used.
-- A code puzzle's `near` gives a wrong answer its own remark. `retry` renames the button that goes back to the last `mark`. `clear` on a `cg` step also sends the speaker's sprite away.
+- A code puzzle's `near` gives a wrong answer its own remark. `retry` renames the button that goes back to the last `mark`. `clear` on a `cg` step also sends the speaker's sprite away; `drawn` marks a picture that already shows whoever talks, so no sprite stands over it. Walking to another scene (`go`) leaves the last speaker behind.
 - A game without a `light` item is fully lit (no pointer light).
 - `audio.voice` maps "who|textId" ("|textId" for narration and endings) to a recording, `<name>-en.mp3` and `<name>-th.mp3`. A new line cuts the last one off; auto-advance and endings wait for it; skip is silent.
 - A scene's `music` (one file, or one per night) loops over the bed while that room is on screen; walking into another room fades it over. `audio.music` sets the volume, a scene's `bed` (0 to 1) how much of the bed is heard there.
@@ -78,7 +78,7 @@
 Every state of every game. Flags that only change which lines are read are left out of the state, so a talkative game stays small enough to walk. The random parts are taken out: a `route` step is walked down every route, a quick-time event counts as a way to game over and is otherwise won, a timed choice is also walked down its `late` script, and searches change nothing. A `talk` puzzle needs a `solve` step somewhere and no `puzzle` step. Every ending of every route must be reachable.
 
 ## Reader tools
-Text speed (slow / fast / instant), auto-advance, skip (only lines read before, stored across runs), log of 150 lines. Nothing outlines hotspots (rule: no item highlighting); only keyboard focus draws a box. Keys: Space / Enter next line, Esc pause, arrows change view, digits at a keypad.
+Text speed (slow / fast / instant), auto-advance, skip (only lines read before, stored across runs), log of 150 lines. Every hotspot shows one faint ring at its centre while exploring (`.hotspot::after` in `player.css`, still under reduced motion); keyboard focus also draws a box. Keys: Space / Enter next line, Esc pause, arrows change view, digits at a keypad.
 
 ## Storage keys
 `dat.prefs` (language, text speed, sound, quick-time pace), `dat.progress.<id>` (endings, read lines, routes cleared, whether the last run was good), `dat.save.<id>`. A save is dropped when the game's `rev` changes.

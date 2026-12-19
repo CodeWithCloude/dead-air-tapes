@@ -11,7 +11,7 @@ Approved by the user (2026-12-19). Source of truth: StoryFlow board `ajumma`. Do
 | Others | A patrolman (night 4 only), the landlord of 101 (seen only in the file) |
 | Cover story | The 1995 district rubbish-bag rule: black bags are banned and fined, and ป้า opens every bag. The narrator never lies; he only never says what is in the bags |
 | Truth | Told only by the ending file, in short document language |
-| Never | A clock; a picture or description of the killing or the dismemberment; an opened bag, blood, smell; his face; ป้า doing anything impossible while real; highlighted items; telling the player whether an answer passed |
+| Never | A clock; a picture or description of the killing or the dismemberment; an opened bag, blood, smell; his face; ป้า doing anything impossible while real; highlights beyond the shared faint ring; telling the player whether an answer passed |
 | Voice | Running narration, flat and exact about small things. His answers to ป้า are told, not spoken; ป้า and the patrolman speak only over a picture of them |
 | Art | Photographs with the tape look (as tapes 02, 03, 05). The same woman in every picture. The real one always looks ordinary. The one from his head is distorted a little more each night (user, 2026-12-19): a plain shadow on night 1, neck and arms slightly too long on 2, an eye far too large in the peephole on 3, four figures too tall and thin on 4, a stalk of a neck and hands flat on the floor on 5, and a fully wrong face on the losing-his-mind picture |
 | Content notes | Being watched and questioned, a figure staring at the camera, timed choices, a death and violence between partners reported in file language. No blood, no body |

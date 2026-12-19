@@ -36,7 +36,7 @@ const ahead: Step[] = [...say('ahead.1'), cg('cg-sleep'), { sfx: 'chime' }, ...s
 const stopped: Step[] = [{ sfx: 'sting' }, cg('over-clap'), ...say('stop.1', 'stop.2'), { end: 'gameover' }];
 
 // ---- part 1 ------------------------------------------------------------------------------
-const race: Step[] = [cg('cg-flag'), ...owl('owl.go'), ...say('race.1', 'race.2'), bare, { go: 'stream' }, ...say('stream.in')];
+const race: Step[] = [{ cg: 'cg-flag.webp', drawn: true }, ...owl('owl.go'), ...say('race.1', 'race.2'), bare, { go: 'stream' }, ...say('stream.in')];
 const toOak: Step[] = [{ go: 'oak' }, ...say('oak.in')];
 const nap: Step[] = [
   ...say('nap.1'), ...hare('nap.hare'), ...say('nap.2'),
@@ -71,7 +71,7 @@ const clapping: Step[] = [
 ];
 const songChoice: Step = { choice: [opt('opt.sing', [{ puzzle: 'song' }]), opt('opt.hum', [...say('hum.1'), ...clapping])] };
 const ritual: Step[] = [
-  ...say('rit.1'), cg('cg-hand'), ...owl('rit.owl'), ...say('rit.2', 'rit.3'), bare,
+  ...say('rit.1'), { cg: 'cg-hand.webp', drawn: true }, ...owl('rit.owl'), ...say('rit.2', 'rit.3'), bare,
   { set: 'inring' }, ...say('rit.4'), songChoice,
 ];
 const ask: Step[] = [...say('ask.1', 'ask.2'), ...hare('ask.hare1', 'ask.hare2'), cg('cg-ask'), ...say('ask.3', 'ask.4'), { sleep: true }];

@@ -19,7 +19,7 @@ Brief from the user's answers; the proposed parts were approved by the user.
 | Event pictures | `cg-*.webp` close-ups shown on key finds: torn pieces, toy box tape, TV tape, notice, hat, clippings, cabinet key, rabbit; the whole drawing after its puzzle |
 | Voice | Thai written like a novelist: spoken rhythm, concrete detail, nothing that sounds translated or machine-made |
 | Content | Child abduction, death of a child, mental illness, medication. Some disturbing images (distorted figure, no blood, no body) |
-| Rules | No item highlighting of any kind |
+| Rules | Only the shared faint ring on clickable spots; no other highlighting |
 
 ## Time
 - 3 nights, 15 real minutes each. When a night's time runs out the player is made to take the medicine and sleep; they may also take it early.

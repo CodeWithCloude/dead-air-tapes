@@ -41,6 +41,8 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
   /** Seconds left of the stalker's sign, while one is up. Not saved: a reload lets it pass. */
   let sign: number | null = null;
   let rollDue = false;
+  /** The picture up now already shows whoever talks (a `drawn` CG). */
+  let drawn = false;
   let qte: { key(down: boolean): void; stop(): void } | null = null;
   let choiceTimer = 0;
   let frameTimer = 0;
@@ -359,12 +361,18 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
           play('pick');
         }
         if ('sfx' in step) play(step.sfx);
-        if ('cg' in step && step.clear) sprite.hidden = true;
+        if ('cg' in step) {
+          drawn = !!step.drawn && step.cg !== null;
+          if (step.clear || drawn) sprite.hidden = true;
+        }
         if ('search' in step) rollDue = true;
         if ('go' in step && step.go !== state.scene) {
           // Walking out while its sign is up is how it is avoided; that walk brings no new one.
           rollDue = sign === null;
           sign = null;
+          // Whoever spoke stays behind in the scene they spoke in.
+          sprite.hidden = true;
+          stage.classList.remove('talking');
         }
         applyInstant(step, state);
       }
@@ -372,6 +380,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     }
     setSkip(false);
     sprite.hidden = true;
+    drawn = false;
     state.cg = null;
     state.cgFrames = undefined;
     stage.classList.remove('talking');
@@ -501,7 +510,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       setSkip(false); // skip only ever runs through text that was read before
     }
     // The speaker stands in front of the scene; narration in between leaves them there, dimmed.
-    const pose = step.who && game.cast?.[step.who];
+    const pose = !drawn && step.who && game.cast?.[step.who];
     if (pose) {
       const src = asset(game, byNight(pose, state));
       if (sprite.getAttribute('src') !== src) sprite.src = src;

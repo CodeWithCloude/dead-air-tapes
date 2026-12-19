@@ -1,6 +1,6 @@
 # dead-air-tapes
 
-Web anthology of short analog-horror games (visual novel + point and click). One site, many tapes; each tape is one self-contained story with four endings.
+Web anthology of short analog-horror games (visual novel + point and click). One site, many tapes; each tape is one self-contained story; how many endings it has is up to the game (user, 2026-12-20).
 
 ## Start here
 - Read `systems/INDEX.md` first, then only the file it points to.
@@ -18,13 +18,13 @@ Web anthology of short analog-horror games (visual novel + point and click). One
 - When the user sends a screenshot of a problem or a change, do not focus only on the spot they sent. It is an example, not the whole job: look at the whole screen and feature around it, find every other place with the same problem (other rooms, nights, scenes, tapes, the Thai and English rows) and fix those too, and add what the change implies should go with it (user, 2026-12-19).
 - No line tells the player there is a hidden story or a truth they missed (user, 2026-12-19): no "nobody tells you what was in it", "he still did not understand all of it", "there was more I walked past". Endings, game overs and the box text say what happens, never that something is being kept back.
 - Puzzles serve the story and must never be hard to solve (user, 2026-12-19): the answer sits close by in plain sight (same room or the next one), the prompt says what to look for, a wrong try gives a nudge, and no puzzle needs outside knowledge, guessing or a long search.
-- Never highlight items: no glow, outline, sparkle or marker on things the player can pick up.
+- Every clickable spot shows one faint, softly pulsing ring at its centre, on every tape and only while exploring (user, 2026-12-20; this replaces the old no-highlight rule). Nothing else marks items: no glow, outline or sparkle.
 - Story and solution come from the user's StoryFlow board (MCP `storyflow`, see `.mcp.json`). Read the board; do not invent plot the board already decides.
 - Art and audio are made with GeminiBridge (MCP `gemini`). On an error or no image, press ↻ up to 3 times in the same chat before opening a new one.
 - Core loop is fixed: collect items, solve puzzles to move on, beat the clock (tapes 03 "The Lift", 04 "GameHouse", 05 "My Dog", 06 "Ajumma" and 07 "The Hare and the Tortoise" have no clock at all, by the user's choice; in tape 05 a day ends once its repair is done).
 - The clock never moves while a mini-game (any puzzle) is open, and wrong answers never cost time. Quick-time events (tape 05) and timed choices (tapes 06 and 07) are timed on purpose: the rule is about puzzles (user, 2026-12-18).
 - Every tape carries a difficulty label: tapes 01 to 04 easy, tapes 05 to 07 normal.
-- Endings are judged by the engine, never by the game script:
+- Endings are not fixed at four (user, 2026-12-20): a tape may have as many as its story needs; ask the user how many as part of the questions. Where a tape uses the usual set, the engine judges it, never the game script:
   - good = every puzzle solved **and** every key item found
   - normal = one of the two
   - bad = neither

@@ -11,7 +11,7 @@ Approved by the user. Source of truth: StoryFlow board `my-dog`. Do not change t
 | Route B | The one that wants to be Jonathan. Ignores dog habits, watches his hands, copies him a day late. Nests under the bedroom floor. Body: limbs stretching to a person's but always on all fours; on day 7 a long pale human face like tape 04's |
 | Others | The neighbour four miles off (two visits, will not enter the yard), the sister (never seen) |
 | Truth | Both escaped from a lab. **The tape never says so**: no papers, tags or talk. The barn and the crawl space can be searched and hold only a small nest |
-| Never | A clock; the thing speaking or explaining itself; a body, blood or harm to an animal on screen; highlighted items; scan lines or REC over the player; the previous owners (cut by the user) |
+| Never | A clock; the thing speaking or explaining itself; a body, blood or harm to an animal on screen; highlights beyond the shared faint ring; scan lines or REC over the player; the previous owners (cut by the user) |
 | Voice | Running narration told aloud, no clipped lines |
 | Art | Analog horror: frames from a 1997 camcorder, low resolution, burnt colour, crushed blacks. Days 1 to 3 are daylight and mild; from day 4 the house is dark with one lamp |
 | Content notes | A pet that does not come back, an animal's body and a face out of shape, the lead dies in every ending, isolation. No blood, no body shown, no harm to an animal on screen |

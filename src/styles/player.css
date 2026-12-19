@@ -146,7 +146,41 @@ body[data-page='play'] {
   visibility: hidden;
 }
 
-/* Nothing in the picture is marked as clickable. Only keyboard focus draws a box. */
+/* Every clickable spot carries a faint ring in its middle (user, 2026-12-20), shown only while exploring. */
+.hotspot::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(14px, 2.4cqw, 26px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1.5px solid rgba(240, 236, 222, 0.55);
+  background: radial-gradient(circle, rgba(240, 236, 222, 0.35) 0 22%, transparent 26%);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.45);
+  transform: translate(-50%, -50%);
+  opacity: 0.55;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  animation: spot-breathe 2.8s ease-in-out infinite;
+}
+
+.hotspot:hover::after,
+.hotspot:focus-visible::after {
+  opacity: 0.95;
+}
+
+.stage:not([data-mode='explore']) .hotspot::after {
+  display: none;
+}
+
+@keyframes spot-breathe {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* Keyboard focus also draws a box around the spot. */
 .hotspot:focus-visible {
   outline-color: rgba(169, 196, 179, 0.75);
 }
@@ -885,7 +919,7 @@ button.slot:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .art.art-in, .cutcard, .cutcard p { animation: none; }
+  .art.art-in, .cutcard, .cutcard p, .hotspot::after { animation: none; }
   .cutcard { transition: none; }
 }
 

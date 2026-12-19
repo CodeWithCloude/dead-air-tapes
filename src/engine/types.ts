@@ -27,8 +27,8 @@ export type Step =
    */
   | { choice: Option[]; within?: number; late?: Step[] }
   | { sfx: Sfx }
-  /** Event picture (CG) over the scene until the script goes quiet; null takes it away early. `clear` also sends away the speaker's sprite. `frames` are more stills shown one after another, `every` ms apart (default 700), holding on the last, or going round for as long as the picture is up with `loop`: a still with one small movement in it (tape 06: the eyes of the one from his head, rolling). */
-  | { cg: string | null; clear?: true; frames?: string[]; every?: number; loop?: true }
+  /** Event picture (CG) over the scene until the script goes quiet; null takes it away early. `clear` also sends away the speaker's sprite. `drawn`: whoever talks is already in the picture, so no sprite stands over it while it is up. `frames` are more stills shown one after another, `every` ms apart (default 700), holding on the last, or going round for as long as the picture is up with `loop`: a still with one small movement in it (tape 06: the eyes of the one from his head, rolling). */
+  | { cg: string | null; clear?: true; drawn?: true; frames?: string[]; every?: number; loop?: true }
   /** Raises or lowers the tape's one hidden count (how suspicious somebody is). Never goes below 0. */
   | { level: number }
   /** Runs one script or the other, judged at the moment it comes up. */
