@@ -77,7 +77,7 @@ export interface Scene {
   name: string;
   /** File name inside the game's assets folder; a list gives one picture per night. */
   art: Pick;
-  /** Looping music of this room; a list gives one per night. Rooms fade into each other. */
+  /** Looping music of this room; a list gives one per night. Rooms fade into each other. `{lang}` in a file name becomes the reader's language (tape 07: a song with words). */
   music?: Pick;
   /** How much of `audio.bed` is heard in here, 0 to 1 (default 1), e.g. 0 in a soundproof room. */
   bed?: number;
@@ -111,8 +111,8 @@ interface PuzzleBase {
 
 export type Puzzle = PuzzleBase &
   (
-    /** `near`: wrong answers that deserve a remark of their own (text ids). */
-    | { kind: 'code'; answer: string; near?: Record<string, string> }
+    /** `near`: wrong answers that deserve a remark of their own (text ids). `art`: a picture to read the code from, shown beside the keypad (tape 07: the stones of the stream). */
+    | { kind: 'code'; answer: string; near?: Record<string, string>; art?: string }
     /** A picture cut into cols x rows tiles; swap tiles until it is whole. */
     | { kind: 'pieces'; art: string; cols: number; rows: number }
     /** Text cards listed here in the right order; shown shuffled. `art` is a picture to read the order from (tape 06: a map of the alleys), shown beside the cards. */

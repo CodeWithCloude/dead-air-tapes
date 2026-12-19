@@ -142,7 +142,7 @@ function checkStructure(game: Game) {
     if (puzzle.kind === 'code' && !/^\d+$/.test(puzzle.answer)) fail(where, `puzzle "${puzzle.id}" answer must be digits`);
     if (puzzle.kind === 'code') Object.values(puzzle.near ?? {}).forEach((id) => used.add(id));
     if (puzzle.kind === 'order') puzzle.cards.forEach((id) => used.add(id));
-    if (puzzle.kind === 'order' && puzzle.art) files.push(puzzle.art);
+    if ((puzzle.kind === 'order' || puzzle.kind === 'code') && puzzle.art) files.push(puzzle.art);
     if (puzzle.kind === 'pieces') files.push(puzzle.art);
     if (puzzle.kind === 'talk') {
       if (!steps.some((s) => 'solve' in s && s.solve === puzzle.id)) fail(where, `talk puzzle "${puzzle.id}" has no answer that solves it`);
@@ -200,7 +200,7 @@ function checkStructure(game: Game) {
     if (!known) fail(where, `condition "${atom}" refers to nothing that exists`);
   }
 
-  for (const file of new Set(files)) if (!existsSync(join(root, 'games', game.id, 'assets', file))) fail(where, `asset "${file}" is missing`);
+  for (const file of new Set(files.flatMap((f) => (f.includes('{lang}') ? [f.replace('{lang}', 'en'), f.replace('{lang}', 'th')] : [f])))) if (!existsSync(join(root, 'games', game.id, 'assets', file))) fail(where, `asset "${file}" is missing`);
 
   for (const id of used) if (!game.text[id]) fail(where, `text "${id}" is used but not in the table`);
   for (const id of Object.keys(game.text)) if (!used.has(id)) fail(where, `text "${id}" is never used`);

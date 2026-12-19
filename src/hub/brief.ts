@@ -64,7 +64,7 @@ export function mountBrief(root: HTMLElement, id: string) {
               fact(t('brief.notes'), gt(game, game.notes)),
             ),
             h('h2', {}, t('brief.howto')),
-            h('ol', { class: 'howto' }, h('li', {}, t('brief.how1')), h('li', {}, t(game.clock ? 'brief.how2' : game.stalker ? 'brief.how2days' : 'brief.how2free')), h('li', {}, t('brief.how3'))),
+            h('ol', { class: 'howto' }, h('li', {}, t('brief.how1')), h('li', {}, t(game.clock ? 'brief.how2' : game.stalker ? 'brief.how2days' : game.timed ? 'brief.how2timed' : 'brief.how2free')), h('li', {}, t('brief.how3'))),
             h('h2', {}, t('brief.endings'), ` ${progress.endings.filter((e) => order.includes(e)).length}/${order.length}`),
             h('ul', { class: 'endings' }, ...endings),
           ),

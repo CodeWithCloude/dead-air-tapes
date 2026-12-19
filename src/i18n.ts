@@ -114,6 +114,10 @@ export const ui = {
   'level.easy': { en: 'Easy', th: 'ง่าย' },
   'level.normal': { en: 'Normal', th: 'ปกติ' },
   'brief.level': { en: 'Difficulty', th: 'ระดับ' },
+  'brief.how2timed': {
+    en: 'There is no clock, but some choices must be made before the bar under them runs out. "Slower" in the pause menu gives you more time.',
+    th: 'ไม่มีนาฬิกา แต่บางตัวเลือกต้องเลือกก่อนแถบเวลาใต้ตัวเลือกจะหมด ถ้าอยากได้เวลามากขึ้นให้เลือก "ช้าลง" ในเมนูหยุดเกม',
+  },
   'brief.how2days': {
     en: 'Nothing is timed, but a day only ends once its repair is done. The more you search the house, the greater the risk; when a warning comes up on screen, leave that room.',
     th: 'ไม่มีการจับเวลา แต่วันจะจบได้ก็ต่อเมื่อซ่อมบ้านเสร็จ ยิ่งค้นบ้านมากก็ยิ่งเสี่ยง เมื่อมีคำเตือนขึ้นบนจอให้ออกจากห้องนั้น',

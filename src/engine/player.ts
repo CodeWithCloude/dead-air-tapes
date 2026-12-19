@@ -159,7 +159,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
         art.classList.add('art-in');
       }
     }
-    setMusic(sc.music ? asset(game, byNight(sc.music, state)) : null, game.audio?.music);
+    setMusic(sc.music ? asset(game, byNight(sc.music, state).replace('{lang}', lang())) : null, game.audio?.music);
     setBedLevel(sc.bed ?? 1);
     stage.classList.toggle('lit', hasLight());
     osdPlace.textContent = gt(game, sc.name);
@@ -281,7 +281,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       if ('choice' in step && step.late) fetchAhead(step.late);
       if ('when' in step) [step.then, step.else ?? []].forEach(fetchAhead);
       const puzzle = 'puzzle' in step ? game.puzzles.find((p) => p.id === step.puzzle) : undefined;
-      const file = 'cg' in step ? step.cg : puzzle?.kind === 'pieces' || puzzle?.kind === 'order' ? (puzzle.art ?? null) : null;
+      const file = 'cg' in step ? step.cg : puzzle && puzzle.kind !== 'talk' ? (puzzle.art ?? null) : null;
       for (const one of [file, ...('cg' in step ? (step.frames ?? []) : [])]) {
         if (!one || fetched.has(one)) continue;
         const image = new Image();
@@ -588,6 +588,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     setMode('puzzle');
     save();
     puzzleBox.dataset.kind = puzzle.kind;
+    puzzleBox.classList.remove('puzzle-pictured');
     const message = h('p', { class: 'puzzle-msg', role: 'status' });
     const head = [h('p', { class: 'puzzle-name' }, gt(game, puzzle.name)), h('p', { class: 'puzzle-prompt' }, gt(game, puzzle.prompt))];
     const leave = h('button', { class: 'puzzle-leave', type: 'button', onclick: leavePuzzle }, t('puzzle.leave'));
@@ -600,7 +601,9 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     pad.append(key('⌫', () => press('back'), 'key-wide'), key('0', () => press('0')), key('OK', () => press('enter'), 'key-wide'));
     (pad.children[9] as HTMLElement).setAttribute('aria-label', t('puzzle.clear'));
     (pad.children[11] as HTMLElement).setAttribute('aria-label', t('puzzle.enter'));
-    puzzleBox.replaceChildren(...head, cells, pad, message, leave);
+    const picture = puzzle.kind === 'code' && puzzle.art ? h('img', { class: 'puzzle-art', alt: '', draggable: 'false', src: asset(game, puzzle.art) }) : null;
+    puzzleBox.classList.toggle('puzzle-pictured', !!picture);
+    puzzleBox.replaceChildren(...head, ...(picture ? [picture] : []), cells, pad, message, leave);
     drawCode();
     if (keyboard) (pad.children[0] as HTMLElement).focus();
   }

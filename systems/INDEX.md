@@ -18,6 +18,7 @@
 | 04 | `games/gamehouse` | GameHouse | Built from the user's answers: 10 scenes, 5 items, 5 puzzles, no clock, four questions with hidden suspicion. 14 event pictures. Her face turns into an analog-horror entity with the suspicion. One tune that decays, every line of the angel spoken in both languages |
 | 05 | `games/my-dog` | My Dog / หมาของผม | Built from the user's answers: 7 days without a clock, two routes drawn at random (0/2 on the box), 7 scenes, 6 of 9 evidence items and 5 of 8 puzzles a run, random visits with three quick-time events, an ending recording per route. Difficulty: normal |
 | 06 | `games/ajumma` | Ajumma / ป้า | Built from the user's answers: 5 nights without a clock, 7 scenes, 5 traces (key items), 10 puzzles (5 obstacles, 5 one-try questions), timed choices, endings as a file to scroll (newspaper cutting, then police summary) that changes with every trace and answer. Difficulty: normal. No recorded sound yet |
+| 07 | `games/hare` | The Hare and the Tortoise / กระต่ายกับเต่า | Built from the user's StoryFlow board: 4 parts without a clock (race, loop, ring, together), 7 scenes, 5 key items (the hare's own things), 5 puzzles each with a rougher way past, a clap-along of six timed choices, two game overs. Art in three stages: 1930s rubber-hose cartoon, faded cartoon, photographs. Bright tune worn down by script, the ring's song with words in both languages. Difficulty: normal |
 
 ## Scripts
 | Command | Job |
