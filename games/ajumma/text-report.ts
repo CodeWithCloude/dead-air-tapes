@@ -36,8 +36,8 @@ export const report: TextTable = {
     en: 'The tape breaks off here. The bags that were left are still on the back balcony of room 302.',
   },
   'end.over.2': {
-    th: 'ไม่มีเอกสารฉบับไหนตามมา และไม่มีใครบอกคุณว่าในถุงคืออะไร',
-    en: 'No document follows, and nobody tells you what was in the bags.',
+    th: 'ไฟหลอดเดียวในทางเดินยังกะพริบอยู่ และห้อง 301 ฝั่งตรงข้ามก็ยังไม่ได้ปิดไฟนอน',
+    en: 'The one bulb in the corridor is still flickering, and across the hall, room 301 still has not turned out its light.',
   },
 
   // ---- the cutting ----

@@ -883,8 +883,8 @@ export const text: TextTable = {
     th: 'คนที่เปิดเทปม้วนนี้คือเพื่อนบ้านที่อยู่ห่างไปสี่ไมล์ แกแวะมาเพราะเห็นไฟระเบียงเปิดค้างทั้งวันทั้งคืนมาเกือบอาทิตย์ แกพบโจนาธานในห้องนอน และเอากล้องวิดีโอกลับไปเปิดดูที่บ้านเพราะอยากรู้ว่าเกิดอะไรขึ้น',
   },
   'end.a.normal.2': {
-    en: 'He watched it twice and still did not understand all of it, because there was too little in that house to say what the thing was, and too much of the house had been left half mended.',
-    th: 'แกดูสองรอบแล้วก็ยังเข้าใจไม่หมด เพราะในบ้านหลังนั้นมีของที่จะบอกได้ว่ามันคืออะไรอยู่น้อยเกินไป และตัวบ้านก็ถูกซ่อมค้างไว้ครึ่งๆ กลางๆ มากเกินไป',
+    en: 'He watched it through twice, then turned off the set and sat in his kitchen until it was light, because the dog in the later part of the tape looked like no dog he had kept in his whole life.',
+    th: 'แกนั่งดูจนจบสองรอบ แล้วปิดทีวีนั่งเงียบอยู่ในครัวจนฟ้าสาง เพราะหมาในเทปช่วงหลังไม่เหมือนหมาตัวไหนที่แกเคยเลี้ยงมาทั้งชีวิต',
   },
   'end.a.normal.3': {
     en: 'When he went back with the police the barn door stood wide open. The leash lay across the front doorstep, and wet prints in the dew led away towards the road, more than four of them to every stride. The police followed them as far as the blacktop, and there they ended.',
@@ -922,8 +922,8 @@ export const text: TextTable = {
     th: 'คนที่เปิดเทปม้วนนี้คือเพื่อนบ้านที่อยู่ห่างไปสี่ไมล์ แกแวะมาเพราะเห็นไฟระเบียงเปิดค้างอยู่หลายวัน แกพบโจนาธานในห้องนอน และสังเกตว่ารถกระบะของโจนาธานไม่ได้จอดอยู่ในสนาม',
   },
   'end.b.normal.2': {
-    en: 'He took the camcorder home and watched the tape, and he did not understand all of it, because there was too little in that house to say what the thing was.',
-    th: 'แกเอากล้องวิดีโอกลับไปเปิดดูที่บ้าน และก็เข้าใจไม่หมด เพราะในบ้านหลังนั้นมีของที่จะบอกได้ว่ามันคืออะไรอยู่น้อยเกินไป',
+    en: 'He took the camcorder home and watched the tape to the end, and then he did not call anyone, because he could not think how to tell somebody what he had seen on it.',
+    th: 'แกเอากล้องวิดีโอกลับไปเปิดดูที่บ้านจนจบม้วน แล้วก็ไม่ได้โทรหาใคร เพราะนึกไม่ออกว่าจะเล่าให้ใครฟังยังไงว่าเห็นอะไรในนั้น',
   },
   'end.b.normal.3': {
     en: 'Three weeks later the police found the truck left at a bus station two hundred miles away. The driver\'s seat was pushed back as far as the rail goes, and the marks on the wheel were set wider apart than a man\'s hands. All the ticket clerk could remember was a man who stood reading the timetable for a very long while that night, with his head on one side the whole time.',
