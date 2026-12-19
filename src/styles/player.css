@@ -465,6 +465,15 @@ body[data-page='play'] {
   opacity: 0.6;
 }
 
+.piece-set {
+  cursor: default;
+}
+
+.card-set {
+  background: var(--bg-raised);
+  color: var(--text);
+}
+
 .puzzle-hint {
   font-size: 0.85rem;
   color: var(--dim);

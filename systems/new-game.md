@@ -10,7 +10,7 @@ Ask the user these before writing anything, and save the answers in `games/<id>/
 5. **Art**: drawing style for backgrounds and for the character sprites, palette, references.
 6. **Sound**: room tone, key cues, any voice.
 7. **Items**: how many key items, and which one is a tool (light, key).
-8. **Puzzles**: how many, and where each clue is found.
+8. **Puzzles**: how many, and where each clue is found. Keep them easy: the clue is close by and in plain sight, and the prompt says what to look for; the engine adds help after wrong tries.
 9. **Time**: a clock or none? Start and end, each deadline and what must be done by then. Without a clock, what wrong move is game over?
 10. **Difficulty** label (easy or normal), and whether there are routes, a stalker, quick-time events or timed choices (see "Routes" and "The stalker" in `systems/engine.md`).
 11. **Content notes** to show before play.

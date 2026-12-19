@@ -574,6 +574,13 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
 
   let typed = '';
   let activePuzzle: Puzzle | null = null;
+  /** Help that grows with every wrong try (user, 2026-12-19: puzzles tell the story, they must not be hard). Kept per puzzle until the page closes. */
+  const help = new Map<string, { misses: number; known: (string | null)[]; order?: number[]; fixed: Set<number> }>();
+  const helpOf = (puzzle: Puzzle) => {
+    let one = help.get(puzzle.id);
+    if (!one) help.set(puzzle.id, (one = { misses: 0, known: puzzle.kind === 'code' ? Array(puzzle.answer.length).fill(null) : [], fixed: new Set() }));
+    return one;
+  };
   function showPuzzle(puzzle: Puzzle) {
     setSkip(false);
     activePuzzle = puzzle;
@@ -606,12 +613,12 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     pump();
   }
 
-  function wrong(remark?: string) {
+  function wrong(remark?: string, aid?: 'puzzle.kept' | 'puzzle.gave' | 'puzzle.keptCards' | 'puzzle.gaveCard') {
     play('wrong');
     puzzleBox.classList.remove('shake');
     void puzzleBox.offsetWidth;
     puzzleBox.classList.add('shake');
-    puzzleBox.querySelector('.puzzle-msg')!.textContent = remark ? gt(game, remark) : t('puzzle.wrong');
+    puzzleBox.querySelector('.puzzle-msg')!.textContent = [remark ? gt(game, remark) : t('puzzle.wrong'), aid ? t(aid) : ''].filter(Boolean).join(' ');
     drawClock();
   }
 
@@ -621,6 +628,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     const order = shuffled(count, puzzle.id.length + count);
     const src = asset(game, puzzle.art);
     let picked = -1;
+    const set = (slot: number) => order[slot] === slot;
     const grid = h('div', { class: 'pieces', style: `grid-template-columns:repeat(${puzzle.cols},1fr)` });
     const draw = (focus = -1) => {
       grid.replaceChildren(
@@ -628,8 +636,9 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
           const x = puzzle.cols > 1 ? ((piece % puzzle.cols) / (puzzle.cols - 1)) * 100 : 0;
           const y = puzzle.rows > 1 ? (Math.floor(piece / puzzle.cols) / (puzzle.rows - 1)) * 100 : 0;
           return h('button', {
-            class: 'piece',
+            class: set(slot) ? 'piece piece-set' : 'piece',
             type: 'button',
+            disabled: set(slot),
             'aria-label': t('puzzle.piece', { n: piece + 1, slot: slot + 1 }),
             'aria-pressed': String(slot === picked),
             style: `background-image:url("${src}");background-size:${puzzle.cols * 100}% ${puzzle.rows * 100}%;background-position:${x}% ${y}%`,
@@ -640,6 +649,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       if (focus >= 0 && keyboard) (grid.children[focus] as HTMLElement).focus();
     };
     const tap = (slot: number) => {
+      if (set(slot)) return;
       play('click');
       if (picked < 0) picked = slot;
       else {
@@ -656,17 +666,24 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
 
   /** Text cards to put in order with the arrows, then confirm. */
   function showOrder(puzzle: Extract<Puzzle, { kind: 'order' }>, head: HTMLElement[], message: HTMLElement, leave: HTMLElement) {
-    const order = shuffled(puzzle.cards.length, puzzle.id.length + puzzle.cards.length);
+    const aid = helpOf(puzzle);
+    const order = (aid.order ??= shuffled(puzzle.cards.length, puzzle.id.length + puzzle.cards.length));
+    const fixed = aid.fixed;
     const list = h('ol', { class: 'cards' });
+    const step = (row: number, by: number) => {
+      let to = row + by;
+      while (fixed.has(to)) to += by;
+      return to >= 0 && to < order.length ? to : -1;
+    };
     const draw = (focus?: [number, 'up' | 'down']) => {
       list.replaceChildren(
         ...order.map((card, row) =>
           h(
             'li',
-            { class: 'card-row' },
+            { class: fixed.has(row) ? 'card-row card-set' : 'card-row' },
             h('p', {}, gt(game, puzzle.cards[card])),
-            h('button', { class: 'key', type: 'button', 'data-move': 'up', disabled: row === 0, 'aria-label': t('puzzle.up'), onclick: () => move(row, -1) }, '▲'),
-            h('button', { class: 'key', type: 'button', 'data-move': 'down', disabled: row === order.length - 1, 'aria-label': t('puzzle.down'), onclick: () => move(row, 1) }, '▼'),
+            h('button', { class: 'key', type: 'button', 'data-move': 'up', disabled: fixed.has(row) || step(row, -1) < 0, 'aria-label': t('puzzle.up'), onclick: () => move(row, -1) }, '▲'),
+            h('button', { class: 'key', type: 'button', 'data-move': 'down', disabled: fixed.has(row) || step(row, 1) < 0, 'aria-label': t('puzzle.down'), onclick: () => move(row, 1) }, '▼'),
           ),
         ),
       );
@@ -676,11 +693,29 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       }
     };
     const move = (row: number, by: number) => {
+      const to = step(row, by);
+      if (to < 0) return;
       play('click');
-      [order[row], order[row + by]] = [order[row + by], order[row]];
-      draw([row + by, by < 0 ? 'up' : 'down']);
+      [order[row], order[to]] = [order[to], order[row]];
+      draw([to, by < 0 ? 'up' : 'down']);
     };
-    const ok = h('button', { class: 'key key-ok', type: 'button', onclick: () => (order.every((v, i) => v === i) ? solve(puzzle) : wrong()) }, t('puzzle.enter'));
+    const check = () => {
+      if (order.every((v, i) => v === i)) return solve(puzzle);
+      aid.misses++;
+      order.forEach((v, i) => v === i && fixed.add(i));
+      let gave = false;
+      if (aid.misses >= 2) {
+        const slot = order.findIndex((v, i) => v !== i);
+        const from = order.indexOf(slot);
+        [order[slot], order[from]] = [order[from], order[slot]];
+        fixed.add(slot);
+        gave = true;
+      }
+      if (order.every((v, i) => v === i)) return solve(puzzle);
+      draw();
+      wrong(undefined, gave ? 'puzzle.gaveCard' : fixed.size ? 'puzzle.keptCards' : undefined);
+    };
+    const ok = h('button', { class: 'key key-ok', type: 'button', onclick: check }, t('puzzle.enter'));
     const picture = puzzle.art ? h('img', { class: 'puzzle-art', alt: '', draggable: 'false', src: asset(game, puzzle.art) }) : null;
     puzzleBox.classList.toggle('puzzle-pictured', !!picture);
     puzzleBox.replaceChildren(...head, ...(picture ? [picture] : []), list, ok, message, leave);
@@ -691,20 +726,36 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
   function drawCode() {
     const cells = puzzleBox.querySelector('.code');
     if (!cells || activePuzzle?.kind !== 'code') return;
-    cells.textContent = typed.padEnd(activePuzzle.answer.length, '–').split('').join(' ');
+    const known = helpOf(activePuzzle).known;
+    let next = 0;
+    cells.textContent = known.map((d) => d ?? typed[next++] ?? '–').join(' ');
   }
 
   function press(what: string) {
     const puzzle = activePuzzle;
     if (mode !== 'puzzle' || puzzle?.kind !== 'code') return;
+    const aid = helpOf(puzzle);
+    const free = aid.known.filter((d) => d === null).length;
     if (what === 'back') typed = typed.slice(0, -1);
     else if (what === 'enter') {
-      if (typed.length < puzzle.answer.length) return;
-      if (typed === puzzle.answer) return solve(puzzle);
-      const remark = puzzle.near?.[typed];
+      if (typed.length < free) return;
+      let next = 0;
+      const full = aid.known.map((d) => d ?? typed[next++]).join('');
+      if (full === puzzle.answer) return solve(puzzle);
+      const remark = puzzle.near?.[full];
       typed = '';
-      wrong(remark);
-    } else if (typed.length < puzzle.answer.length) {
+      aid.misses++;
+      const before = aid.known.filter(Boolean).length;
+      [...full].forEach((d, i) => d === puzzle.answer[i] && (aid.known[i] = d));
+      const kept = aid.known.filter(Boolean).length > before;
+      let gave = false;
+      if (aid.misses >= 2) {
+        const i = aid.known.indexOf(null);
+        if (i >= 0) (aid.known[i] = puzzle.answer[i]), (gave = true);
+      }
+      if (aid.known.every((d) => d !== null)) return solve(puzzle);
+      wrong(remark, gave ? 'puzzle.gave' : kept ? 'puzzle.kept' : undefined);
+    } else if (typed.length < free) {
       typed += what;
       play('click');
     }
