@@ -8,8 +8,8 @@ export const text: TextTable = {
   title: { en: 'GameHouse', th: 'GameHouse' },
   tagline: { en: 'The save on the card already has your name on it.', th: 'ในการ์ดมีเซฟชื่อคุณอยู่ก่อนแล้ว' },
   synopsis: {
-    en: 'America, the end of the nineties. For two dollars you buy a game disc with no cover at a yard sale, because you have a feeling that you played it as a child, even though the machine it runs on has only been in the shops for four years. There is one save on the memory card, and it has your old nickname on it. Inside the game there is a house, and in the house there is an angel in white who teaches you how to play. She will explain anything you ask, except how to leave.',
-    th: 'อเมริกา ปลายยุคเก้าสิบ คุณซื้อแผ่นเกมไม่มีปกมาสองดอลลาร์จากบ้านที่เปิดโรงรถขายของเก่า เพราะรู้สึกเหมือนเคยเล่นมันตอนเด็ก ทั้งที่เครื่องที่ใช้เล่นเพิ่งมีขายมาได้แค่สี่ปี ในเมมโมรี่การ์ดมีเซฟอยู่ช่องเดียว และบนนั้นเป็นชื่อเล่นตอนเด็กของคุณ ในเกมมีบ้านอยู่หลังหนึ่ง ในบ้านมีนางฟ้าชุดขาวคอยสอนเล่น เธอตอบได้ทุกเรื่อง ยกเว้นเรื่องที่ว่าจะออกไปได้ยังไง',
+    en: 'America, the end of the nineties. For two dollars you buy a game disc with no cover at a yard sale, because you have a feeling that you played it as a child. There is one save on the memory card, and it has your old nickname on it. Inside the game there is a house, and in the house there is an angel in white who teaches you how to play. She will explain anything you ask, except how to leave.',
+    th: 'อเมริกา ปลายยุคเก้าสิบ คุณซื้อแผ่นเกมไม่มีปกมาสองดอลลาร์จากบ้านที่เปิดโรงรถขายของเก่า เพราะรู้สึกเหมือนเคยเล่นมันตอนเด็ก ในเมมโมรี่การ์ดมีเซฟอยู่ช่องเดียว และบนนั้นเป็นชื่อเล่นตอนเด็กของคุณ ในเกมมีบ้านอยู่หลังหนึ่ง ในบ้านมีนางฟ้าชุดขาวคอยสอนเล่น เธอตอบได้ทุกเรื่อง ยกเว้นเรื่องที่ว่าจะออกไปได้ยังไง',
   },
   notes: {
     en: 'A child in danger, distorted faces, the feeling that the world is not real. No blood and no jump scares.',

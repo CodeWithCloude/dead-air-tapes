@@ -7,10 +7,10 @@ import type { TextTable } from '../../src/engine/types';
 
 export const text: TextTable = {
   title: { en: 'My Room', th: 'ห้องของฉัน' },
-  tagline: { en: 'She kept telling me it was not her room.', th: 'เธอเอาแต่พูดว่านี่ไม่ใช่ห้องของเธอ' },
+  tagline: { en: 'Three nights of waking at two, in a house that is too quiet.', th: 'สามคืนที่ตื่นขึ้นมาตอนตีสอง ในบ้านที่เงียบเกินไป' },
   synopsis: {
-    en: 'Japan, 1996. You live with a little girl in a house that is quieter than it should be, and you have not slept through a night in two years. Three nights running you wake at two and wander the rooms until the medicine takes hold. On the way you find a missing-child notice in with the mail and a dent on the stairs that no amount of sanding gets rid of, and every time you pass one particular door upstairs you check that it is still locked.',
-    th: 'ญี่ปุ่น ปี 1996 คุณอยู่กับเด็กหญิงคนหนึ่งในบ้านที่เงียบจนผิดปกติ และไม่ได้หลับสนิทมาสองปีแล้ว สามคืนติดกันที่คุณตื่นขึ้นมาตอนตีสองแล้วเดินวนไปตามห้องจนกว่ายาจะออกฤทธิ์ ระหว่างนั้นคุณเจอใบประกาศตามหาเด็กหายปนอยู่ในกองจดหมาย เจอรอยบิ่นบนบันไดที่ขัดเท่าไหร่ก็ไม่หาย และต้องเดินผ่านประตูบานหนึ่งบนชั้นสองที่คุณไม่เคยลืมล็อก',
+    en: 'Japan, 1996. You live with a little girl in a house that is quieter than it should be, and you have not slept through a night in two years. Three nights running you wake at two and wander the rooms until the medicine takes hold, and in a house you thought you knew in every corner there turn out to be things you do not remember ever having seen.',
+    th: 'ญี่ปุ่น ปี 1996 คุณอยู่กับเด็กหญิงคนหนึ่งในบ้านที่เงียบจนผิดปกติ และไม่ได้หลับสนิทมาสองปีแล้ว สามคืนติดกันที่คุณตื่นขึ้นมาตอนตีสองแล้วเดินวนไปตามห้องจนกว่ายาจะออกฤทธิ์ และในบ้านที่คุณคิดว่ารู้จักดีทุกซอกทุกมุม ก็กลับมีของบางอย่างที่คุณจำไม่ได้ว่าเคยเห็น',
   },
   notes: {
     en: 'A child in danger, grief, mental illness, medication. Some disturbing images. No blood.',

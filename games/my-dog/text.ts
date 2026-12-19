@@ -8,8 +8,8 @@ export const text: TextTable = {
   title: { en: 'My Dog', th: 'หมาของผม' },
   tagline: { en: 'Seven days on a farm, with a dog who has never once left your side.', th: 'เจ็ดวันในบ้านไร่ กับหมาที่ไม่เคยห่างตัวเลยสักครั้ง' },
   synopsis: {
-    en: 'October 1997. Jonathan sold his apartment in the city and moved to a farmhouse with not one other house in sight: just him, his dog Duke, and a camcorder he promised his sister he would use to show her the place. The house was cheap enough that he did not dare ask why, and something in it needs fixing every single day. Duke follows him everywhere, as he always has, except that there are two spots on this farm he will not go near.',
-    th: 'ตุลาคม 1997 โจนาธานขายห้องในเมืองแล้วย้ายมาอยู่บ้านไร่ที่มองไปทางไหนก็ไม่เห็นบ้านใคร มีแค่เขา หมาชื่อดุ๊ก กับกล้องวิดีโอที่สัญญากับพี่สาวไว้ว่าจะถ่ายที่นี่ให้ดู บ้านหลังนี้ราคาถูกจนเขาไม่กล้าถามเหตุผล และมีอะไรให้ซ่อมทุกวัน ส่วนดุ๊กก็เดินตามเขาไปทุกที่เหมือนที่ทำมาตลอด เว้นแต่มีอยู่สองจุดในไร่นี้ที่มันไม่ยอมเข้าใกล้เลย',
+    en: 'October 1997. Jonathan sold his apartment in the city and moved to a farmhouse with not one other house in sight: just him, his dog Duke, and a camcorder he promised his sister he would use to show her the place. The house was cheap enough that he did not dare ask why, and something in it needs fixing every single day. Duke follows him everywhere, as he always has, except that there are places on this farm he will not go near.',
+    th: 'ตุลาคม 1997 โจนาธานขายห้องในเมืองแล้วย้ายมาอยู่บ้านไร่ที่มองไปทางไหนก็ไม่เห็นบ้านใคร มีแค่เขา หมาชื่อดุ๊ก กับกล้องวิดีโอที่สัญญากับพี่สาวไว้ว่าจะถ่ายที่นี่ให้ดู บ้านหลังนี้ราคาถูกจนเขาไม่กล้าถามเหตุผล และมีอะไรให้ซ่อมทุกวัน ส่วนดุ๊กก็เดินตามเขาไปทุกที่เหมือนที่ทำมาตลอด เว้นแต่มีบางที่ในไร่นี้ที่มันไม่ยอมเข้าใกล้เลย',
   },
   notes: {
     en: 'An animal in danger, bodies and faces out of shape, death, isolation, timed button presses. No blood and no harm to an animal on screen.',

@@ -5,12 +5,12 @@ export const rooms: TextTable = {
   title: { th: 'ป้า', en: 'Ajumma' },
   tagline: { th: 'ตีสอง ถุงดำหนึ่งใบ กับป้าห้องตรงข้ามที่เหมือนไม่เคยหลับ', en: 'Two in the morning, one black bag, and the woman across the hall who never seems to sleep.' },
   synopsis: {
-    th: 'โซล ปลายปี 1996 เขตห้ามทิ้งขยะด้วยถุงดำมาได้ปีกว่าแล้ว แต่ผมยังมีถุงดำอยู่ห้าใบบนระเบียงหลังห้อง ผมถือลงบันไดได้ทีละใบ เลยต้องแอบเอาขึ้นไปทิ้งบนเนินคืนละใบจนกว่าจะหมด โดยไม่ให้ป้าห้อง 301 รู้ เรื่องมันควรจะง่ายแค่นั้น ถ้าป้าไม่ชอบโผล่มาในที่ที่คนอายุหกสิบไม่น่าจะเดินไปถึงทัน',
-    en: 'Seoul, late 1996. The district banned black rubbish bags more than a year ago, and I still have five of them on the back balcony. I can carry one down the stairs at a time, so it has to be one a night, up the hill, without the woman in 301 finding out. It ought to be that simple, if she did not keep turning up in places a woman of sixty could not have reached in time.',
+    th: 'โซล ปลายปี 1996 เขตห้ามทิ้งขยะด้วยถุงดำมาได้ปีกว่าแล้ว แต่ผมยังมีถุงดำอยู่ห้าใบบนระเบียงหลังห้อง ผมถือลงบันไดได้ทีละใบ เลยต้องแอบเอาขึ้นไปทิ้งบนเนินคืนละใบจนกว่าจะหมด โดยไม่ให้ป้าห้อง 301 รู้ ซึ่งคงจะง่ายกว่านี้มาก ถ้าป้าเป็นคนที่หลับเป็นเวลาเหมือนคนอื่นเขา',
+    en: 'Seoul, late 1996. The district banned black rubbish bags more than a year ago, and I still have five of them on the back balcony. I can carry one down the stairs at a time, so it has to be one a night, up the hill, without the woman in 301 finding out, which would be a good deal simpler if she kept the hours other people keep.',
   },
   notes: {
-    th: 'ถูกเฝ้ามองและถูกซักถาม มีภาพคนยืนนิ่งจ้องกล้อง มีตัวเลือกที่จับเวลา เอกสารตอนจบพูดถึงการตายของคนคนหนึ่งและความรุนแรงระหว่างคู่รักด้วยภาษาเอกสาร ไม่มีภาพเลือดหรือศพ',
-    en: 'Being watched and questioned, a figure standing still and staring at the camera, timed choices. The document at the end reports a death and violence between partners in plain file language. No blood and no body is shown.',
+    th: 'ถูกเฝ้ามองและถูกซักถาม มีภาพคนยืนนิ่งจ้องกล้อง มีตัวเลือกที่จับเวลา มีการพูดถึงความตายและความรุนแรง ไม่มีภาพเลือดหรือศพ',
+    en: 'Being watched and questioned, a figure standing still and staring at the camera, timed choices, talk of a death and of violence. No blood and no body is shown.',
   },
   retry: { th: 'เริ่มคืนนี้ใหม่', en: 'This night again' },
   'who.aunt': { th: 'ป้า', en: 'Ajumma' },
