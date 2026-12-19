@@ -146,23 +146,23 @@ body[data-page='play'] {
   visibility: hidden;
 }
 
-/* Every clickable spot carries a faint ring in its middle (user, 2026-12-20), shown only while exploring. */
+/* Every clickable spot carries a clear ring in its middle (user, 2026-12-20), shown only while exploring. */
 .hotspot::after {
   content: '';
   position: absolute;
   left: 50%;
   top: 50%;
-  width: clamp(14px, 2.4cqw, 26px);
+  width: clamp(22px, 3.6cqw, 38px);
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 1.5px solid rgba(240, 236, 222, 0.55);
-  background: radial-gradient(circle, rgba(240, 236, 222, 0.35) 0 22%, transparent 26%);
-  box-shadow: 0 0 6px rgba(0, 0, 0, 0.45);
+  border: 3px solid #fff;
+  background: radial-gradient(circle, #fff 0 24%, rgba(0, 0, 0, 0.45) 28% 40%, rgba(255, 255, 255, 0.18) 44%);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.7), 0 0 12px 3px rgba(255, 255, 255, 0.55);
   transform: translate(-50%, -50%);
-  opacity: 0.55;
+  opacity: 1;
   pointer-events: none;
   transition: opacity 0.2s;
-  animation: spot-breathe 2.8s ease-in-out infinite;
+  animation: spot-breathe 1.6s ease-in-out infinite;
 }
 
 .hotspot:hover::after,
@@ -176,7 +176,8 @@ body[data-page='play'] {
 
 @keyframes spot-breathe {
   50% {
-    opacity: 0.25;
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(1.18);
   }
 }
 
