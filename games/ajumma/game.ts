@@ -332,7 +332,7 @@ const game: Game = {
 
   puzzles: [
     { id: 'gate', kind: 'code', name: 'gate.name', prompt: 'gate.prompt', answer: '1983', solved: [{ sfx: 'lock' }, ...say('gate.done')] },
-    { id: 'route', kind: 'order', name: 'route.name', prompt: 'route.prompt', cards: ['route.c1', 'route.c2', 'route.c3', 'route.c4', 'route.c5'], solved: [...say('route.done'), { go: 'lot' }] },
+    { id: 'route', kind: 'order', name: 'route.name', prompt: 'route.prompt', art: 'map.webp', cards: ['route.c1', 'route.c2', 'route.c3', 'route.c4', 'route.c5'], solved: [...say('route.done'), { go: 'lot' }] },
     { id: 'mail', kind: 'code', name: 'mail.name', prompt: 'mail.prompt', answer: '486', near: { '488': 'mail.near' }, solved: [{ sfx: 'lock' }, ...say('mail.done')] },
     { id: 'fuse', kind: 'order', name: 'fuse.name', prompt: 'fuse.prompt', cards: ['fuse.c1', 'fuse.c2', 'fuse.c3', 'fuse.c4', 'fuse.c5', 'fuse.c6'], solved: [{ sfx: 'lock' }, ...say('fuse.done'), cg('cg-patrol'), ...cop('cop.1'), ...say('cop.r'), ...cop('cop.2'), bare, ...say('cop.gone')] },
     { id: 'tie', kind: 'order', name: 'tie.name', prompt: 'tie.prompt', cards: ['tie.c1', 'tie.c2', 'tie.c3', 'tie.c4', 'tie.c5'], solved: [...say('tie.done'), { go: 'front' }] },

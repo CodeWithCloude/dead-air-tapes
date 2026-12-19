@@ -1007,3 +1007,34 @@ button.slot:hover {
   font-weight: 700;
   transform: rotate(-2deg);
 }
+
+/* ---- a picture to read an order puzzle from (tape 06: the map of the alleys): picture left, cards right ---- */
+.puzzle.puzzle-pictured {
+  width: min(96%, 50rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  column-gap: 1rem;
+  align-items: start;
+}
+
+.puzzle-pictured > * {
+  grid-column: 2;
+}
+
+.puzzle-pictured > .puzzle-name,
+.puzzle-pictured > .puzzle-prompt {
+  grid-column: 1 / -1;
+}
+
+.puzzle-pictured > .puzzle-art {
+  grid-column: 1;
+  grid-row: 3 / span 5;
+  width: 100%;
+  border: 1px solid var(--line);
+}
+
+@container (max-width: 620px) {
+  .puzzle.puzzle-pictured {
+    display: block;
+  }
+}

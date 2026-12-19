@@ -115,8 +115,8 @@ export type Puzzle = PuzzleBase &
     | { kind: 'code'; answer: string; near?: Record<string, string> }
     /** A picture cut into cols x rows tiles; swap tiles until it is whole. */
     | { kind: 'pieces'; art: string; cols: number; rows: number }
-    /** Text cards listed here in the right order; shown shuffled. */
-    | { kind: 'order'; cards: string[] }
+    /** Text cards listed here in the right order; shown shuffled. `art` is a picture to read the order from (tape 06: a map of the alleys), shown beside the cards. */
+    | { kind: 'order'; cards: string[]; art?: string }
     /** A question answered once, in a `choice`; never opened as a puzzle. A `{ solve }` step in the right answer counts it. */
     | { kind: 'talk' }
   );

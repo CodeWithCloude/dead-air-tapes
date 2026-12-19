@@ -357,7 +357,7 @@ export const rooms: TextTable = {
     en: 'The box clicks and the bolt drops. I stand a moment listening for any door that might open at the sound. None does.',
   },
   'route.name': { th: 'ทางขึ้นเนิน', en: 'The way up the hill' },
-  'route.prompt': { th: 'เรียงทางเดินจากปากซอยถึงยอดเนิน โดยไม่ผ่านหน้าร้านชำและไม่ผ่านหน้าบ้านประตูสีฟ้า', en: 'Put the stretches in order from the bottom of the alley to the top of the hill, passing neither the front of the grocery nor the house with the blue gate.' },
+  'route.prompt': { th: 'ผมนึกแผนผังซอยขึ้นมาในหัว ตึกของเราอยู่ล่างสุด ที่ดินรื้อถอนอยู่บนสุด ร้านชำคือบ้านที่มีแสงสีเหลือง บ้านประตูสีฟ้าคือบ้านที่มีหมา เรียงทางเดินจากล่างขึ้นบน โดยไม่ผ่านหน้าร้านและไม่ผ่านหน้าประตูสีฟ้า', en: 'I picture the alleys as a map. Our building is at the bottom and the demolition lot at the top. The grocery is the house with the yellow light; the house with the blue gate is the one with the dog. Put the stretches in order from bottom to top, passing neither the front of the shop nor the blue gate.' },
   'route.c1': { th: 'ขึ้นซอยตรงไปจนถึงเสาไฟต้นแรก ก่อนถึงแสงไฟหน้าร้าน', en: 'Straight up as far as the first lamp post, short of the light from the shop' },
   'route.c2': { th: 'เลี้ยวซ้ายเข้าซอยอ้อม ขึ้นบันไดหิน', en: 'Left into the side alley, up the stone steps' },
   'route.c3': { th: 'ก่อนถึงบ้านประตูสีฟ้า มุดเข้าช่องข้างโรงเก็บถ่าน', en: 'Before the house with the blue gate, through the gap beside the coal shed' },

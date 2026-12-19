@@ -142,6 +142,7 @@ function checkStructure(game: Game) {
     if (puzzle.kind === 'code' && !/^\d+$/.test(puzzle.answer)) fail(where, `puzzle "${puzzle.id}" answer must be digits`);
     if (puzzle.kind === 'code') Object.values(puzzle.near ?? {}).forEach((id) => used.add(id));
     if (puzzle.kind === 'order') puzzle.cards.forEach((id) => used.add(id));
+    if (puzzle.kind === 'order' && puzzle.art) files.push(puzzle.art);
     if (puzzle.kind === 'pieces') files.push(puzzle.art);
     if (puzzle.kind === 'talk') {
       if (!steps.some((s) => 'solve' in s && s.solve === puzzle.id)) fail(where, `talk puzzle "${puzzle.id}" has no answer that solves it`);

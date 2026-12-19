@@ -281,7 +281,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       if ('choice' in step && step.late) fetchAhead(step.late);
       if ('when' in step) [step.then, step.else ?? []].forEach(fetchAhead);
       const puzzle = 'puzzle' in step ? game.puzzles.find((p) => p.id === step.puzzle) : undefined;
-      const file = 'cg' in step ? step.cg : puzzle?.kind === 'pieces' ? puzzle.art : null;
+      const file = 'cg' in step ? step.cg : puzzle?.kind === 'pieces' || puzzle?.kind === 'order' ? (puzzle.art ?? null) : null;
       for (const one of [file, ...('cg' in step ? (step.frames ?? []) : [])]) {
         if (!one || fetched.has(one)) continue;
         const image = new Image();
@@ -681,7 +681,9 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       draw([row + by, by < 0 ? 'up' : 'down']);
     };
     const ok = h('button', { class: 'key key-ok', type: 'button', onclick: () => (order.every((v, i) => v === i) ? solve(puzzle) : wrong()) }, t('puzzle.enter'));
-    puzzleBox.replaceChildren(...head, list, ok, message, leave);
+    const picture = puzzle.art ? h('img', { class: 'puzzle-art', alt: '', draggable: 'false', src: asset(game, puzzle.art) }) : null;
+    puzzleBox.classList.toggle('puzzle-pictured', !!picture);
+    puzzleBox.replaceChildren(...head, ...(picture ? [picture] : []), list, ok, message, leave);
     draw();
     if (keyboard) list.querySelector<HTMLElement>('button:not(:disabled)')?.focus();
   }
