@@ -98,8 +98,8 @@ export const text: TextTable = {
     en: 'Past the windmill I thought I would see the finish. What was there instead was a clearing gone completely dark, candles on the ground, and the wood standing round it in a ring.',
   },
   'c.2': {
-    th: 'เป็นเขาพวกนั้นแหละ กบ หมูป่า นกฮูก กระรอก ต้นไม้สองต้น แต่หน้าเหมือนหน้าคนที่ถ่ายเอกสารมาแปะไว้ ขาวแบน ตากลมโตอยู่ไม่เท่ากัน แล้วทุกปากก็ยิ้มกว้างค้างอยู่เท่ากันหมด',
-    en: 'It was them: the frog, the boar, the owl, the squirrel, the two trees. But their faces were like photocopies of a human face stuck on, flat and white, the big round eyes not quite level, and every mouth was stretched in the same wide smile.',
+    th: 'เป็นเขาพวกนั้นแหละ กบ หมูป่า นกฮูก กระรอก ต้นไม้สองต้น แต่ตอนนี้พวกเขายืนสองขาเหมือนคน มีมือมีนิ้วแบบคน ใส่เสื้อผ้าขาดๆ ของใครก็ไม่รู้ แล้วทุกปากก็อ้าค้างอยู่พร้อมกัน',
+    en: 'It was them: the frog, the boar, the owl, the squirrel, the two trees. But now they stood on two legs like people, with a person’s hands and fingers, in somebody’s torn clothes, and every mouth hung open together.',
   },
   'c.3': {
     th: 'แซมเมิลยืนอยู่กลางวง ยังตัวเขียวๆ ตาปรือๆ เหมือนเมื่อเช้าไม่มีผิด เขาไม่ได้มองใคร แค่รอ',
