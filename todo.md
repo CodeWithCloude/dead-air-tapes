@@ -3,6 +3,7 @@
 - [ ] Tape 08: user play-through and feedback on story, pictures, how hard the five deceptions are
 - [ ] Tape 08: user to listen to the forest loops (`a-evening`, `a-night`, `a-still`: made by Gemini, cut by script, nobody has listened to them) and to Wade, the voice in the woods and the radio in Thai and English (Windows voices Mark / Pattara)
 - [ ] Tape 08: play on a real phone
+- [ ] GeminiBridge (`star-of-seoul-the-next-generation/tools/gemini-mcp`): attach, clearing the prompt box, send and `download-track.mjs` no longer match the Gemini page; workaround in `systems/new-game.md`
 - [ ] Tapes 01 to 07: give every game over its own picture and text (`overs`, see `systems/engine.md`); new pictures needed per tape
 
 - [ ] Tape 07: user play-through and feedback on story, pictures, the clapping and walking puzzles

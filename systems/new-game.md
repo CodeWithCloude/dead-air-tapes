@@ -37,6 +37,8 @@ games/<id>/
 - Bump `rev` when ids change after release.
 
 ## 4. Art and sound (GeminiBridge)
+- Ask for a picture that fills the frame edge to edge; a prompt that says "VHS frame" or "camcorder frame" makes Gemini draw black bars and a broken strip. Open every picture before using it (rule in `CLAUDE.md`).
+- Since 2026-12-20 the Gemini page no longer takes the bridge's pasted attachments, keeps old text in the prompt box and moves its send button while a long prompt is typed. Until the bridge itself is fixed: clear the box with real Ctrl+A and Backspace keys, attach with `DOM.setFileInputFiles` on the page's first `input[type=file]`, wait about 12 seconds, and press send again every few seconds until an answer starts.
 - Scene pictures 4:3 (1600x1200), cover 3:4 (900x1200), with no characters in them. The player adds no video effects.
 - Character sprites: anime visual-novel style, knees up, drawn on flat pure green, then cut out to a transparent `.webp` about 1100px tall. One per mood or night; list them in `cast` (shown while they talk) and as a hotspot's `art` (standing in the scene).
 - Keep clickable objects readable in silhouette, then measure their boxes for `at`.

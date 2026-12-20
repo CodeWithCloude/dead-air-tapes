@@ -234,17 +234,17 @@ const game: Game = {
       music: AIR,
       exits: [],
       hotspots: [
-        spot('radio', [41, 82, 19, 11], [
+        spot('radio', [52, 71, 13, 10], [
           { if: 'solved:radio', do: say('car.radio.done') },
           { do: [...say('car.radio.1'), { puzzle: 'radio' }] },
         ]),
-        spot('sticker', [30, 75, 8, 9], look('car.sticker')),
-        spot('glovebox', [68, 74, 27, 17], [
+        spot('sticker', [47, 69, 5, 9], look('car.sticker')),
+        spot('glovebox', [70, 72, 26, 20], [
           { if: 'item:flashlight', do: say('car.glove.manual') },
           { do: [...say('car.glove.1'), { give: 'flashlight' }, { sfx: 'pick' }, ...say('car.glove.manual')] },
         ]),
-        spot('mirror', [36, 15, 26, 12], [{ if: night(1), do: say('car.mirror.1') }, { if: night(4), do: say('car.mirror.4') }, { do: say('car.mirror.2') }]),
-        spot('out', [2, 62, 15, 30], [{ do: [{ go: 'shoulder' }] }]),
+        spot('mirror', [38, 12, 22, 11], [{ if: night(1), do: say('car.mirror.1') }, { if: night(4), do: say('car.mirror.4') }, { do: say('car.mirror.2') }]),
+        spot('out', [1, 68, 17, 28], [{ do: [{ go: 'shoulder' }] }]),
       ],
     },
     {
