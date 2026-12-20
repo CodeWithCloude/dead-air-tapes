@@ -1,0 +1,9 @@
+# Story text
+
+- Reads like a novelist wrote it: natural spoken Thai, concrete detail, uneven rhythm.
+- Running narration, as if someone is telling the story: sentences joined with connectives into paragraphs. Never a stack of short clipped lines each landing like a punchline.
+- No AI-sounding or translated phrasing, no stock horror adjectives, no tidy three-part lists.
+- The threat never confesses or explains itself: no villain telling its own story or motive. The truth reaches the player through what is found: notes, records, pictures, what other people left behind.
+- No line tells the player there is a hidden story or a truth they missed ("nobody tells you what was in it", "he still did not understand all of it", "there was more I walked past"). Endings, game overs and the box text say what happens, never that something is being kept back.
+- Never give characters Thai names on your own.
+- Thai first, then the English row in the same table. Numbers and names go through `{placeholders}`.

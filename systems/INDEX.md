@@ -5,6 +5,12 @@
 | How the site and engine are built, which file does what | `systems/engine.md` |
 | Starting a new tape: questions to ask, the plan, file format, GeminiBridge steps | `systems/new-game.md` |
 | Look of the site and player | `systems/art-direction.md` |
+| Game rules: loop, puzzles, clock, endings, game over | `systems/game-rules.md` |
+| How story text is written | `systems/prompts/story-text.md` |
+| Picture prompts: rules, attaching, checking | `systems/prompts/picture-rules.md` |
+| Picture look of each tape | `systems/prompts/looks.md` |
+| Entity references and traits | `systems/prompts/entity.md` |
+| The prompts one tape was made with | `systems/prompts/tape-<no>.md` |
 | What is left to do | `todo.md` |
 | Where the project is going | `roadmap.md` |
 | One tape's own brief (theme, cast, setting, art) | `games/<id>/CLAUDE.md` |

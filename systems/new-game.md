@@ -37,9 +37,7 @@ games/<id>/
 - Bump `rev` when ids change after release.
 
 ## 4. Art and sound (GeminiBridge)
-- Ask for a picture that fills the frame edge to edge; "VHS frame" or "camcorder frame" in a prompt makes Gemini draw black bars.
-- Open every picture before using it: no bars or broken strip at the edges, and the car, person and place match the other pictures and the script.
-- A wrong picture is made again in Gemini with the good picture of the same car, person or place attached. Never changed with code.
+- Prompt rules, each tape's look, Entities and each tape's own prompts: `systems/prompts/`. Save a new tape's prompts there as `tape-<no>.md`.
 - The bridge was fixed on 2026-12-20 for the changed Gemini page (attach through the page's file input, clear the box and old attachments, bring the tab to the front before sending: a hidden Gemini tab takes no send at all, which was the cause of every "typed but not sent"): `gemini_send` with `attachments` works again. Run one picture job at a time.
 - Scene pictures 4:3 (1600x1200), cover 3:4 (900x1200), with no characters in them. The player adds no video effects.
 - Character sprites: anime visual-novel style, knees up, drawn on flat pure green, then cut out to a transparent `.webp` about 1100px tall. One per mood or night; list them in `cast` (shown while they talk) and as a hotspot's `art` (standing in the scene).

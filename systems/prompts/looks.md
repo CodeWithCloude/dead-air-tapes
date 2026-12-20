@@ -1,0 +1,14 @@
+# Picture look of each tape
+
+The player adds no video-recording look of its own (no scan lines, grain, vignette or PLAY/REC overlay): the look is inside the pictures.
+
+| Tape | Look, as prompt words |
+|---|---|
+| 01 My Room | Visual novel: cartoon backgrounds with an anime lean, a child's-room palette that sours each night; anime character sprite in front, name plate and text box |
+| 02 At the Tone | Photographs reduced to a low-resolution, burnt-colour, early-1990s computer game look; people and creature included; no sprites |
+| 03 The Lift | As tape 02, stronger on every floor down |
+| 04 GameHouse | Late-1990s console polygons with photographs as textures; her true form is a burnt-out black-and-white old recording |
+| 05 My Dog | Frames from a 1997 home camcorder: low resolution, burnt colour, crushed blacks; daylight for three days, then dark rooms under one lamp; no sprites. The ending recording is a real video and may carry a date stamp |
+| 06 Ajumma | As tapes 02 and 03 |
+| 07 The Hare and the Tortoise | A 1930s hand-inked cartoon that turns into grainy black-and-white night photographs with a hard flash; the cartoon characters stay drawn, in colour, on the photographs; no sprites |
+| 08 Shoulder | Frames from a handheld 1994 camcorder, colour, soft focus; the Entity's pictures: harsh direct flash, grain, colour almost gone, black beyond the light; no sprites |
