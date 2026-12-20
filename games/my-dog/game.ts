@@ -37,7 +37,7 @@ const visit = (route: string, kind: string) => ({
   won: [`won.${route}.${kind}`],
   lost: [`lost.${route}.${kind}`],
 });
-const visits = (route: string) => ({ sign: `sign.${route}`, over: ['over.1', 'over.2'], kinds: { tap: visit(route, 'tap'), hold: visit(route, 'hold'), mash: visit(route, 'mash') } });
+const visits = (route: string) => ({ sign: `sign.${route}`, over: ['over.1', 'over.2'], card: route, kinds: { tap: visit(route, 'tap'), hold: visit(route, 'hold'), mash: visit(route, 'mash') } });
 
 // ---- the day's repair --------------------------------------------------------
 /** What counts as "done for today", per day. */
@@ -338,6 +338,12 @@ const game: Game = {
     { id: 'hatch', kind: 'code', name: 'hatch.name', prompt: 'hatch.prompt', answer: '3147', route: 'b', solved: [{ sfx: 'lock' }, ...say('hatch.done')] },
   ],
   deadlines: [],
+
+  // The last miss, per route: what came for him, and what happened.
+  overs: {
+    a: { art: 'qte-a-tap-2.webp', lines: ['over.card', 'end.over.1', 'end.over.2'] },
+    b: { art: 'qte-b-hold-2.webp', lines: ['over.card', 'end.over.1', 'end.over.2'] },
+  },
   endings: {
     ...endingsOf('a'),
     gameover: { title: 'end.over', lines: ['end.over.1', 'end.over.2'] },

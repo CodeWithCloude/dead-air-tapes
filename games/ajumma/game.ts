@@ -28,9 +28,9 @@ const BAG: Cond = 'flag:bag'; // tonight's bag is in his hand
 // ---- game over, both kinds ---------------------------------------------------------
 /** The one from his head, close up: the same still with its eyes rolling, for as long as it is on screen. */
 const rolling = (name: string, every: number): Step => ({ cg: `${name}.webp`, frames: [`${name}-l.webp`, `${name}.webp`, `${name}-r.webp`], every, loop: true });
-const lostMind: Step[] = [rolling('over-mind', 520), ...say('mind.1', 'mind.2'), { end: 'gameover' }];
-const seenByCop: Step[] = [cg('over-cop'), ...say('seen.cop.1', 'seen.cop.2'), { end: 'gameover' }];
-const seenByAunt: Step[] = [cg('over-aunt'), ...say('seen.aunt.1', 'seen.aunt.2'), { end: 'gameover' }];
+const lostMind: Step[] = [rolling('over-mind', 520), ...say('mind.1', 'mind.2'), { end: 'gameover', over: 'mind' }];
+const seenByCop: Step[] = [cg('over-cop'), ...say('seen.cop.1', 'seen.cop.2'), { end: 'gameover', over: 'cop' }];
+const seenByAunt: Step[] = [cg('over-aunt'), ...say('seen.aunt.1', 'seen.aunt.2'), { end: 'gameover', over: 'aunt' }];
 
 /** Something that is not there. Looking away is right; walking up to it ends the tape. `again` gives one more, shorter chance after staring. */
 const vision = (away: [string, string], near: string, again?: string): Step => {
@@ -339,6 +339,12 @@ const game: Game = {
     ...NIGHTS.map((n) => ({ id: `q${n}`, kind: 'talk' as const, name: 'who.aunt', prompt: n === 1 ? 'q1' : n === 5 ? 'q5' : `q${n}.2`, solved: [] })),
   ],
   deadlines: [],
+
+  overs: {
+    mind: { art: 'over-mind.webp', lines: ['over.mind', 'end.over.1', 'end.over.2'] },
+    cop: { art: 'over-cop.webp', lines: ['over.cop', 'end.over.1', 'end.over.2'] },
+    aunt: { art: 'over-aunt.webp', lines: ['over.aunt', 'end.over.1', 'end.over.2'] },
+  },
   endings: {
     good: ending('good'),
     normal: ending('normal'),

@@ -190,7 +190,7 @@ export interface Stalker {
   /** Rooms it stays out of: scene id to the first night it comes in there after all (leave the night out for never). */
   safe?: Record<string, number | null>;
   /** Per route (or "" for a game without routes): the sign line, the lines of the last miss, and for each kind of event its own picture (its own camera angle) and lines. `scenes` keeps a kind to the rooms that have what its picture shows (a table, a door); one kind must be free of it. */
-  by: Record<string, { sign: string; over: string[]; kinds: Record<QteKind, { art: Pick; meet: string[]; won: string[]; lost: string[]; scenes?: string[] }> }>;
+  by: Record<string, { sign: string; over: string[]; /** The game over card of this route's last miss (an id in `Game.overs`). */ card?: string; kinds: Record<QteKind, { art: Pick; meet: string[]; won: string[]; lost: string[]; scenes?: string[] }> }>;
 }
 
 export interface Game {

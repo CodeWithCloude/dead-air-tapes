@@ -30,6 +30,18 @@ export const report: TextTable = {
     th: 'เขาถูกจับที่โรงพิมพ์ระหว่างเข้ากะ มือยังเปื้อนหมึก',
     en: 'He was arrested at the printing shop in the middle of his shift, ink still on his hands.',
   },
+  'over.mind': {
+    th: "ผมเดินเข้าไปหาสิ่งที่ไม่ได้อยู่ตรงนั้น แล้วยืนจ้องมันจนร้องออกมาเอง คนทั้งตึกออกมาเจอผมยืนอยู่กลางทางเดิน กับถุงที่ตกอยู่ข้างเท้า",
+    en: "I walked up to something that was not there and stood staring at it until I cried out. The whole building came out and found me in the corridor with the bag at my feet.",
+  },
+  'over.cop': {
+    th: "ผมยืนถือถุงอยู่ในลำไฟฉายของสายตรวจ เขาให้ผมวางมันลง แล้วแก้ปมถุงต่อหน้าผม",
+    en: "I stood in the patrolman’s torch with the bag in my hand. He had me put it down, and he untied the knot in front of me.",
+  },
+  'over.aunt': {
+    th: "ป้าลงมาถึงตอนที่ถุงยังปริอยู่บนชานพัก ป้ายืนมองรอยปรินั้นอยู่นาน แล้วก็รีบกลับขึ้นไปที่ห้อง 301",
+    en: "She came down while the bag still lay split on the landing. She looked at the split for a long time, and then she hurried back up to room 301.",
+  },
   'end.over': { th: 'ทางเดิน', en: 'The Corridor' },
   'end.over.1': {
     th: 'เทปขาดตรงนี้ ถุงที่เหลือยังอยู่บนระเบียงหลังห้อง 302',

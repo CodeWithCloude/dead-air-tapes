@@ -171,9 +171,14 @@ function checkStructure(game: Game) {
     [...o.lines, ...(o.title ? [o.title] : [])].forEach((t) => used.add(t));
     files.push(o.art);
     if (!o.lines.length) fail(where, `game over "${id}" says nothing about what happened`);
-    if (!steps.some((s) => 'end' in s && s.over === id)) fail(where, `game over "${id}" is never used`);
+    const byStalker = Object.values(game.stalker?.by ?? {}).some((r) => r.card === id);
+    if (!byStalker && !steps.some((s) => 'end' in s && s.over === id)) fail(where, `game over "${id}" is never used`);
   }
   for (const step of steps) if ('end' in step && step.end === 'gameover' && game.overs && !(step.over && game.overs[step.over])) fail(where, `a game over step names no way it went wrong ("${step.over ?? ''}")`);
+
+  // Every game over card carries a picture (rule for every tape): from `overs`, or from the one card when the tape has one way to lose.
+  const engineOver = !!game.clock || (!!game.stalker && Object.values(game.stalker.by).some((r) => !r.card || !game.overs?.[r.card]));
+  if ((!game.overs || engineOver) && !game.endings.gameover.art) fail(where, 'the game over card has no picture');
 
   for (const scene of game.scenes) {
     used.add(scene.name);

@@ -360,7 +360,7 @@ const game: Game = {
     good: { title: 'end.good.t', lines: ['end.good.1', 'end.good.2', 'end.good.3', 'end.good.4'] },
     normal: { title: 'end.normal.t', lines: ['end.normal.1', 'end.normal.2', 'end.normal.3', 'end.normal.4'] },
     bad: { title: 'end.bad.t', lines: ['end.bad.1', 'end.bad.2', 'end.bad.3', 'end.bad.4'] },
-    gameover: { title: 'end.over.t', lines: ['end.over.1', 'end.over.2', 'end.over.3'] },
+    gameover: { title: 'end.over.t', lines: ['end.over.1', 'end.over.2', 'end.over.3'], art: 'cg-over.webp' },
   },
 
   text,

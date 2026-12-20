@@ -75,7 +75,10 @@
 
 ## Game overs that say what happened (tape 08, rule for every tape)
 - `overs: { <id>: { art, lines, title? } }` lists the ways a run goes wrong. `{ end: 'gameover', over: '<id>' }` names one: the game over card shows that picture at its head and those lines in place of `endings.gameover.lines`.
-- A tape that has `overs` must name one on every game over step, and use every one it lists (`npm run check`). Tapes 01 to 07 have none yet (see `todo.md`).
+- A tape that has `overs` must name one on every game over step, and use every one it lists (`npm run check`).
+- A tape with one way to lose puts the picture on the card itself: `endings.gameover.art`, with lines that say what happened (tapes 01 to 04). The check fails a tape whose game over card can come up without a picture: no `overs`, a clock that can run out, or a stalker route without a `card`.
+- The stalker's last miss names its card per route: `stalker.by[route].card` is an id in `overs` (tape 05).
+- Where they are: tape 01 and 02 `cg-over.webp` (made for the card); tape 03 and 04 the picture already shown as it comes (`cg-over.webp`); tape 05 `overs.a` / `overs.b`; tape 06 `mind` / `cop` / `aunt`; tape 07 `tired` / `flee` / `mistake` / `ahead`; tape 08 `voice` / `shine` / `double` / `lights` / `ride`.
 - Tape 08 uses `nights` without a clock as four stretches of one evening (labels Evening, Dusk, Dark, Late); scene art lists one picture per stretch, so the light goes as the story does.
 
 ## The stalker (tape 05)

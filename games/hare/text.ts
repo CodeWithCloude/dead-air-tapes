@@ -153,6 +153,22 @@ export const text: TextTable = {
   'end.good.t': { th: 'ถึงแล้ว', en: 'Home' },
   'end.good.1': { th: 'ชาวป่าที่เฝ้าเส้นชัยบอกว่าวันนั้นมีผู้เข้าเส้นชัยคนเดียว เดินมาช้าๆ ตอนมืดสนิทแล้ว', en: 'Those who waited at the finish say only one runner came in that day, walking slowly, long after dark.' },
   'end.good.2': { th: 'เขายังผูกผ้าสีแดงผืนเดิมไว้ที่คอ', en: 'He still had the red neckerchief tied at his throat.' },
+  'over.tired': {
+    th: "ฮ็อปปี้วิ่งวนกลับมาถึงต้นโอ๊กต้นเดิมเป็นครั้งที่สาม แล้วก็หมดแรงอยู่ตรงนั้น ส่วนแซมเมิลเดินผ่านที่ที่เขานอนอยู่ไปโดยไม่ได้หยุด",
+    en: "Hoppy came back round to the same oak a third time and had no more run left in him. Samuel walked past where he lay and did not stop.",
+  },
+  'over.flee': {
+    th: "ฮ็อปปี้พยายามวิ่งหนีออกจากวง แต่วงไม่ยอมให้ใครออกไปกลางคัน แขนยาวๆ พาเขากลับเข้ามาอยู่ตรงกลาง",
+    en: "Hoppy tried to run out of the ring, and the ring lets nobody out in the middle of it. The long arms brought him back to the centre.",
+  },
+  'over.mistake': {
+    th: "ฮ็อปปี้ปรบมือผิดจังหวะมากครั้งเกินไป ทั้งวงหยุดปรบแล้วหันมามองเขาพร้อมกัน และไม่มีใครหันกลับไปอีกเลย",
+    en: "Hoppy clapped out of time once too often. The whole ring stopped clapping and turned to look at him, and none of them turned away again.",
+  },
+  'over.ahead': {
+    th: "ฮ็อปปี้เดินนำหน้าแซมเมิลทั้งที่ถูกเตือนแล้วครั้งหนึ่ง แซมเมิลหยุดเดิน แล้วคอของเขาก็ยืดขึ้นเหนือยอดหญ้าตามฮ็อปปี้มา",
+    en: "Hoppy got ahead of Samuel after being warned once. Samuel stopped walking, and his neck came up over the tall grass after him.",
+  },
   'end.over.t': { th: 'เทปหยุดตรงนี้', en: 'The tape stops here' },
   'end.over.1': { th: 'ภาพค้างอยู่อย่างนั้น มีแต่เสียงม้วนเทปที่ยังหมุนต่อไป', en: 'The picture stays where it is. Only the reel goes on turning.' },
 };

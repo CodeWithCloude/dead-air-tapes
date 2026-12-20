@@ -942,6 +942,10 @@ export const text: TextTable = {
     en: 'Halfway through she turned and asked whether Duke had not come along. He smiled and said Duke was not around any more, and the smile stayed on his face a long time after he had finished speaking. On the television Jonathan\'s voice was shaking as it said the thing was watching his hands, and the man beside her was looking at hers, on the remote.',
     th: 'ดูไปได้ครึ่งม้วนเธอก็หันไปถามว่าดุ๊กไม่ได้มาด้วยเหรอ เขายิ้มและบอกว่าดุ๊กไม่อยู่แล้ว และรอยยิ้มนั้นก็ค้างอยู่บนหน้าเขานานหลังจากพูดจบ ในจอทีวีเสียงของโจนาธานกำลังสั่นและบอกว่ามันกำลังดูมือเขา ส่วนคนที่นั่งอยู่ข้างเธอก็กำลังมองมือเธอที่ถือรีโมตอยู่เหมือนกัน',
   },
+  'over.card': {
+    th: "ผมพลาดเป็นครั้งที่สาม และคราวนี้มันเข้ามาถึงตัว กล้องหลุดจากมือลงไปนอนอยู่บนพื้น แล้วก็ยังถ่ายต่อไปเอง",
+    en: "That was my third miss, and this time it reached me. The camcorder went out of my hand onto the floor and kept recording by itself.",
+  },
   'end.over': { en: 'Tape Ends', th: 'เทปขาด' },
   'end.over.1': {
     en: 'Something walks past the lens once, too close to see what it is. The tape runs on a little longer and then simply stops, in the middle of a day.',

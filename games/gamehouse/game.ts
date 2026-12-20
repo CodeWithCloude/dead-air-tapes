@@ -467,7 +467,7 @@ const game: Game = {
     good: { title: 'end.good.t', lines: ['end.good.1', 'end.good.2', 'end.good.3'] },
     normal: { title: 'end.normal.t', lines: ['end.normal.1', 'end.normal.2'] },
     bad: { title: 'end.bad.t', lines: ['end.bad.1', 'end.bad.2'] },
-    gameover: { title: 'end.over.t', lines: ['end.over.1'] },
+    gameover: { title: 'end.over.t', lines: ['end.over.1'], art: 'cg-over.webp' },
   },
 
   text,

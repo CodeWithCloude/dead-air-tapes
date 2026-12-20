@@ -10,7 +10,7 @@ const hoppy = by('who.hoppy');
 const sam = by('who.sam');
 const cg = (name: string): Step => ({ cg: `${name}.webp`, drawn: true });
 const bare: Step = { cg: null };
-const over: Step = { end: 'gameover' };
+const over = (id: string): Step => ({ end: 'gameover', over: id });
 
 // ---- the loop -------------------------------------------------------------------
 /** A wrong way leads back under the oak; the third one is the last of Hoppy's breath. */
@@ -20,7 +20,7 @@ const lost: Step[] = [
   { go: 'oak' },
   {
     when: 'level:3',
-    then: [cg('cg-tired'), ...say('tired.1'), over],
+    then: [cg('cg-tired'), ...say('tired.1'), over('tired')],
     else: [{ when: 'level:2', then: say('back.2'), else: say('back.1') }],
   },
 ];
@@ -173,7 +173,7 @@ const game: Game = {
           ...say('gap.look'),
           {
             choice: [
-              { text: 'gap.run', then: [{ sfx: 'sting' }, cg('cg-flee'), ...say('flee.1'), over] },
+              { text: 'gap.run', then: [{ sfx: 'sting' }, cg('cg-flee'), ...say('flee.1'), over('flee')] },
               { text: 'gap.stay', then: [] },
             ],
           },
@@ -204,7 +204,7 @@ const game: Game = {
         [900, 450, 450],
       ],
       sound: 'clap',
-      fail: [{ sfx: 'sting' }, cg('cg-mistake'), ...say('miss.1'), over],
+      fail: [{ sfx: 'sting' }, cg('cg-mistake'), ...say('miss.1'), over('mistake')],
       solved: together,
     },
     {
@@ -216,12 +216,19 @@ const game: Game = {
       every: 1600,
       art: ['walk1.webp', 'walk2.webp', 'walk3.webp', 'walk4.webp'],
       sound: 'step',
-      fail: [{ sfx: 'sting' }, cg('cg-ahead'), ...say('ahead.1'), over],
+      fail: [{ sfx: 'sting' }, cg('cg-ahead'), ...say('ahead.1'), over('ahead')],
       solved: [cg('walk5'), ...say('o.1'), ...hoppy('o.2'), { sfx: 'static' }, cg('cg-out'), ...say('o.3'), { end: true }],
     },
   ],
 
   deadlines: [],
+
+  overs: {
+    tired: { art: 'cg-tired.webp', lines: ['over.tired', 'end.over.1'] },
+    flee: { art: 'cg-flee.webp', lines: ['over.flee', 'end.over.1'] },
+    mistake: { art: 'cg-mistake.webp', lines: ['over.mistake', 'end.over.1'] },
+    ahead: { art: 'cg-ahead.webp', lines: ['over.ahead', 'end.over.1'] },
+  },
 
   endings: {
     good: { title: 'end.good.t', lines: ['end.good.1', 'end.good.2'], art: 'cg-out.webp' },

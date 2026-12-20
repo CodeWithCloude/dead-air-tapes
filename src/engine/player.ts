@@ -452,7 +452,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       play(won ? 'click' : 'wrong');
       state.queue.shift();
       const say = (ids: string[]): Step[] => ids.map((id) => ({ say: id }));
-      state.queue.unshift(...(won ? say(scene.won) : limitHit ? [...say(scene.lost), ...say(lines.over), { end: 'gameover' } as Step] : say(scene.lost)));
+      state.queue.unshift(...(won ? say(scene.won) : limitHit ? [...say(scene.lost), ...say(lines.over), { end: 'gameover', over: lines.card } as Step] : say(scene.lost)));
       pump();
     };
     /** Where the marker is on its way back and forth, 0 to 1. */
