@@ -44,7 +44,8 @@ export type Step =
   /** Remembers this moment; a later `{ end: 'gameover' }` offers to play on from here. */
   | { mark: true }
   /** `true` asks for the verdict; 'gameover' is a wrong move that ends the tape on the spot. */
-  | { end: true | 'gameover' };
+  /** `over` names the way it went wrong (see `Game.overs`): the game over card then shows that picture and says what happened. */
+  | { end: true | 'gameover'; over?: string };
 
 /** One file; a list with one per night (or per `level`, from 0); or a list whose first file with a holding `if` is used. */
 export type Pick = string | string[] | { if?: Cond; file: string }[];
@@ -253,6 +254,12 @@ export interface Game {
   deadlines: Deadline[];
   /** With `routes`, good, normal and bad come from there and only `gameover` is read from here. */
   endings: Record<'good' | 'gameover', Ending> & Partial<Record<'normal' | 'bad', Ending>>;
+  /**
+   * The ways a run can go wrong, by the id a `{ end: 'gameover', over }` step names: the picture at the head of the
+   * game over card and the lines saying what happened to the player (in place of `endings.gameover.lines`).
+   * A tape that lists them must name one on every game over step.
+   */
+  overs?: Record<string, { art: string; lines: string[]; title?: string }>;
   /** The story has one way to finish: every `{ end: true }` is it (`endings.good`), and there is no tally (tape 07). */
   oneEnding?: true;
   text: TextTable;

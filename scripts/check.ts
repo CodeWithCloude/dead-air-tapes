@@ -167,6 +167,14 @@ function checkStructure(game: Game) {
     }
   }
 
+  for (const [id, o] of Object.entries(game.overs ?? {})) {
+    [...o.lines, ...(o.title ? [o.title] : [])].forEach((t) => used.add(t));
+    files.push(o.art);
+    if (!o.lines.length) fail(where, `game over "${id}" says nothing about what happened`);
+    if (!steps.some((s) => 'end' in s && s.over === id)) fail(where, `game over "${id}" is never used`);
+  }
+  for (const step of steps) if ('end' in step && step.end === 'gameover' && game.overs && !(step.over && game.overs[step.over])) fail(where, `a game over step names no way it went wrong ("${step.over ?? ''}")`);
+
   for (const scene of game.scenes) {
     used.add(scene.name);
     for (const exit of scene.exits) if (!sceneIds.has(exit.to)) fail(where, `scene "${scene.id}" exits to missing "${exit.to}"`);

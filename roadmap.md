@@ -9,5 +9,6 @@
 7. **Tape 05 "My Dog"** (done): two routes, days without a clock, random visits with quick-time events, difficulty labels, ending recordings.
 8. **Tape 06 "Ajumma"** (done): five nights, timed choices, one-try questions remembered across nights, endings as a police file that changes with what was done.
 9. **Tape 07 "The Hare and the Tortoise"** (done): rebuilt from a new design after the first build was withdrawn; one ending, clapping and walking puzzles.
+10. **Tape 08 "Shoulder"** (built, waiting for the user to play): four stretches of one evening without a clock, deceptions that end the run, a picture and a text for every game over; that rule then goes back to tapes 01 to 07.
 10. **More tapes**: one folder each; add puzzle kinds to the engine only when a story needs one (item combine, dial, sequence).
 11. **Shelf extras** once there are three or more tapes: sort, an endings gallery, a hidden tape unlocked by finishing the others.

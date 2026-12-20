@@ -73,6 +73,11 @@
 - Both stop under the pause menu, the log and a hidden tab. `npm run check` walks `solved` and `fail`.
 - `oneEnding: true`: `{ end: true }` is always `endings.good`, the card says "The end of the tape" with no tally, only that and game over are counted, and key items are not required. A game without items shows no tray.
 
+## Game overs that say what happened (tape 08, rule for every tape)
+- `overs: { <id>: { art, lines, title? } }` lists the ways a run goes wrong. `{ end: 'gameover', over: '<id>' }` names one: the game over card shows that picture at its head and those lines in place of `endings.gameover.lines`.
+- A tape that has `overs` must name one on every game over step, and use every one it lists (`npm run check`). Tapes 01 to 07 have none yet (see `todo.md`).
+- Tape 08 uses `nights` without a clock as four stretches of one evening (labels Evening, Dusk, Dark, Late); scene art lists one picture per stretch, so the light goes as the story does.
+
 ## The stalker (tape 05)
 - `stalker`: from night `from`, every room entered and every `{ search: true }` step may bring it. Chance = `base[night]` + `perSearch` x searches that night (`heat`), up to `max`; 0 in a `safe` room until its night.
 - First a sign: the route's line in the notice strip and the `sign` cue, for `warn` seconds of exploring. Walking to another room avoids it, and that walk brings no new one.

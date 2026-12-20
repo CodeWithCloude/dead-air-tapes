@@ -19,6 +19,7 @@
 | 05 | `games/my-dog` | My Dog / หมาของผม | Built from the user's answers: 7 days without a clock, two routes drawn at random (0/2 on the box), 7 scenes, 6 of 9 evidence items and 5 of 8 puzzles a run, random visits with three quick-time events, an ending recording per route. Difficulty: normal |
 | 06 | `games/ajumma` | Ajumma / ป้า | Built from the user's answers: 5 nights without a clock, 7 scenes, 5 traces (key items), 10 puzzles (5 obstacles, 5 one-try questions), timed choices, endings as a file to scroll (newspaper cutting, then police summary) that changes with every trace and answer. Difficulty: normal. No recorded sound yet |
 | 07 | `games/hare` | The Hare and the Tortoise / กระต่ายกับเต่า | Built from the user's answers: 4 parts (race, loop, ritual, walk out), no clock, no items, 6 scenes, 3 puzzles (the way by the map, clapping back, walking beside), one ending and four game overs. Cartoon turning to analog-horror photographs. A bright tune that wears out, a ritual song sung in both languages. Difficulty: easy |
+| 08 | `games/shoulder` | Shoulder / ไหล่ทาง | Built from the user's answers: 4 stretches of one evening (evening, dusk, dark, late) without a clock, 6 scenes, 5 items, 5 puzzles, 5 deceptions that end the run, each game over with its own picture and text, 3 endings. Camcorder frames, no sprites. 37 pictures. Difficulty: normal. No music: evening birds, night insects that stop when it is near, Wade and the radio spoken in both languages |
 
 ## Scripts
 | Command | Job |

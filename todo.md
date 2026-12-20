@@ -1,5 +1,10 @@
 # To do
 
+- [ ] Tape 08: user play-through and feedback on story, pictures, how hard the five deceptions are
+- [ ] Tape 08: user to listen to the forest loops (`a-evening`, `a-night`, `a-still`: made by Gemini, cut by script, nobody has listened to them) and to Wade, the voice in the woods and the radio in Thai and English (Windows voices Mark / Pattara)
+- [ ] Tape 08: play on a real phone
+- [ ] Tapes 01 to 07: give every game over its own picture and text (`overs`, see `systems/engine.md`); new pictures needed per tape
+
 - [ ] Tape 07: user play-through and feedback on story, pictures, the clapping and walking puzzles
 - [ ] Tape 07: user to listen to the music (bright tune and worn copies, the sung ritual in Thai and English) and made sounds; nobody has listened to them yet
 - [ ] Tape 07: play on a real phone (clap timing by touch)

@@ -316,7 +316,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
         state.queue.splice(0, 1, ...branch(step, state));
         continue;
       }
-      if ('end' in step) return finish(step.end === 'gameover' ? 'gameover' : verdict(game, state));
+      if ('end' in step) return finish(step.end === 'gameover' ? 'gameover' : verdict(game, state), step.over);
       if ('qte' in step) {
         if (step.qte !== true) return showQte(step.qte);
         // The kind is drawn first, so the picture and the lines on the way in belong to it.
@@ -918,7 +918,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
   }
 
   // ---- endings -----------------------------------------------------------
-  function finish(kind: EndingId) {
+  function finish(kind: EndingId, over?: string) {
     const stats = tally(game, state);
     const stoppedAt = formatClock(state.clock).slice(0, 5);
     setMode('end');
@@ -926,7 +926,10 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     sign = null;
     qte?.stop();
     qte = null;
-    const { id: endingId, card: data } = endingOf(game, state, kind);
+    const { id: endingId, card: base } = endingOf(game, state, kind);
+    // A game over that names how it went wrong shows that picture and says what happened.
+    const how = kind === 'gameover' && over ? game.overs?.[over] : undefined;
+    const data = how ? { ...base, art: how.art, lines: how.lines, title: how.title ?? base.title } : base;
     if (kind !== 'gameover' && game.routes && state.route) {
       progress.lastGood = kind === 'good';
       if (kind === 'good' && !progress.cleared.includes(state.route)) progress.cleared.push(state.route);
