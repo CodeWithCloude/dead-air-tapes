@@ -1,6 +1,6 @@
 # To do
 
-- [ ] Tape 07 Entities: the user wants them redone from the reference library too, but has not said which pictures; ask before changing any (the existing ones are already close to the references)
+- [ ] Tape 07: user to look at the nine redone Entity pictures (watchers, Samuel, Hoppy at the end) in play
 
 - [ ] Tape 08: user play-through and feedback on story, pictures, how hard the five deceptions are
 - [ ] Tape 08: user to listen to the forest loops (`a-evening`, `a-night`, `a-still`: made by Gemini, cut by script, nobody has listened to them) and to Wade, the voice in the woods and the radio in Thai and English (Windows voices Mark / Pattara)
