@@ -378,12 +378,12 @@ export const text: TextTable = {
     en: 'With the phone dead there was no reason to stay. I turned for the mouth of the shelter, and that was when I noticed the crickets had gone again.',
   },
   'k.it.1': {
-    th: 'ตรงขอบแสงไฟ ข้างต้นไม้ที่ผมเพิ่งเดินผ่านมา มีอะไรบางอย่างนั่งยองๆ อยู่ ผิวซีดไม่มีขน เข่าสองข้างชันขึ้นมาสูงกว่าไหล่ แขนยาวจนหลังมือวางราบกับพื้น',
-    en: 'At the edge of the light, by the tree I had just walked past, something was crouching. Pale skin with no hair on it, both knees up higher than its shoulders, arms so long the backs of its hands lay flat on the ground.',
+    th: 'ตรงขอบแสงไฟ ข้างต้นไม้ที่ผมเพิ่งเดินผ่านมา มีอะไรบางอย่างนั่งยองๆ อยู่ ตัวมันดำสนิทและผอมเหมือนลวดที่ขดพันกัน เข่าสองข้างชันขึ้นมาสูงกว่าไหล่ แขนยาวจนนิ้วที่เรียวเหมือนกิ่งไม้กางราบอยู่บนพื้น มีแต่หัวที่ไม่ดำ หัวนั้นใหญ่เกินตัวและซีดจนขาวโพลนในแสงไฟ ไม่มีผม มีแต่ขนแข็งๆ ไม่กี่เส้นชี้ออกมา บนหน้านั้นไม่มีอะไรเลยนอกจากรูกลมสีดำสองรูตรงที่ควรเป็นตา กับรูดำยาวๆ อีกรูหนึ่งที่อ้าค้างอยู่ข้างล่าง',
+    en: 'At the edge of the light, by the tree I had just walked past, something was crouching. Its body was solid black and thin as a tangle of wire, both knees up higher than its shoulders, arms so long that fingers like twigs lay spread flat on the ground. Only the head was not black. It was too big for the body and so pale that the light bleached it, hairless but for a few stiff bristles, and there was nothing on the face at all except two round black holes where eyes should be and one long black hole hanging open under them.',
   },
   'k.it.2': {
-    th: 'มันหันหน้าไปอีกทาง เหมือนกำลังฟังอะไรอยู่ มือผมที่ถือไฟฉายสั่นจนวงแสงเต้น และวงแสงนั้นกำลังเลื่อนเข้าไปหามันทีละนิด',
-    en: 'Its face was turned the other way, as if it was listening for something. My hand shook the flashlight so the circle of light jumped, and the circle was creeping toward it a little at a time.',
+    th: 'รูสองรูนั้นหันมาทางผม แต่มันไม่ขยับเลย เหมือนกำลังฟังมากกว่ากำลังมอง มือผมที่ถือไฟฉายสั่นจนวงแสงเต้น และวงแสงนั้นกำลังเลื่อนเข้าไปหามันทีละนิด',
+    en: 'The two holes were turned my way, and it did not move at all, as if it was listening more than looking. My hand shook the flashlight so the circle of light jumped, and the circle was creeping toward it a little at a time.',
   },
   'k.opt.shine': { th: 'ส่องไฟไปที่มันให้เห็นชัดๆ', en: 'Put the light on it and see it properly' },
   'k.opt.off': { th: 'ดับไฟฉาย แล้วยืนนิ่ง', en: 'Switch the flashlight off and stand still' },
@@ -679,8 +679,8 @@ export const text: TextTable = {
     en: 'You walked down to it yourself. The next morning a man in a denim jacket was seen at the side of Route 9, waving at cars.',
   },
   'over.lights.1': {
-    th: 'ไฟสองดวงนั้นไม่ได้ติดอยู่กับรถคันไหน ไม่มีเครื่องยนต์ ไม่มีล้อ มีแต่มือยาวๆ สองข้างที่ถือมันไว้ในระดับเดียวกับไฟหน้ารถ',
-    en: 'The two lights were not on any vehicle. There was no engine and there were no wheels, only two long hands holding them at the height of headlights.',
+    th: 'ไฟสองดวงนั้นไม่ได้ติดอยู่กับรถคันไหน ไม่มีเครื่องยนต์ ไม่มีล้อ มีแต่มือสีดำยาวๆ สองข้างที่ถือมันไว้ในระดับเดียวกับไฟหน้ารถ',
+    en: 'The two lights were not on any vehicle. There was no engine and there were no wheels, only two long black hands holding them at the height of headlights.',
   },
   'over.lights.2': {
     th: 'กระบะของเวดมีไฟหน้าดวงเดียว และเขาบอกว่าจะลงมาจากข้างบน คุณบอกให้มันรู้เองว่าคุณยืนอยู่ตรงไหน',

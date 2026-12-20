@@ -1,9 +1,11 @@
 # To do
 
+- [ ] Tape 07 Entities: the user wants them redone from the reference library too, but has not said which pictures; ask before changing any (the existing ones are already close to the references)
+
 - [ ] Tape 08: user play-through and feedback on story, pictures, how hard the five deceptions are
 - [ ] Tape 08: user to listen to the forest loops (`a-evening`, `a-night`, `a-still`: made by Gemini, cut by script, nobody has listened to them) and to Wade, the voice in the woods and the radio in Thai and English (Windows voices Mark / Pattara)
 - [ ] Tape 08: play on a real phone
-- [ ] GeminiBridge (`star-of-seoul-the-next-generation/tools/gemini-mcp`): attach, clearing the prompt box, send and `download-track.mjs` no longer match the Gemini page; workaround in `systems/new-game.md`
+- [ ] GeminiBridge: `download-track.mjs` not tried since the 2026-12-20 fix (its fallback saves the player's source)
 - [ ] Tapes 01 to 07: user to look at the game over cards (picture and text now on every one; tapes 01 and 02 have a new picture each)
 
 - [ ] Tape 07: user play-through and feedback on story, pictures, the clapping and walking puzzles

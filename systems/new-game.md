@@ -37,8 +37,10 @@ games/<id>/
 - Bump `rev` when ids change after release.
 
 ## 4. Art and sound (GeminiBridge)
-- Ask for a picture that fills the frame edge to edge; a prompt that says "VHS frame" or "camcorder frame" makes Gemini draw black bars and a broken strip. Open every picture before using it (rule in `CLAUDE.md`).
-- Since 2026-12-20 the Gemini page no longer takes the bridge's pasted attachments, keeps old text in the prompt box and moves its send button while a long prompt is typed. Until the bridge itself is fixed: clear the box with real Ctrl+A and Backspace keys, attach with `DOM.setFileInputFiles` on the page's first `input[type=file]`, wait about 12 seconds, and press Enter in the focused prompt box every few seconds until an answer starts (a click on the send button is not always taken). Run one picture job at a time: two at once fight over the page.
+- Ask for a picture that fills the frame edge to edge; "VHS frame" or "camcorder frame" in a prompt makes Gemini draw black bars.
+- Open every picture before using it: no bars or broken strip at the edges, and the car, person and place match the other pictures and the script.
+- A wrong picture is made again in Gemini with the good picture of the same car, person or place attached. Never changed with code.
+- The bridge was fixed on 2026-12-20 for the changed Gemini page (attach through the page's file input, clear the box and old attachments, bring the tab to the front before sending: a hidden Gemini tab takes no send at all, which was the cause of every "typed but not sent"): `gemini_send` with `attachments` works again. Run one picture job at a time.
 - Scene pictures 4:3 (1600x1200), cover 3:4 (900x1200), with no characters in them. The player adds no video effects.
 - Character sprites: anime visual-novel style, knees up, drawn on flat pure green, then cut out to a transparent `.webp` about 1100px tall. One per mood or night; list them in `cast` (shown while they talk) and as a hotspot's `art` (standing in the scene).
 - Keep clickable objects readable in silhouette, then measure their boxes for `at`.
@@ -46,7 +48,7 @@ games/<id>/
 - Photographic tapes: one base room, then edit that same picture for every later version of it. Numbers on signs and buttons are printed by script afterwards. Generate the empty room first, ask Gemini to add the person to that same picture, then cut the changed rectangle with soft edges as the hotspot's `art`. Light, scale and legs then match the room.
 - Event pictures: 4:3 close-ups for the finds that matter, saved as `cg-<name>.webp` and shown with a `{ cg }` step. Keep numbers and dates out of them; Gemini draws them wrong.
 - Video (tape 05's ending recordings): ask Gemini to make a video from a still (about 8 seconds each), save it from the page's `<video>` source, then cut, join and stamp the date with `ffmpeg`. Keep each file small (720p or less, a few MB).
-- Sound: ask Gemini to "create music" as a "sound pack" (about 1 minute each): one music loop, one ambience, one pack per kind of cue (voice, interface clicks). One track can serve many rooms, slowed and dulled by script. Save the track from the page's `<video>` source through the signed-in page (CDP port 9333; the bridge's `download-track.mjs` no longer finds the button, which is now labelled "ดาวน์โหลดเพลง"), cut with `ffmpeg` to `.ogg`, and list the files in `audio` with a volume each.
+- Sound: ask Gemini to "create music" as a "sound pack" (about 1 minute each): one music loop, one ambience, one pack per kind of cue (voice, interface clicks). One track can serve many rooms, slowed and dulled by script. Save the track from the page's `<video>` source through the signed-in page (CDP port 9333; `download-track.mjs` does this by itself when the download button gives no file), cut with `ffmpeg` to `.ogg`, and list the files in `audio` with a volume each.
 
 ## 5. Finish
 `npm run check`, play every ending once in both languages, add the tape to the table in `systems/INDEX.md`.

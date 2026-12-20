@@ -2,3 +2,6 @@ node_modules
 dist
 *.local
 .claude/worktrees
+
+# reference pictures from the user (other people's art): kept on this machine only
+art-refs/
