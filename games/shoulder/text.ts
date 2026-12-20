@@ -487,8 +487,8 @@ export const text: TextTable = {
   },
   'l.truck.3': { th: 'ขึ้นมาสิ ไอ้หนุ่ม บอกแล้วว่าจะวนกลับมา', en: 'Hop in, bud. Told you I would come back around.' },
   'l.truck.4': {
-    th: 'หมวกเขียวใบเดิม เสื้อคลุมผ้าใบตัวเดิม เขายิ้มให้ผมในแสงไฟฉาย ผมยืนห่างจากประตูรถอยู่ช่วงแขนหนึ่ง',
-    en: 'The same green cap and the same canvas jacket. He smiled at me in the flashlight. I stood an arm’s length from the door.',
+    th: 'หมวกเขียวใบเดิม เสื้อคลุมผ้าใบตัวเดิม เขายิ้มให้ผมในแสงไฟฉาย เป็นรอยยิ้มที่ค้างอยู่บนหน้าตั้งแต่ก่อนรถจะจอดสนิท และตั้งแต่แสงไฟโดนหน้า เขายังไม่ได้กะพริบตาเลยสักครั้ง ผมยืนห่างจากประตูรถอยู่ช่วงแขนหนึ่ง',
+    en: 'The same green cap and the same canvas jacket. He smiled at me in the flashlight, a smile that had been on his face since before the truck stopped, and he had not blinked once since the light touched him. I stood an arm’s length from the door.',
   },
   'l.ask.load': { th: 'ถามเรื่องของท้ายรถ', en: 'Ask about his load' },
   'l.ask.load.me': { th: 'ผมถามว่าของที่บรรทุกมาเมื่อเย็นลงหมดแล้วเหรอ', en: 'I asked whether he had got all of this evening’s load off.' },
@@ -508,8 +508,61 @@ export const text: TextTable = {
   'l.opt.in': { th: 'ขึ้นรถไปกับเขา', en: 'Get in' },
   'l.opt.no': { th: 'บอกว่าจะรออยู่กับรถตัวเอง', en: 'Tell him you will stay with your own car' },
   'l.in.1': {
-    th: 'ผมขึ้นไปนั่ง ประตูปิดตามหลังโดยที่ผมยังไม่ได้ดึง กระบะออกตัวลงเขาไปทางที่ผมขับขึ้นมา และไฟหน้าดวงที่เหลืออยู่ก็ดับลง',
-    en: 'I climbed in. The door shut behind me before I had pulled it. The truck moved off downhill, the way I had driven up, and its one headlight went out.',
+    th: "ผมขึ้นไปนั่ง ประตูปิดตามหลังเองก่อนที่ผมจะทันเอื้อมไปดึง แล้วกระบะก็ออกตัวลงเขาไปทางที่ผมขับขึ้นมาเมื่อเย็น",
+    en: "I climbed in. The door shut behind me before I could reach to pull it, and the truck moved off downhill, the way I had driven up that evening.",
+  },
+  'ride.1': {
+    th: "ในห้องโดยสารอุ่นจนอึดอัด ลมจากฮีตเตอร์มีกลิ่นหินชื้นปนมาด้วย กลิ่นเดียวกับใต้เพิงหิน เขานั่งตัวตรง มือสองข้างจับพวงมาลัยสูงเท่ากันพอดี และยังยิ้มอยู่ ทั้งที่ไม่มีใครให้ยิ้มให้แล้ว",
+    en: "The cab was close and too warm, and the air from the heater carried a smell of wet stone, the smell from under the rock shelter. He sat bolt upright with both hands on the wheel at exactly the same height, and he was still smiling, with nobody left to smile at.",
+  },
+  'ride.2': {
+    th: "ถึงโค้งแรก พวงมาลัยหมุนไปเองใต้มือเขา โดยที่มือทั้งสองไม่ได้ขยับตามเลย ผมมองอยู่จนพ้นโค้ง แล้วเขาก็พูดขึ้นมาโดยไม่ได้หันหน้ามา",
+    en: "At the first curve the wheel turned by itself under his hands, and neither hand moved with it. I watched until we were through the curve, and then he spoke without turning his head.",
+  },
+  'ride.3': {
+    th: "เป็นประโยคแรกที่เขาพูดกับผมเมื่อตอนเย็น น้ำเสียงเดิม เว้นจังหวะตรงที่เดิม เหมือนเรายังยืนอยู่ข้างถนนตอนที่แดดยังไม่หมด",
+    en: "It was the first thing he had said to me that evening, in the same tone, with the pause in the same place, as if we were still standing by the road with the sun not yet down.",
+  },
+  'ride.opt.ans': { th: "ตอบเขาไปตามเรื่อง", en: "Answer him" },
+  'ride.opt.stop': { th: "ขอให้เขาจอดรถ", en: "Ask him to stop the truck" },
+  'ride.opt.mute': { th: "ไม่พูดอะไร", en: "Say nothing" },
+  'ride.ans': {
+    th: "ผมตอบว่าใช่ รถดับ อย่างที่เคยตอบไปแล้วครั้งหนึ่ง เขาพยักหน้าช้าๆ สามที เท่ากับเมื่อเย็นพอดี แล้วก็พูดต่อ",
+    en: "I said yes, it quit, as I had already said once. He nodded slowly, three times, exactly as many as that evening, and went on.",
+  },
+  'ride.stop': {
+    th: "ผมบอกว่าขอลงตรงนี้ก็ได้ เดี๋ยวจะเดินกลับไปเอง กระบะไม่ได้ชะลอเลย เขาพยักหน้าช้าๆ สามทีเหมือนคนที่ฟังเข้าใจ แล้วก็พูดต่อ",
+    en: "I said he could let me out right here and I would walk back. The truck did not slow at all. He nodded slowly, three times, like a man who has understood, and went on.",
+  },
+  'ride.mute': {
+    th: "ผมไม่ได้ตอบ เขารออยู่นานเท่ากับที่คนเราใช้ตอบคำถามนั้น แล้วพยักหน้าช้าๆ สามทีให้กับคำตอบที่ผมไม่ได้พูด ก่อนจะพูดต่อ",
+    en: "I did not answer. He waited as long as a person takes to answer that question, nodded slowly three times at an answer I had not given, and went on.",
+  },
+  'ride.4': {
+    th: "ผมหันไปมองนอกหน้าต่างเพราะไม่อยากมองหน้าเขา ข้างนอกมีแต่ต้นไม้ที่วิ่งผ่านแสงไฟหน้าดวงเดียว จนกระทั่งมีอะไรบางอย่างสะท้อนแสงอยู่บนไหล่ทางข้างหน้า",
+    en: "I turned to the window so as not to look at him. Outside there were only trees running through the light of the one headlight, until something on the shoulder ahead gave the light back.",
+  },
+  'ride.5': {
+    th: "เป็นรถเก๋งสีเทาจอดเปิดฝากระโปรงอยู่บนไหล่ทาง รถของผมเอง ทั้งที่เราขับลงเขาจากมันมาได้หลายนาทีแล้ว กระบะแล่นผ่านไปโดยไม่ชะลอ",
+    en: "A grey sedan on the shoulder with its hood up. My own car, though we had been driving downhill away from it for some minutes. The truck went by without slowing.",
+  },
+  'ride.6': {
+    th: "อีกสามโค้งถัดมาเราก็ผ่านมันอีกครั้ง ครั้งนี้ไฟเพดานในรถเปิดอยู่ และมีคนนั่งอยู่ที่เบาะคนขับ หันหน้าตามกระบะมาจนสุดคอ",
+    en: "Three curves later we passed it again. This time the dome light was on, and someone sat in the driver’s seat, whose head turned after the truck as far as the neck would go.",
+  },
+  'ride.opt.door': { th: "เปิดประตูกระโดดลง", en: "Open the door and jump" },
+  'ride.opt.still': { th: "นั่งนิ่งๆ ไม่ทำอะไร", en: "Sit still and do nothing" },
+  'ride.door': {
+    th: "ผมเอื้อมไปหาที่เปิดประตู มือลูบเจอแต่แผงประตูเรียบๆ ตรงที่ควรจะมีมือจับไม่มีอะไรอยู่เลย ไม่มีแม้แต่รอยสกรู เหมือนประตูบานนี้ไม่เคยถูกทำมาให้เปิดจากข้างใน",
+    en: "I reached for the door handle. My hand found only a smooth panel. Where the handle ought to be there was nothing, not so much as a screw hole, as if this door had never been made to open from the inside.",
+  },
+  'ride.still': {
+    th: "ผมเอามือวางบนเข่าแล้วนั่งนับโค้งไปเรื่อยๆ จนสังเกตว่าเสียงเครื่องยนต์หายไปตั้งแต่เมื่อไรก็ไม่รู้ รถยังแล่นอยู่ แต่ในห้องโดยสารเหลือแค่เสียงเขาหายใจ ซึ่งเข้าออกไม่ตรงกับจังหวะที่หน้าอกเขาขยับ",
+    en: "I put my hands on my knees and counted curves, until I noticed the engine had stopped making any sound, I could not say when. The truck was still moving, and all that was left in the cab was his breathing, which went in and out of time with the rise of his chest.",
+  },
+  'ride.7': {
+    th: "ในแสงจากหน้าปัด เขาหันหน้ามาหาผมเต็มๆ เป็นครั้งแรกตั้งแต่ออกรถ รอยยิ้มยังอยู่ที่เดิม แต่กว้างกว่าที่ปากของคนจะกว้างได้ แล้วไฟหน้าดวงที่เหลืออยู่ก็ดับลง",
+    en: "In the glow of the dash he turned his face full to me for the first time since we set off. The smile was where it had been, and wider than a person’s mouth goes. Then the one headlight went out.",
   },
   'l.no.1': {
     th: 'ผมบอกว่าขอบคุณ แต่จะรออยู่กับรถจนเช้า รอยยิ้มของเขาไม่เปลี่ยนเลยสักนิด เขานั่งมองผมอยู่อย่างนั้นโดยไม่กะพริบตา แล้วก็พูดอีกครั้ง',

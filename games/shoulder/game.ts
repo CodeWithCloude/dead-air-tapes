@@ -114,6 +114,30 @@ const questions = (left: number): Step => ({
     opt('l.ask.none', []),
   ].map((o) => (left > 1 && o.text !== 'l.ask.none' ? { ...o, then: [...o.then, questions(left - 1)] } : o)),
 });
+/** The ride. Nothing the player does in the cab changes where it goes: he only has the words Wade said, the road comes round again, and the door has no handle. */
+const nods = (id: string, line: string): Option => opt(`ride.opt.${id}`, [...say(`ride.${id}`), ...wade(line)]);
+const ride: Step[] = [
+  { sfx: 'door' },
+  cg('cg-ride-1'),
+  ...say('l.in.1', 'ride.1', 'ride.2'),
+  ...wade('e.wade.3'),
+  ...say('ride.3'),
+  { choice: [nods('ans', 'l.truck.3'), nods('stop', 'l.truck.3'), nods('mute', 'l.truck.3')] },
+  ...say('ride.4'),
+  cg('cg-ride-pass'),
+  ...say('ride.5', 'ride.6'),
+  {
+    choice: [
+      opt('ride.opt.door', [cg('cg-ride-door'), ...say('ride.door')]),
+      opt('ride.opt.still', say('ride.still')),
+    ],
+  },
+  { sfx: 'sting' },
+  cg('over-ride'),
+  ...say('ride.7'),
+  over('ride'),
+];
+
 const truckBack: Step[] = [
   ...say('l.wait.1'),
   hush,
@@ -140,7 +164,7 @@ const truckBack: Step[] = [
   ...say('l.door.2'),
   {
     choice: [
-      opt('l.opt.in', [{ sfx: 'door' }, cg('over-ride'), ...say('l.in.1'), over('ride')]),
+      opt('l.opt.in', ride),
       opt('l.opt.no', [...say('l.no.1'), ...wade('l.truck.3'), ...say('l.no.2')]),
     ],
   },
