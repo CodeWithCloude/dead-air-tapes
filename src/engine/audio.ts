@@ -172,6 +172,32 @@ export function play(name: Sfx) {
       burst(c, 520, 6, 0.16, 0.35);
       tone(c, 'sine', 62, 48, 0.3, 0.7, 0.45);
       break;
+    case 'modem': // dialling, then two machines finding each other
+      [[697, 1209], [770, 1336], [852, 1477], [697, 1336], [941, 1336], [770, 1209], [852, 1209]].forEach((pair, i) => pair.forEach((f) => tone(c, 'sine', f, f, 0.05, 0.1, i * 0.14)));
+      tone(c, 'sine', 2100, 2100, 0.05, 0.9, 1.5);
+      tone(c, 'square', 1200, 2400, 0.02, 0.5, 2.5);
+      tone(c, 'square', 2250, 980, 0.02, 0.6, 3.1);
+      window.setTimeout(() => ctx?.state === 'running' && burst(c, 1700, 1.4, 0.12, 1.3), 3500);
+      break;
+    case 'alert':
+      tone(c, 'triangle', 660, 660, 0.12, 0.12);
+      tone(c, 'triangle', 495, 495, 0.1, 0.22, 0.11);
+      break;
+    case 'key':
+      burst(c, 3100, 1.5, 0.08, 0.03);
+      break;
+    case 'boot': // the fan and the disk coming up, one beep
+      burst(c, 240, 0.6, 0.18, 2.6);
+      tone(c, 'square', 880, 880, 0.03, 0.14, 0.6);
+      break;
+    case 'power': // the picture tube letting go
+      tone(c, 'sine', 1400, 60, 0.12, 0.5);
+      tone(c, 'sine', 58, 40, 0.3, 0.6, 0.1);
+      break;
+    case 'drip': // water off somebody's fingers, on carpet
+      for (const d of [0, 0.42, 1.05]) tone(c, 'sine', 620 - d * 90, 240, 0.16, 0.07, d);
+      burst(c, 180, 0.8, 0.12, 0.25);
+      break;
     case 'chime':
       chime(c, 1318, 0);
       chime(c, 1046, 0.35);

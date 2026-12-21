@@ -12,4 +12,5 @@ The player adds no video-recording look of its own (no scan lines, grain, vignet
 | 06 Ajumma | As tapes 02 and 03 |
 | 07 The Hare and the Tortoise | A 1930s hand-inked cartoon that turns into grainy black-and-white night photographs with a hard flash; the cartoon characters stay drawn, in colour, on the photographs; no sprites |
 | 09 Water | As tape 02 but lighter (user, 2026-12-21): photographs of a 1986 rural Japanese house and street turned lightly into an early-1990s computer game look; faded warm colour, soft pixels; damper and darker by the day; no sprites |
+| 10 Website | Snapshots from a cheap 2003 digital camera (user, 2026-12-21): about one megapixel, hard flash that bleaches what is near, washed-out greenish colour, colour noise in the dark; web pages and chat are real text, never in a picture; photographic sprites of the family stand in front while they talk (user, 2026-12-21) |
 | 08 Shoulder | Frames from a handheld 1994 camcorder, colour, soft focus; the Entity's pictures: harsh direct flash, grain, colour almost gone, black beyond the light; no sprites |

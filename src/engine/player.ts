@@ -6,10 +6,12 @@ import { gt, lang, setLang, t } from '../i18n';
 import { clearSave, loadProgress, loadSave, prefs, saveProgress, setPref, writeSave, type TextSpeed } from '../prefs';
 import { hush, play, setBedLevel, setMusic, speak, startBed, stopBed, useSounds } from './audio';
 import { applyInstant, branch, byNight, clockStands, endingOf, forcedSteps, formatClock, keyItems, missedDeadline, newState, nextRoute, openOptions, pickRule, rewind, sceneArt, shuffled, sleep, stalkChance, tally, test, verdict, visibleHotspots } from './core';
+import { mountDesk } from './desk';
+import { showSpot } from './spot';
 import { type, type Typing } from './typewriter';
 import type { EndingId, Game, Puzzle, QteKind, State, Step } from './types';
 
-type Mode = 'explore' | 'say' | 'choice' | 'puzzle' | 'qte' | 'cut' | 'end';
+type Mode = 'explore' | 'say' | 'choice' | 'puzzle' | 'qte' | 'cut' | 'chat' | 'end';
 const LOG_LIMIT = 150;
 const TICK_MS = 200;
 
@@ -69,12 +71,16 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
   const qteBox = h('div', { class: 'qte', hidden: true });
   const cutCard = h('div', { class: 'cutcard', hidden: true });
   const ending = h('div', { class: 'ending', hidden: true });
+  const desk = game.desk ? mountDesk(game, (steps) => run(steps)) : null;
+  /** The computer hanging or starting up again; a click or a key gets it over with. */
+  let crashing: { finish(): void; cancel(): void } | null = null;
   const stage = h(
     'div',
     { class: 'stage' },
     art,
     dark,
     hotspots,
+    ...(desk ? [desk.el] : []),
     cg,
     sprite,
     osdState,
@@ -174,6 +180,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     }
     setMusic(sc.music ? asset(game, byNight(sc.music, state).replace('{lang}', lang())) : null, game.audio?.music);
     setBedLevel(sc.bed ?? 1);
+    drawDesk(state);
     stage.classList.toggle('lit', hasLight());
     osdPlace.textContent = gt(game, sc.name);
     const buttons = visibleHotspots(game, state).map((spot) => {
@@ -210,9 +217,15 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       );
     });
     hotspots.replaceChildren(...buttons, ...exits);
-    if (keyboard && mode === 'explore' && lastHotspot) {
+    if (keyboard && mode === 'explore' && lastHotspot && !state.desk) {
       hotspots.querySelector<HTMLElement>(`[data-id="${lastHotspot}"]`)?.focus();
     }
+  }
+
+  function drawDesk(s: State) {
+    stage.classList.toggle('has-desk', !!s.desk);
+    stage.classList.toggle('has-chat', !!s.desk && !!s.chatOpen);
+    desk?.draw(s, mode === 'explore', keyboard);
   }
 
   function drawTray() {
@@ -317,6 +330,8 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
         const cards = step.end === true ? (['good', 'normal', 'bad'] as const).map((kind) => endingOf(game, s, kind).card?.art) : [step.over ? game.overs?.[step.over]?.art : game.endings.gameover.art];
         cards.forEach((file) => file && fetchPicture(file));
       }
+      const page = 'desk' in step ? game.desk?.pages.find((p) => p.id === step.desk) : undefined;
+      page?.blocks.forEach((b) => b.kind === 'img' && fetchPicture(byNight(b.art, s)));
       if ('choice' in step) step.choice.forEach((o) => fetchAhead(o.then, s));
       if ('choice' in step && step.late) fetchAhead(step.late, s);
       if ('when' in step) [step.then, step.else ?? []].forEach((part) => fetchAhead(part, s));
@@ -324,7 +339,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       // What a puzzle leads to as well, so the picture after it is not late.
       if (puzzle) [puzzle.solved, 'fail' in puzzle ? puzzle.fail : []].forEach((part) => fetchAhead(part, s));
       const file = 'cg' in step ? step.cg : puzzle && 'art' in puzzle && typeof puzzle.art === 'string' ? puzzle.art : null;
-      for (const one of [file, ...('cg' in step ? (step.frames ?? []) : []), ...(puzzle?.kind === 'walk' || puzzle?.kind === 'hold' ? puzzle.art : [])]) {
+      for (const one of [file, ...('cg' in step ? (step.frames ?? []) : []), ...(puzzle?.kind === 'walk' || puzzle?.kind === 'hold' || puzzle?.kind === 'spot' ? puzzle.art : [])]) {
         if (one) fetchPicture(one);
       }
     }
@@ -337,11 +352,24 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     cutCard.hidden = true;
     typing?.cancel();
     typing = null;
+    crashing?.cancel();
+    crashing = null;
     hush();
     fetchAhead(state.queue);
     let step: Step | undefined;
     while ((step = state.queue[0])) {
       if ('say' in step) return showLine(step);
+      if ('chat' in step && desk) return showChat(step);
+      if ('crash' in step && desk) {
+        setMode('cut');
+        drawScene();
+        save();
+        crashing = desk.crash(step.crash, () => {
+          state.queue.shift();
+          pump();
+        });
+        return;
+      }
       if ('choice' in step) return showChoice(step);
       if ('when' in step) {
         state.queue.splice(0, 1, ...branch(step, state));
@@ -573,7 +601,36 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     if (skip) typing.finish();
   }
 
+  /** A chat line is typed into the chat window; the next click or key goes on, and only then is it kept (a reload types it again). */
+  function showChat(step: Extract<Step, { chat: string }>) {
+    setMode('chat');
+    entry = `${step.who}|${step.chat}`;
+    if (!seen.has(step.chat)) {
+      seen.add(step.chat);
+      saveProgress(game.id, { ...progress, seen: [...seen] });
+      setSkip(false);
+    }
+    drawScene();
+    drawTray();
+    save();
+    const shown = { ...state, chat: [...(state.chat ?? []), entry] };
+    drawDesk(shown);
+    const next = () => {
+      if (skip) lineTimer = window.setTimeout(advance, 90);
+      else if (auto) lineTimer = window.setTimeout(advance, 1100 + gt(game, step.chat).length * 45);
+    };
+    typing = desk!.type(shown, next, skip || prefs.textSpeed === 'instant');
+  }
+
   function advance() {
+    if (mode === 'chat') {
+      if (typing && !typing.done) return typing.finish();
+      applyInstant(state.queue[0], state);
+      if (state.log.at(-1) !== entry) state.log.push(entry);
+      if (state.log.length > LOG_LIMIT) state.log.shift();
+      state.queue.shift();
+      return pump();
+    }
     if (mode !== 'say') return;
     if (typing && !typing.done) return typing.finish();
     state.queue.shift();
@@ -649,6 +706,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     if (puzzle.kind === 'tune') return showTune(puzzle, head, message, leave);
     if (puzzle.kind === 'hold') return showHold(puzzle, head, message, leave);
     if (puzzle.kind === 'care') return showCare(puzzle, head, message, leave);
+    if (puzzle.kind === 'spot') return showSpot(game, puzzle, puzzleBox, head, message, leave, helpOf(puzzle).fixed, () => solve(puzzle));
     const cells = h('p', { class: 'code', 'aria-live': 'polite' });
     const key = (label: string, fn: () => void, cls = '') => h('button', { class: `key ${cls}`, type: 'button', onclick: fn }, label);
     const pad = h('div', { class: 'keys' });
@@ -1089,6 +1147,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     const stats = tally(game, state);
     const stoppedAt = formatClock(state.clock).slice(0, 5);
     setMode('end');
+    drawDesk({ ...state, desk: null }); // the card takes the place of the computer screen
     sprite.hidden = true;
     sign = null;
     qte?.stop();
@@ -1227,7 +1286,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
   function setAuto(on: boolean) {
     auto = on;
     autoBtn.setAttribute('aria-pressed', String(on));
-    if (on && mode === 'say' && typing?.done) lineTimer = window.setTimeout(advance, 600);
+    if (on && (mode === 'say' || mode === 'chat') && typing?.done) lineTimer = window.setTimeout(advance, 600);
     if (!on && !skip) clearTimeout(lineTimer);
   }
 
@@ -1235,7 +1294,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     if (skip === on) return;
     skip = on;
     skipBtn.setAttribute('aria-pressed', String(on));
-    if (on && mode === 'say') {
+    if (on && (mode === 'say' || mode === 'chat')) {
       // The line on screen was just marked read, so skip starts by moving past it.
       clearTimeout(lineTimer);
       if (typing && !typing.done) typing.finish(); // its done-callback schedules the advance
@@ -1294,7 +1353,8 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
   const onStageClick = (e: MouseEvent) => {
     startBed();
     if ((e.target as Element).closest('button, a, .puzzle')) return;
-    if (mode === 'say') advance();
+    if (mode === 'say' || mode === 'chat') advance();
+    else if (crashing) crashing.finish();
     else if (mode === 'end' && typing && !typing.done) typing.finish();
   };
   const onMove = (e: PointerEvent) => {
@@ -1315,14 +1375,17 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     } else if (e.key === 'Escape') {
       if (mode === 'puzzle') leavePuzzle();
       else if (mode !== 'end') openMenu();
-    } else if (mode === 'say' && (e.key === ' ' || e.key === 'Enter') && !onButton) {
+    } else if (crashing && (e.key === ' ' || e.key === 'Enter') && !e.repeat && !onButton) {
+      e.preventDefault();
+      crashing.finish();
+    } else if ((mode === 'say' || mode === 'chat') && (e.key === ' ' || e.key === 'Enter') && !onButton) {
       e.preventDefault();
       advance();
     } else if (mode === 'puzzle') {
       if (/^\d$/.test(e.key)) press(e.key);
       else if (e.key === 'Backspace') press('back');
       else if (e.key === 'Enter' && !onButton) press('enter');
-    } else if (mode === 'explore') {
+    } else if (mode === 'explore' && !state.desk) {
       const side = e.key === 'ArrowLeft' ? 'left' : e.key === 'ArrowRight' ? 'right' : null;
       const exit = side && scene().exits.find((x) => x.side === side);
       if (exit) run([{ go: exit.to }]);
@@ -1388,6 +1451,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     useSounds(null);
     qte?.stop();
     puzzleStop?.();
+    crashing?.cancel();
     document.removeEventListener('keydown', onKey);
     document.removeEventListener('keyup', onKeyUp);
     document.removeEventListener('pointerdown', onPointer);

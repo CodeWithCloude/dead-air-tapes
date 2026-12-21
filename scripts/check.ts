@@ -7,7 +7,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { join, resolve } from 'node:path';
-import { applyInstant, branch, endingIds, forcedSteps, keyItems, newState, openOptions, pickRule, sleep, test, verdict, visibleHotspots } from '../src/engine/core';
+import { applyInstant, branch, deskLinks, endingIds, forcedSteps, keyItems, newState, openOptions, pickRule, sleep, test, verdict, visibleHotspots } from '../src/engine/core';
 import type { Cond, Game, Pick, Row, State, Step } from '../src/engine/types';
 
 const root = resolve(import.meta.dirname, '..');
@@ -42,6 +42,9 @@ function stepsOf(game: Game): Step[] {
   walk(game.intro);
   if (game.nights) [...forcedOf(game), ...game.nights.wake].forEach(walk);
   game.scenes.forEach((s) => s.hotspots.forEach((h) => h.rules.forEach((r) => walk(r.do))));
+  for (const icon of game.desk?.icons ?? []) icon.rules.forEach((r) => walk(r.do));
+  for (const page of game.desk?.pages ?? []) page.blocks.forEach((b) => b.kind === 'link' && walk(b.do));
+  if (game.desk) walk(game.desk.leave.do);
   game.puzzles.forEach((p) => [p.solved, 'fail' in p ? p.fail : []].forEach(walk));
   return out;
 }
@@ -60,6 +63,12 @@ function condsOf(game: Game): Cond[] {
       out.push(...condsIn(spot.art));
       for (const rule of spot.rules) if (rule.if) out.push(rule.if);
     }
+  }
+  if (game.desk) {
+    const { icons, pages, leave } = game.desk;
+    const asked = [...icons.flatMap((i) => [i.show, ...i.rules.map((r) => r.if)]), ...pages.flatMap((p) => p.blocks.map((b) => b.if)), leave.if];
+    out.push(...asked.filter((c): c is Cond => c !== undefined));
+    for (const p of pages) for (const b of p.blocks) if (b.kind === 'img') out.push(...condsIn(b.art));
   }
   for (const pick of Object.values(game.cast ?? {})) out.push(...condsIn(pick));
   for (const step of stepsOf(game)) if ('when' in step) out.push(step.when);
@@ -153,13 +162,40 @@ function checkStructure(game: Game) {
     if (puzzle.kind === 'walk' || puzzle.kind === 'hold') files.push(...puzzle.art);
     if ((puzzle.kind === 'tune' || puzzle.kind === 'care') && puzzle.art) files.push(puzzle.art);
     if (puzzle.kind === 'tune' && !(puzzle.from < puzzle.at && puzzle.at < puzzle.to)) fail(where, `puzzle "${puzzle.id}" station is off the dial`);
+    if (puzzle.kind === 'spot') {
+      files.push(...puzzle.art);
+      [...puzzle.labels, ...puzzle.diffs.map((d) => d.note)].forEach((id) => used.add(id));
+      if (!puzzle.diffs.length) fail(where, `puzzle "${puzzle.id}" has nothing to spot`);
+      for (const [x, y, w, h] of puzzle.diffs.flatMap((d) => [d.at, ...(d.also ? [d.also] : [])])) if (x < 0 || y < 0 || w <= 0 || h <= 0 || x + w > 100 || y + h > 100) fail(where, `puzzle "${puzzle.id}" has a difference off the picture`);
+    }
     if (puzzle.kind === 'care') puzzle.rounds.forEach((r) => [r.need, ...r.options].forEach((id) => used.add(id)));
     if (puzzle.kind === 'talk') {
       if (!steps.some((s) => 'solve' in s && s.solve === puzzle.id)) fail(where, `talk puzzle "${puzzle.id}" has no answer that solves it`);
       if (steps.some((s) => 'puzzle' in s && s.puzzle === puzzle.id)) fail(where, `talk puzzle "${puzzle.id}" cannot be opened as a puzzle`);
     }
   }
+  if (game.desk) {
+    const { name, icons, pages, chat, boot, leave } = game.desk;
+    [name, chat.title, chat.me, ...boot, ...icons.map((i) => i.name)].forEach((id) => used.add(id));
+    if (new Set(pages.map((p) => p.id)).size !== pages.length || pages.some((p) => p.id === 'desktop')) fail(where, 'two pages of the computer share an id, or one is called "desktop"');
+    for (const i of icons) if (i.rules.at(-1)?.if) fail(where, `icon "${i.id}" needs a last rule without "if"`);
+    if (!leave.do.some((s) => 'desk' in s && s.desk === null)) fail(where, 'getting up from the computer must take the screen away');
+    for (const page of pages) {
+      used.add(page.title);
+      for (const b of page.blocks) {
+        if ('text' in b) used.add(b.text);
+        if (b.kind !== 'img') continue;
+        used.add(b.alt);
+        files.push(...filesIn(b.art));
+      }
+      if (!steps.some((s) => 'desk' in s && s.desk === page.id)) fail(where, `page "${page.id}" of the computer is never opened`);
+    }
+  }
+  const pageIds = new Set(['desktop', ...(game.desk?.pages ?? []).map((p) => p.id)]);
   for (const step of steps) {
+    if (!game.desk && ('desk' in step || 'chat' in step || 'crash' in step)) fail(where, 'a computer step needs `desk` on the game');
+    if ('desk' in step && step.desk !== null && !pageIds.has(step.desk)) fail(where, `opens missing page "${step.desk}" on the computer`);
+    if ('chat' in step) used.add(step.chat).add(step.who);
     if ('solve' in step && game.puzzles.find((p) => p.id === step.solve)?.kind !== 'talk') fail(where, `"solve" needs a talk puzzle, not "${step.solve}"`);
     if ('choice' in step && step.within !== undefined && !game.timed) fail(where, 'a timed choice needs "timed: true" on the game');
   }
@@ -298,7 +334,7 @@ function flagsThatMatter(game: Game): Set<string> {
     const effect = (steps: Step[]): string =>
       JSON.stringify(
         steps.flatMap((step): unknown[] => {
-          if ('say' in step || 'sfx' in step || 'cg' in step || 'mark' in step) return [];
+          if ('say' in step || 'sfx' in step || 'cg' in step || 'mark' in step || 'chat' in step || 'chatbox' in step || 'crash' in step) return [];
           if ('set' in step) return matter.has(step.set) ? [step] : [];
           if ('when' in step) {
             const ways = [effect(step.then), effect(step.else ?? [])];
@@ -319,13 +355,20 @@ function flagsThatMatter(game: Game): Set<string> {
         if (effects.size > 1) flagsIn(spot.rules.map((r) => r.if)).forEach((f) => matter.add(f));
         if (effects.size > 1 || !effects.has('[]')) flagsIn([spot.show]).forEach((f) => matter.add(f));
       }
+    if (game.desk) {
+      const { icons, pages, leave } = game.desk;
+      for (const i of icons) if (new Set(i.rules.map((r) => effect(r.do))).size > 1) flagsIn([i.show, ...i.rules.map((r) => r.if)]).forEach((f) => matter.add(f));
+      for (const b of pages.flatMap((p) => p.blocks)) if (b.kind === 'link' && effect(b.do) !== '[]') flagsIn([b.if]).forEach((f) => matter.add(f));
+      flagsIn([leave.if]).forEach((f) => matter.add(f));
+      effect(leave.do);
+    }
     [game.intro, ...forcedOf(game), ...(game.nights?.wake ?? []), ...game.puzzles.flatMap((p) => ('fail' in p ? [p.solved, p.fail] : [p.solved]))].forEach(effect);
     flagsIn(game.deadlines.map((d) => d.unless)).forEach((f) => matter.add(f));
   }
   return matter;
 }
 
-const keyOf = (s: State, matter: Set<string>) => [s.night, s.level ?? 0, s.route ?? '', s.scene, [...s.items].sort(), s.flags.filter((f) => matter.has(f)).sort(), [...s.solved].sort()].join('|');
+const keyOf = (s: State, matter: Set<string>) => [s.night, s.level ?? 0, s.route ?? '', s.scene, s.desk ?? '', [...s.items].sort(), s.flags.filter((f) => matter.has(f)).sort(), [...s.solved].sort()].join('|');
 
 function checkReach(game: Game) {
   const where = game.id;
@@ -347,7 +390,7 @@ function checkReach(game: Game) {
   while (frontier.length) {
     if (seen.size > 200_000) return fail(where, 'state space too large to walk');
     const s = frontier.pop()!;
-    const moves: Step[][] = [
+    const moves: Step[][] = s.desk ? deskLinks(game, s) : [
       ...visibleHotspots(game, s).map((spot) => pickRule(spot, s)),
       ...game.scenes.find((x) => x.id === s.scene)!.exits.map((exit): Step[] => [{ go: exit.to }]),
     ];

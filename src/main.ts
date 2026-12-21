@@ -6,6 +6,7 @@ import '@fontsource/ibm-plex-sans-thai/600.css';
 import './styles/base.css';
 import './styles/hub.css';
 import './styles/player.css';
+import './styles/desk.css';
 
 import { mountPlayer } from './engine/player';
 import { findGame } from './games';

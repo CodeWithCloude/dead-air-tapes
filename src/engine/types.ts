@@ -8,7 +8,10 @@ export type TextTable = Record<string, Row>;
 /** "item:<id>" | "flag:<id>" | "solved:<puzzleId>" | "night:<n>" | "level:<n>" (at least n) | "route:<id>", or a combination. */
 export type Cond = string | { not: Cond } | { all: Cond[] } | { any: Cond[] };
 
-export type Sfx = 'clap' | 'step' | 'click' | 'pick' | 'lock' | 'wrong' | 'static' | 'sting' | 'knock' | 'chime' | 'ring' | 'door' | 'bell' | 'sign';
+export type Sfx = 'clap' | 'step' | 'click' | 'pick' | 'lock' | 'wrong' | 'static' | 'sting' | 'knock' | 'chime' | 'ring' | 'door' | 'bell' | 'sign' | 'modem' | 'alert' | 'key' | 'boot' | 'power' | 'drip';
+
+/** What the computer does by itself: it hangs, the picture dies, it starts up again; `wait` leaves the page up for a moment without words. */
+export type Crash = 'freeze' | 'off' | 'boot' | 'wait';
 
 /** One beat of script. Steps are plain JSON so a save can hold the unread remainder. */
 export type Step =
@@ -39,6 +42,13 @@ export type Step =
   | { search: true }
   /** A quick-time event with the stalker, as its random visits end in; a script can stage one too. `true` draws the kind and shows that kind's picture and lines first. */
   | { qte: true | QteKind }
+  /** Puts the computer screen up at a page of `Game.desk` (`'desktop'`: no window open), or takes it away (tape 10). */
+  | { desk: string | null }
+  /** One line in the chat window of the computer; kept for the whole run, so a page can show the conversation again. */
+  | { chat: string; who: string }
+  /** Opens or closes the chat window; `new` opens it empty, for another conversation. */
+  | { chatbox: boolean | 'new' }
+  | { crash: Crash }
   /** Ends the night: the next one starts, or game over on the last night. */
   | { sleep: true }
   /** Remembers this moment; a later `{ end: 'gameover' }` offers to play on from here. */
@@ -145,7 +155,44 @@ export type Puzzle = PuzzleBase &
      * shown shuffled), with `within` seconds to pick. A wrong pick or running out is a miss; the third runs `fail`.
      */
     | { kind: 'care'; rounds: { need: string; options: string[] }[]; within: number; art?: string; fail: Step[] }
+    /**
+     * What is not the same in two pictures of one room (tape 10): `art` first and second with their `labels`; each
+     * difference is a box in percent (`also`: a second place, for a thing that has moved) and what is said once it is found. It cannot be lost.
+     */
+    | { kind: 'spot'; art: [string, string]; labels: [string, string]; diffs: { at: [number, number, number, number]; also?: [number, number, number, number]; note: string }[] }
   );
+
+/** One block of a page on the computer. Real text in both languages; `log` is the chat so far. */
+export type DeskBlock = { if?: Cond } & (
+  | { kind: 'h' | 'p' | 'small' | 'big'; text: string }
+  | { kind: 'link'; text: string; do: Step[] }
+  | { kind: 'img'; art: Pick; alt: string }
+  | { kind: 'rule' }
+  | { kind: 'log' }
+);
+
+export interface DeskPage {
+  id: string;
+  title: string;
+  /** Address line of a web page; without it the window is a plain one with no Back button. */
+  url?: string;
+  look: 'cult' | 'plain' | 'log';
+  blocks: DeskBlock[];
+}
+
+/** The computer of a tape (tape 10). `{ desk }` steps put it up; every click on it runs a script, like a hotspot. */
+export interface Desk {
+  /** Name on the task bar while no window is open. */
+  name: string;
+  icons: { id: string; name: string; icon: string; show?: Cond; rules: Rule[] }[];
+  pages: DeskPage[];
+  /** `me` is the speaker id of the player. */
+  chat: { title: string; me: string };
+  /** Lines of the start-up screen. */
+  boot: string[];
+  /** Getting up from the chair; offered while `if` holds. */
+  leave: Rule;
+}
 
 export interface Deadline {
   id: string;
@@ -236,6 +283,7 @@ export interface Game {
    */
   routes?: { ids: string[]; label: string; endings: Record<string, Record<Exclude<EndingId, 'gameover'>, Ending>> };
   stalker?: Stalker;
+  desk?: Desk;
   /** Seconds of the day; `scale` in-game seconds pass per real second while exploring. Leave it out for a tape without time. */
   clock?: { start: number; end: number; scale: number };
   /**
@@ -302,6 +350,10 @@ export interface State {
   cgFrames?: string[];
   cgEvery?: number;
   cgLoop?: boolean;
+  /** The page on the computer screen (`'desktop'`: no window), the chat so far as "who|textId", and whether its window is open. */
+  desk?: string | null;
+  chat?: string[];
+  chatOpen?: boolean;
   /** What `{ mark: true }` remembered. */
   retry?: Omit<State, 'retry' | 'log'>;
   /** Unread script. queue[0] is the line on screen, so a load resumes on it. */

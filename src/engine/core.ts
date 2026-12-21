@@ -1,5 +1,5 @@
 // Pure rules of play: no DOM, no storage. The player and the check script share this.
-import type { Cond, Ending, EndingId, Game, Hotspot, Option, Pick, Scene, State, Step } from './types';
+import type { Cond, DeskPage, Ending, EndingId, Game, Hotspot, Option, Pick, Rule, Scene, State, Step } from './types';
 
 export function newState(game: Game): State {
   return {
@@ -40,9 +40,25 @@ export function visibleHotspots(game: Game, s: State): Hotspot[] {
   return scene ? scene.hotspots.filter((h) => test(h.show, s)) : [];
 }
 
-export function pickRule(h: Hotspot, s: State): Step[] {
+export function pickRule(h: { rules: Rule[] }, s: State): Step[] {
   const rule = h.rules.find((r) => test(r.if, s));
   return rule ? structuredClone(rule.do) : [];
+}
+
+/** The window open on the computer, if any. */
+export const deskPage = (game: Game, s: State): DeskPage | undefined => game.desk?.pages.find((p) => p.id === s.desk);
+
+/** Every script the computer screen offers right now: the links of its page, or the icons; closing a window; getting up. */
+export function deskLinks(game: Game, s: State): Step[][] {
+  const desk = game.desk;
+  if (!desk || !s.desk) return [];
+  const page = deskPage(game, s);
+  return [
+    ...(page
+      ? [...page.blocks.flatMap((b) => (b.kind === 'link' && test(b.if, s) ? [structuredClone(b.do)] : [])), [{ desk: 'desktop' }]]
+      : desk.icons.filter((i) => test(i.show, s)).map((i) => pickRule(i, s))),
+    ...(test(desk.leave.if, s) ? [structuredClone(desk.leave.do)] : []),
+  ];
 }
 
 /** The options of a choice that are on offer right now. */
@@ -90,6 +106,20 @@ export function applyInstant(step: Step, s: State): boolean {
     s.cgLoop = step.cg ? step.loop : undefined;
     return true;
   }
+  if ('desk' in step) {
+    s.desk = step.desk;
+    if (!step.desk) s.chatOpen = false;
+    return true;
+  }
+  if ('chat' in step) {
+    (s.chat ??= []).push(`${step.who}|${step.chat}`);
+    return true;
+  }
+  if ('chatbox' in step) {
+    if (step.chatbox === 'new') s.chat = [];
+    s.chatOpen = !!step.chatbox;
+    return true;
+  }
   if ('search' in step) {
     s.heat = (s.heat ?? 0) + 1;
     return true;
@@ -100,11 +130,11 @@ export function applyInstant(step: Step, s: State): boolean {
   }
   if ('mark' in step) {
     const { retry: _old, log: _log, ...now } = s;
-    // `level` is written even at 0, or going back would leave the later count in place.
-    s.retry = structuredClone({ ...now, level: now.level ?? 0, queue: s.queue.slice(1) });
+    // Written even when empty, or going back would leave the later count, screen and chat in place.
+    s.retry = structuredClone({ ...now, level: now.level ?? 0, desk: now.desk ?? null, chat: now.chat ?? [], chatOpen: !!now.chatOpen, queue: s.queue.slice(1) });
     return true;
   }
-  return 'sfx' in step;
+  return 'sfx' in step || 'crash' in step;
 }
 
 /** The script a `when` step turns into. */
@@ -127,6 +157,8 @@ export function sleep(game: Game, s: State): boolean {
   s.warned = [];
   s.cg = null;
   s.cgFrames = undefined;
+  s.desk = null;
+  s.chatOpen = false;
   s.heat = 0;
   s.queue = structuredClone(n.wake[s.night - 2] ?? []);
   if (game.stalker) {

@@ -1,5 +1,9 @@
 # To do
 
+- [ ] Tape 10 "Website": user play-through and feedback on story, pictures, the chat and the mini-games
+- [ ] Tape 10: user to listen to the house loops (`a-home`, `a-tap`, `a-dead`, synthesized) and the made modem, alert, start-up and dripping sounds; nobody has listened
+- [ ] Tape 10: play on a real phone (sizes only checked in an emulated one)
+
 - [ ] Tape 09 "Water": user play-through and feedback on story, pictures, the mini-games (dial, holding breath, care)
 - [ ] Tape 09: user to listen to the 18 radio lines (Gemini wrote down what it hears and all match the script; nobody has listened) and the two house loops
 - [ ] Tape 09: play on a real phone (sizes only checked in an emulated one)

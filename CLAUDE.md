@@ -13,6 +13,7 @@ Web anthology of short analog-horror games (visual novel + point and click). One
 - The plan of a tape lives in `games/<id>/CLAUDE.md`, kept short. No StoryFlow. Do not invent plot the plan already decides.
 - Questions to the user go out as a poll with options to pick (AskUserQuestion), never as a list of text to answer by typing.
 - Tape 09 is the quality bar (user, 2026-12-21). New tapes match it in script, pictures, sound and testing; what that means: `systems/new-game.md`, "The bar".
+- We are the makers; the player does the interpreting. Place things and leave them: no line, character, note, menu or box text points at the twist, says what the threat is doing, or voices the question the player should be asking.
 - Read `systems/prompts/story-text.md` before writing a line and again after.
 - Look at every picture before it goes in. Sound cannot be heard by Claude: say so and send the user a sample.
 - Never say something works when only a script checked it: say what was played and what was not.
@@ -22,8 +23,8 @@ Web anthology of short analog-horror games (visual novel + point and click). One
 - Game rules (loop, puzzles, clock, endings, game over): `systems/game-rules.md`.
 - Story text: `systems/prompts/story-text.md`.
 - Pictures and sound are made with GeminiBridge, never with code. Prompts: `systems/prompts/` (rules, each tape's look, Entities, each tape's own prompts).
-- Small sound effects (a knock, a door, static, a water drip) may be synthesized; voices, room sound and music still come from Gemini.
-- Spoken voice, in any language, is made with Gemini too (its video tool, sound only), never with Windows voices: `systems/prompts/voice.md`. One test line first.
+- **Never generate a video with Gemini**, for sound or anything else (user, 2026-12-21: it costs too much). Small sounds and room sound are synthesized; music may come from Gemini's music tool.
+- Spoken voice: never Windows voices, never the video tool; see `systems/prompts/voice.md`. One test line first, or text only.
 - A screenshot from the user is an example, not the whole job: fix every other place with the same problem.
 - Two languages: Thai first, English row in the same table; English is the default. Logic never reads text off the screen.
 - `npm run check` must pass before finishing.

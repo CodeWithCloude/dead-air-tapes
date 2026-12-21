@@ -68,7 +68,7 @@ for (const job of JSON.parse(readFileSync(input, 'utf8'))) {
     if (mode === 'sound') await clip(job.prompt, join(out, done));
     else {
       await image(job.prompt, (job.attach || []).map((a) => resolve(dirname(input), a)));
-      if (job.look) { await sleep(1500); await image(job.look, []); }
+      for (const look of [job.look ?? []].flat()) { await sleep(1500); await image(look, []); }
       await g.saveImages({ dir: out, prefix: job.name });
     }
     console.log('ok ' + job.name);

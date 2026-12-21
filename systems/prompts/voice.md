@@ -1,4 +1,8 @@
-# Spoken voice from Gemini
+# Spoken voice
+
+**The video tool is banned** (user, 2026-12-21: too costly). Do not run the steps below or `gemini-job.mjs sound`; they only record how tape 09's radio was made. A tape without another source of speech shows its lines as text.
+
+## How tape 09's voice was made
 
 Gemini has no speech tool, but its video tool speaks, Japanese included (first line approved by the user, 2026-12-21, tape 09's radio). Make a video, keep only its sound. The `gemini-media` skill runs all of this.
 

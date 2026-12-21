@@ -19,7 +19,7 @@ node .claude/skills/gemini-media/gemini-job.mjs picture jobs.json <outdir>
 node .claude/skills/gemini-media/gemini-job.mjs sound   jobs.json <outdir>   (voice or place, saved as .mp4)
 node .claude/skills/gemini-media/gemini-job.mjs hear    <audio> <clips> <language>
 ```
-- Picture job: `{ "name", "prompt", "attach": ["file"], "look": "second message" }`; `attach` is relative to the jobs file. Sound job: `{ "name", "prompt" }`.
+- Picture job: `{ "name", "prompt", "attach": ["file"], "look": "second message" }` (`look` may be a list: a strong look often needs a second push); `attach` is relative to the jobs file. Sound job: `{ "name", "prompt" }`.
 - Keep `jobs.json` and results out of the repo (scratchpad or the notes folder). Exit 3 = the limit: run the same line again later, done jobs are skipped.
 
 ## Pictures
@@ -32,6 +32,7 @@ node .claude/skills/gemini-media/gemini-job.mjs hear    <audio> <clips> <languag
 7. Where script and picture disagree, change the script.
 
 ## Voice and room sound
+**Do not use `sound` mode: it makes a video, and the user banned that (2026-12-21).** Synthesize room sound; speech: `systems/prompts/voice.md`. What follows is kept for old tapes only.
 1. One test line, the user listens, then the rest.
 2. `hear` without giving it the script, compare line by line, redo what is wrong.
 3. Pauses for cutting: `ffmpeg -i x.mp4 -vn -af "highpass=f=200,silencedetect=n=-33dB:d=0.35" -f null -`

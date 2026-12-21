@@ -13,14 +13,16 @@
 |---|---|
 | `src/engine/types.ts` | Data model of a game: scenes, hotspots, rules, steps, items, puzzles, nights, cast, deadlines, endings, routes, stalker |
 | `src/engine/core.ts` | Pure rules: conditions, rule picking, picture picking, ending verdict, deadlines, nights (`sleep`), per-night art, clock format, route draw, stalker chance, ending ids. No DOM |
-| `src/engine/player.ts` | Stages a game as a visual novel: scene, character sprite, name plate and text box, choices, puzzles (code, pieces, order, clap, walk, tune, hold, care), clock, tray, pause menu, log, the stalker's sign and quick-time events, ending recording and card |
+| `src/engine/player.ts` | Stages a game as a visual novel: scene, character sprite, name plate and text box, choices, puzzles (code, pieces, order, clap, walk, tune, hold, care, spot), clock, tray, pause menu, log, the stalker's sign and quick-time events, ending recording and card |
+| `src/engine/desk.ts` | The computer screen of a tape: desktop, windows with pages, chat window, crash and start-up (tape 10) |
+| `src/engine/spot.ts` | Spot-the-difference puzzle |
 | `src/engine/typewriter.ts` | Letter reveal by grapheme without re-wrapping |
 | `src/engine/audio.ts` | Plays a game's recorded files (`audio.bed` loops, `audio.sfx` cues; `bed: []` means silent rooms); anything missing or undecodable falls back to the built-in synth |
 | `src/games.ts` | Finds every `games/*/game.ts` and resolves asset URLs |
 | `src/i18n.ts` | Interface text table (en + th), `t()` for interface, `gt()` for story text |
 | `src/prefs.ts` | localStorage: prefs, per-tape progress (endings, read lines), one save per tape |
 | `src/hub/chrome.ts` | Shared header (language switch) and footer |
-| `src/styles/` | `base.css` tokens and controls, `hub.css` shelf and brief, `player.css` player |
+| `src/styles/` | `base.css` tokens and controls, `hub.css` shelf and brief, `player.css` player, `desk.css` computer screen and spot-the-difference |
 | `scripts/check.ts` | The check run by `npm run check` |
 
 ## How a game runs
@@ -88,6 +90,14 @@
 - Puzzle `care`: rounds of `need` with `options` (first is right, shown shuffled) against a `within` bar; a wrong pick or an empty bar is a miss, the third runs `fail`.
 - All three stop under the pause menu, the log and a hidden tab, and "Slower" gives them 1.6 times the time.
 
+## The computer (tape 10)
+- `game.desk` holds it as data: `icons` (each with rules, like a hotspot), `pages` (blocks `h`, `p`, `small`, `big`, `img`, `link`, `rule`, `log`; a page with a `url` is a web page with an address line and Back), the `chat` window, the `boot` lines and `leave` (getting up). All real text in both languages.
+- `{ desk: '<page>' }` puts the screen up at a page, `'desktop'` shows only the icons, `null` takes it away. While it is up the room's spots are gone and every click on it runs a script; `State.desk` is the page, so a save comes back to it.
+- `{ chatbox: true }` opens the chat window (`'new'`: empty, for another conversation), `{ chat: '<text id>', who }` types one line (Ethan's letter by letter, the other side as "is typing"). A `choice` while it is open sits under it. The lines stay in `State.chat`; a `log` block on a page shows the conversation as the player had it.
+- `{ crash }`: `freeze` (the window leaves copies of itself), `off` (the picture shrinks away), `boot` (start-up lines and a bar), `wait` (the page stays up for a moment without words). A click or a key ends it.
+- A code puzzle opened from a page looks like one of its windows. No maker's logo, wallpaper or sounds.
+- Puzzle `spot`: two pictures of one room with `diffs` (a box in percent and what is said when it is found). Either picture can be tapped; arrows move a cross, Enter marks. It cannot be lost; after two wrong taps a dashed ring shows where to look.
+
 ## The stalker (tape 05)
 - `stalker`: from night `from`, every room entered and every `{ search: true }` step may bring it. Chance = `base[night]` + `perSearch` x searches that night (`heat`), up to `max`; 0 in a `safe` room until its night.
 - First a sign: the route's line in the notice strip and the `sign` cue, for `warn` seconds of exploring. Walking to another room avoids it, and that walk brings no new one.
@@ -96,7 +106,7 @@
 - Nothing else moves during a quick-time event. This is the one timed thing that is not the clock: the rule "the clock never moves in a mini-game" is about puzzles.
 
 ## What `npm run check` walks
-Every state of every game. Flags that only change which lines are read are left out of the state, so a talkative game stays small enough to walk. The random parts are taken out: a `route` step is walked down every route, a quick-time event counts as a way to game over and is otherwise won, a timed choice is also walked down its `late` script, and searches change nothing. A `talk` puzzle needs a `solve` step somewhere and no `puzzle` step. Every ending of every route must be reachable.
+Every state of every game. Flags that only change which lines are read are left out of the state, so a talkative game stays small enough to walk. The random parts are taken out: a `route` step is walked down every route, a quick-time event counts as a way to game over and is otherwise won, a timed choice is also walked down its `late` script, and searches change nothing. While the computer screen is up the moves are its icons, links, closing the window and getting up (`deskLinks` in `core.ts`). A `talk` puzzle needs a `solve` step somewhere and no `puzzle` step. Every ending of every route must be reachable.
 
 ## Reader tools
 Text speed (slow / fast / instant), auto-advance, skip (only lines read before, stored across runs), log of 150 lines. Every hotspot shows one clear ring at its centre while exploring (`.hotspot::after` in `player.css`, still under reduced motion); keyboard focus also draws a box. Keys: Space / Enter next line, Esc pause, arrows change view, digits at a keypad.

@@ -29,6 +29,7 @@
 | 08 | `games/shoulder` | Shoulder / ไหล่ทาง | Built from the user's answers: 4 stretches of one evening (evening, dusk, dark, late) without a clock, 6 scenes, 5 items, 5 puzzles, 5 deceptions that end the run, each game over with its own picture and text, 3 endings. Camcorder frames, no sprites. 40 pictures. Getting into the truck plays a ride before the game over. Difficulty: normal. No music: evening birds, night insects that stop when it is near, Wade and the radio spoken in both languages |
 
 | 09 | `games/water` | Water / น้ำ | Story tape (one ending or a game over). Script and rules written from the user's answers: 7 days without a clock, 9 scenes, 6 items, 6 puzzles (two radio dials, boiling order, holding your breath, house number, looking after Yui), 5 game overs. 45 pictures. No music: the house by the river, birds gone and water dripping from day 5; the radio speaks Japanese (Gemini), subtitled in both languages |
+| 10 | `games/website` | Website / เว็บไซต์ | Story tape, being built: 5 nights without a clock, 8 rooms and a clickable computer, 5 items, 6 puzzles (two codes, spot the difference, holding your breath in the closet or under the bed, and under the table), 4 game overs, three threats typed in the chat that change the house; the player is led to a wrong answer until night 4 (`games/website/CLAUDE.md`, "สองชั้น"). Final pictures, house sound synthesized, one recorded voice line |
 
 ## Scripts
 | Command | Job |

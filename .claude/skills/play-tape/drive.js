@@ -2,6 +2,9 @@
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const seen = (e) => !!e && !e.hidden && e.offsetParent !== null;
 const all = (sel) => [...document.querySelectorAll(sel)].filter(seen);
+/** What can be clicked: the spots of a room, or the icons, links and bar of the computer while its screen is up. */
+const spots = () => all('.hotspot, .desk button').filter((e) => !e.closest('[inert]'));
+const nameOf = (e) => (e.getAttribute('aria-label') || e.textContent).trim();
 let id = sessionStorage.getItem('drive.id');
 const keys = () => ['dat.prefs', `dat.save.${id}`, `dat.progress.${id}`];
 const P = {
@@ -30,6 +33,7 @@ const P = {
       const s = P.state(), step = s?.queue?.[0];
       if (step && 'puzzle' in step && all('.puzzle').length) return `PUZZLE ${step.puzzle}`;
       if (step && 'choice' in step && all('.choice').length) return 'CHOICE ' + all('.choice').map((b) => b.textContent).join(' | ');
+      if (s && !step && s.desk) return `SCREEN ${s.desk}: ${spots().map(nameOf).join(', ')}`;
       if (s && !step) return `EXPLORE ${s.scene} night ${s.night}: ${all('.hotspot').map((b) => b.getAttribute('aria-label') || b.textContent).join(', ')}`;
       document.activeElement?.blur();
       document.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
@@ -40,12 +44,12 @@ const P = {
   async go(...names) {
     let at = '';
     for (const name of names) {
-      const b = all('.hotspot').find((e) => (e.getAttribute('aria-label') || e.textContent).trim() === name);
-      if (!b) return `NO SPOT ${name}; there is ${all('.hotspot').map((e) => e.getAttribute('aria-label') || e.textContent).join(', ')}`;
+      const b = spots().find((e) => nameOf(e) === name);
+      if (!b) return `NO SPOT ${name}; there is ${spots().map(nameOf).join(', ')}`;
       b.click();
       await wait(200);
       at = await P.read();
-      if (!at.startsWith('EXPLORE')) return `${name} -> ${at}`;
+      if (!/^(EXPLORE|SCREEN)/.test(at)) return `${name} -> ${at}`;
     }
     return at;
   },

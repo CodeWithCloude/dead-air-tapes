@@ -11,7 +11,7 @@ description: >
 
 1. `npm run check`, then `preview_start` with `dead-air-tapes`. Port taken: somebody's server is running; open its address, never stop it. After a server restart, load the page again or old code keeps running.
 2. In `javascript_tool`: `const { default: P } = await import('/.claude/skills/play-tape/drive.js?' + Date.now()); P.keep('<id>')`. `keep` puts the player's own save, progress and settings aside; end with `P.restore()`. After a reload run the import again.
-3. Open `#/play/<id>/new` and go: `P.read()` reads on to the next stop, `P.go('Spot', 'Spot')` clicks spots by name, `P.pick('part of the option')` answers. Each returns where it stopped: `EXPLORE`, `CHOICE`, `PUZZLE`, `END` or `STUCK`.
+3. Open `#/play/<id>/new` and go: `P.read()` reads on to the next stop, `P.go('Spot', 'Spot')` clicks spots by name, `P.pick('part of the option')` answers. While a computer screen is up `go` clicks its icons and links too. Each returns where it stopped: `EXPLORE`, `SCREEN`, `CHOICE`, `PUZZLE`, `END` or `STUCK`.
 4. At each new mini-game take a screenshot a second later (an earlier one shows the last frame), play it wrong once, then right. Think through: let go under the pause menu, Space without a click first, time to read every option.
 5. Every game over: `P.over('<id>', night)`. The card's picture shows heads and hands (crop per picture in `player.css`), the text says what happened, "back" works.
 6. Phone: `resize_window` mobile, `P.at({ night, scene, queue })` to jump, in Thai and English. Nothing timed may need scrolling; the longest line fits its box.

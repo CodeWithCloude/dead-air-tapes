@@ -1125,6 +1125,10 @@ button.slot:hover {
 .ending-art[src*="over-tap"] { object-position: 50% 0; }
 .ending-art[src*="end-417"], .ending-art[src*="over-fake"] { object-position: 50% 35%; }
 .ending-art:is([src*="over-mori"], [src*="over-river"], [src*="over-yui"]) { object-position: 50% 80%; }
+/* tape 10: the face in the closet, the lit door far above, the head under the ceiling */
+.ending-art:is([src*="over-closet"], [src*="over-yard"]) { object-position: 50% 35%; }
+.ending-art[src*="over-table"] { object-position: 50% 28%; }
+.ending-art[src*="over-hall"] { object-position: 50% 0; }
 .tray[hidden] { display: none; }
 
 /* tape 09 on a phone: every option (and the hold button's warning) in view without scrolling, since time runs */
