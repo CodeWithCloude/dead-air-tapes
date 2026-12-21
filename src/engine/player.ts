@@ -324,7 +324,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       // What a puzzle leads to as well, so the picture after it is not late.
       if (puzzle) [puzzle.solved, 'fail' in puzzle ? puzzle.fail : []].forEach((part) => fetchAhead(part, s));
       const file = 'cg' in step ? step.cg : puzzle && 'art' in puzzle && typeof puzzle.art === 'string' ? puzzle.art : null;
-      for (const one of [file, ...('cg' in step ? (step.frames ?? []) : []), ...(puzzle?.kind === 'walk' ? puzzle.art : [])]) {
+      for (const one of [file, ...('cg' in step ? (step.frames ?? []) : []), ...(puzzle?.kind === 'walk' || puzzle?.kind === 'hold' ? puzzle.art : [])]) {
         if (one) fetchPicture(one);
       }
     }
@@ -646,6 +646,9 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     if (puzzle.kind === 'order') return showOrder(puzzle, head, message, leave);
     if (puzzle.kind === 'clap') return showClap(puzzle, head, message, leave);
     if (puzzle.kind === 'walk') return showWalk(puzzle, head, message, leave);
+    if (puzzle.kind === 'tune') return showTune(puzzle, head, message, leave);
+    if (puzzle.kind === 'hold') return showHold(puzzle, head, message, leave);
+    if (puzzle.kind === 'care') return showCare(puzzle, head, message, leave);
     const cells = h('p', { class: 'code', 'aria-live': 'polite' });
     const key = (label: string, fn: () => void, cls = '') => h('button', { class: `key ${cls}`, type: 'button', onclick: fn }, label);
     const pad = h('div', { class: 'keys' });
@@ -796,7 +799,136 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     if (keyboard) button.focus();
   }
 
-  function wrong(remark?: string, aid?: 'puzzle.kept' | 'puzzle.gave' | 'puzzle.keptCards' | 'puzzle.gaveCard') {
+  /** A dial to turn until the station comes through. Static thins out near it; a wrong "Listen" says which way. */
+  function showTune(puzzle: Extract<Puzzle, { kind: 'tune' }>, head: HTMLElement[], message: HTMLElement, leave: HTMLElement) {
+    const aid = helpOf(puzzle);
+    const span = puzzle.to - puzzle.from;
+    const start = Math.round(puzzle.from + span * (puzzle.at - puzzle.from > span / 2 ? 0.1 : 0.9));
+    const reading = h('p', { class: 'tune-reading', 'aria-live': 'polite' });
+    const meter = h('i', { class: 'tune-signal' });
+    const dial = h('input', { class: 'tune-dial', type: 'range', min: String(puzzle.from), max: String(puzzle.to), step: '1', value: String(start), 'aria-label': t('tune.dial') }) as HTMLInputElement;
+    // Each miss widens what counts as "on the station".
+    const near = () => span * (0.012 + 0.008 * Math.min(aid.misses, 4));
+    const draw = () => {
+      const off = Math.abs(Number(dial.value) - puzzle.at);
+      reading.textContent = `${dial.value} kHz`;
+      meter.style.width = `${Math.max(4, 100 - (off / (span * 0.25)) * 100)}%`;
+      meter.classList.toggle('tune-on', off <= near());
+    };
+    let since = 0;
+    const timer = window.setInterval(() => {
+      if (paused()) return;
+      const off = Math.abs(Number(dial.value) - puzzle.at);
+      // Far off: static every beat; close: now and then; on it: none.
+      const gap = off <= near() ? Infinity : off < span * 0.08 ? 1400 : 600;
+      if ((since += 200) >= gap) (since = 0), play('static');
+    }, 200);
+    puzzleStop = () => clearInterval(timer);
+    dial.addEventListener('input', draw);
+    const listen = h('button', { class: 'key key-ok', type: 'button', onclick: () => {
+      const value = Number(dial.value);
+      if (Math.abs(value - puzzle.at) <= near()) return solve(puzzle);
+      aid.misses++;
+      wrong(undefined, value < puzzle.at ? 'tune.higher' : 'tune.lower');
+      draw();
+    } }, t('tune.listen'));
+    const picture = puzzle.art ? h('img', { decoding: 'sync', class: 'puzzle-art', alt: '', draggable: 'false', src: asset(game, puzzle.art) }) : null;
+    puzzleBox.classList.toggle('puzzle-pictured', !!picture);
+    puzzleBox.replaceChildren(...head, ...(picture ? [picture] : []), reading, h('div', { class: 'tune-meter', 'aria-hidden': 'true' }, meter), dial, listen, message, leave);
+    draw();
+    if (keyboard) dial.focus();
+  }
+
+  /** Hold still until it passes. Letting go once is forgiven. */
+  function showHold(puzzle: Extract<Puzzle, { kind: 'hold' }>, head: HTMLElement[], message: HTMLElement, leave: HTMLElement) {
+    let held = 0;
+    let down = false;
+    let warned = false;
+    let since = 0;
+    const picture = h('img', { decoding: 'sync', class: 'walk-art', alt: '', draggable: 'false' });
+    const bar = h('i', { class: 'hold-fill' });
+    const button = h('button', { class: 'qte-btn hold-btn', type: 'button' }, t('hold.btn'));
+    const draw = () => {
+      const src = asset(game, puzzle.art[Math.min(puzzle.art.length - 1, Math.floor((held / puzzle.ms) * puzzle.art.length))]);
+      if (picture.getAttribute('src') !== src) picture.src = src;
+      bar.style.width = `${Math.min(100, (held / puzzle.ms) * 100)}%`;
+    };
+    const press = (on: boolean) => {
+      if (on === down || (on && paused())) return;
+      down = on;
+      button.classList.toggle('held', on);
+      if (paused()) return; // let go under the pause menu: no breath lost, press again to go on
+      if (on) return void (message.textContent = '');
+      if (held >= puzzle.ms) return;
+      if (warned) return lose(puzzle);
+      warned = true;
+      play('wrong');
+      message.textContent = t('hold.let');
+    };
+    const timer = window.setInterval(() => {
+      if (paused() || !down) return;
+      held += 100 / pace();
+      if ((since += 100) >= 2200) (since = 0), play(puzzle.sound);
+      draw();
+      if (held >= puzzle.ms) solve(puzzle);
+    }, 100);
+    puzzleStop = () => clearInterval(timer);
+    button.addEventListener('pointerdown', (e) => (e.preventDefault(), button.setPointerCapture(e.pointerId), press(true)));
+    button.addEventListener('pointerup', () => press(false));
+    button.addEventListener('pointercancel', () => press(false));
+    button.addEventListener('keydown', (e) => (e.key === ' ' || e.key === 'Enter') && (e.preventDefault(), !e.repeat && press(true)));
+    button.addEventListener('keyup', (e) => (e.key === ' ' || e.key === 'Enter') && press(false));
+    puzzleBox.replaceChildren(...head, picture, h('div', { class: 'tune-meter', 'aria-hidden': 'true' }, bar), button, message, leave);
+    draw();
+    button.focus({ preventScroll: true }); // Space holds it too, even for a player on the mouse
+  }
+
+  /** Rounds of "what does she need now", each against a short bar. The third miss runs `fail`. */
+  function showCare(puzzle: Extract<Puzzle, { kind: 'care' }>, head: HTMLElement[], message: HTMLElement, leave: HTMLElement) {
+    let round = 0;
+    let misses = 0;
+    let left = 0;
+    let then = 0;
+    const need = h('p', { class: 'care-need', 'aria-live': 'polite' });
+    const bar = h('i', { class: 'choice-time' });
+    const options = h('div', { class: 'care-options' });
+    const next = () => {
+      const r = puzzle.rounds[round];
+      need.textContent = gt(game, r.need);
+      left = puzzle.within * pace();
+      then = performance.now();
+      const order = shuffled(r.options.length, puzzle.id.length * 7 + round);
+      options.replaceChildren(...order.map((i) => h('button', { class: 'choice', type: 'button', onclick: () => pick(i === 0) }, gt(game, r.options[i]))));
+      if (keyboard) options.querySelector<HTMLElement>('button')?.focus();
+    };
+    const pick = (right: boolean) => {
+      if (paused()) return;
+      if (right) {
+        play('click');
+        message.textContent = '';
+        if (++round >= puzzle.rounds.length) return solve(puzzle);
+        return next();
+      }
+      if (++misses >= 3) return lose(puzzle);
+      play('wrong');
+      message.textContent = t(misses === 2 ? 'care.last' : 'care.miss');
+      next();
+    };
+    const timer = window.setInterval(() => {
+      const now = performance.now();
+      if (!paused()) left -= Math.min(0.5, (now - then) / 1000);
+      then = now;
+      bar.style.width = `${Math.max(0, left / (puzzle.within * pace())) * 100}%`;
+      if (left <= 0) pick(false);
+    }, 50);
+    puzzleStop = () => clearInterval(timer);
+    const picture = puzzle.art ? h('img', { decoding: 'sync', class: 'puzzle-art', alt: '', draggable: 'false', src: asset(game, puzzle.art) }) : null;
+    puzzleBox.classList.toggle('puzzle-pictured', !!picture);
+    puzzleBox.replaceChildren(...head, ...(picture ? [picture] : []), h('div', { class: 'choice-clock', role: 'timer' }, bar), need, options, message, leave);
+    next();
+  }
+
+  function wrong(remark?: string, aid?: 'puzzle.kept' | 'puzzle.gave' | 'puzzle.keptCards' | 'puzzle.gaveCard' | 'tune.higher' | 'tune.lower') {
     play('wrong');
     puzzleBox.classList.remove('shake');
     void puzzleBox.offsetWidth;

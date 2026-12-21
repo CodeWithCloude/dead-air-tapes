@@ -10,6 +10,7 @@
 | Picture prompts: rules, attaching, checking | `systems/prompts/picture-rules.md` |
 | Picture look of each tape | `systems/prompts/looks.md` |
 | Entity references and traits | `systems/prompts/entity.md` |
+| Spoken voice from Gemini: steps and prompt | `systems/prompts/voice.md` |
 | The prompts one tape was made with | `systems/prompts/tape-<no>.md` |
 | What is left to do | `todo.md` |
 | Where the project is going | `roadmap.md` |
@@ -26,6 +27,8 @@
 | 06 | `games/ajumma` | Ajumma / ป้า | Built from the user's answers: 5 nights without a clock, 7 scenes, 5 traces (key items), 10 puzzles (5 obstacles, 5 one-try questions), timed choices, endings as a file to scroll (newspaper cutting, then police summary) that changes with every trace and answer. Difficulty: normal. No recorded sound yet |
 | 07 | `games/hare` | The Hare and the Tortoise / กระต่ายกับเต่า | Built from the user's answers: 4 parts (race, loop, ritual, walk out), no clock, no items, 6 scenes, 3 puzzles (the way by the map, clapping back, walking beside), one ending and four game overs. Cartoon turning to analog-horror photographs. A bright tune that wears out, a ritual song sung in both languages. Difficulty: easy |
 | 08 | `games/shoulder` | Shoulder / ไหล่ทาง | Built from the user's answers: 4 stretches of one evening (evening, dusk, dark, late) without a clock, 6 scenes, 5 items, 5 puzzles, 5 deceptions that end the run, each game over with its own picture and text, 3 endings. Camcorder frames, no sprites. 40 pictures. Getting into the truck plays a ride before the game over. Difficulty: normal. No music: evening birds, night insects that stop when it is near, Wade and the radio spoken in both languages |
+
+| 09 | `games/water` | Water / น้ำ | Story tape (one ending or a game over). Script and rules written from the user's answers: 7 days without a clock, 9 scenes, 6 items, 6 puzzles (two radio dials, boiling order, holding your breath, house number, looking after Yui), 5 game overs. 45 pictures. No music: the house by the river, birds gone from day 5; the radio speaks Japanese (Gemini), subtitled in both languages |
 
 ## Scripts
 | Command | Job |

@@ -130,6 +130,21 @@ export type Puzzle = PuzzleBase &
      * One step ahead of them is warned once; the next time runs `fail`. `art` is shown as the walk goes, first to last.
      */
     | { kind: 'walk'; steps: number; every: number; art: string[]; sound: Sfx; fail: Step[] }
+    /**
+     * Turn a radio dial to a station (tape 09). The dial runs `from` to `to` (kHz); the station sits at `at`, and static
+     * thins out near it. "Listen" on the station solves it; elsewhere it says higher or lower. `art` sits above the dial.
+     */
+    | { kind: 'tune'; from: number; to: number; at: number; art?: string }
+    /**
+     * Keep still and quiet (tape 09): hold the button for `ms` in all while `art` changes, first to last, and the `sound`
+     * cue comes now and then. Letting go early is warned once; the next time runs `fail`.
+     */
+    | { kind: 'hold'; ms: number; art: string[]; sound: Sfx; fail: Step[] }
+    /**
+     * Look after somebody in time (tape 09): each round shows what is wrong (`need`) and the options (the first is right,
+     * shown shuffled), with `within` seconds to pick. A wrong pick or running out is a miss; the third runs `fail`.
+     */
+    | { kind: 'care'; rounds: { need: string; options: string[] }[]; within: number; art?: string; fail: Step[] }
   );
 
 export interface Deadline {
@@ -211,7 +226,7 @@ export interface Game {
   /** Scene cuts: a room fades up from black when it changes, and a new night opens on a black card with its label. */
   cuts?: true;
   /** Left out: 'easy'. Shown on the shelf and the back of the box. */
-  difficulty?: 'easy' | 'normal';
+  difficulty?: 'easy' | 'normal' | 'story';
   /** The tape has timed choices: the pause menu offers the slower pace for them. */
   timed?: true;
   /**

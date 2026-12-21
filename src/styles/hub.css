@@ -393,6 +393,11 @@ a.tape:focus-visible {
   color: var(--paper);
 }
 
+.level-story {
+  border-color: var(--red);
+  color: var(--red);
+}
+
 /* A tape with more than four endings: the dots wrap into two rows instead of squeezing the length. */
 .label-meta {
   gap: 0.4rem;

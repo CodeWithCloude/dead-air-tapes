@@ -13,7 +13,7 @@
 |---|---|
 | `src/engine/types.ts` | Data model of a game: scenes, hotspots, rules, steps, items, puzzles, nights, cast, deadlines, endings, routes, stalker |
 | `src/engine/core.ts` | Pure rules: conditions, rule picking, picture picking, ending verdict, deadlines, nights (`sleep`), per-night art, clock format, route draw, stalker chance, ending ids. No DOM |
-| `src/engine/player.ts` | Stages a game as a visual novel: scene, character sprite, name plate and text box, choices, puzzles (code, pieces, order, clap, walk), clock, tray, pause menu, log, the stalker's sign and quick-time events, ending recording and card |
+| `src/engine/player.ts` | Stages a game as a visual novel: scene, character sprite, name plate and text box, choices, puzzles (code, pieces, order, clap, walk, tune, hold, care), clock, tray, pause menu, log, the stalker's sign and quick-time events, ending recording and card |
 | `src/engine/typewriter.ts` | Letter reveal by grapheme without re-wrapping |
 | `src/engine/audio.ts` | Plays a game's recorded files (`audio.bed` loops, `audio.sfx` cues; `bed: []` means silent rooms); anything missing or undecodable falls back to the built-in synth |
 | `src/games.ts` | Finds every `games/*/game.ts` and resolves asset URLs |
@@ -80,6 +80,13 @@
 - The stalker's last miss names its card per route: `stalker.by[route].card` is an id in `overs` (tape 05).
 - Where they are: tape 01 and 02 `cg-over.webp` (made for the card); tape 03 and 04 the picture already shown as it comes (`cg-over.webp`); tape 05 `overs.a` / `overs.b`; tape 06 `mind` / `cop` / `aunt`; tape 07 `tired` / `flee` / `mistake` / `ahead`; tape 08 `voice` / `shine` / `double` / `lights` / `ride`.
 - Tape 08 uses `nights` without a clock as four stretches of one evening (labels Evening, Dusk, Dark, Late); scene art lists one picture per stretch, so the light goes as the story does.
+
+## Story tapes and their mini-games (tape 09)
+- `difficulty: 'story'` with `oneEnding`: red label on the shelf, its own "how to play" line (`brief.how2story`).
+- Puzzle `tune`: a dial `from` to `to` (kHz), the station at `at`; static thins out near it, "Listen" on it solves, elsewhere it says higher or lower, and each miss widens the station.
+- Puzzle `hold`: keep the button (or Space) pressed for `ms` in all while `art` changes; letting go early is warned once, the next time runs `fail`.
+- Puzzle `care`: rounds of `need` with `options` (first is right, shown shuffled) against a `within` bar; a wrong pick or an empty bar is a miss, the third runs `fail`.
+- All three stop under the pause menu, the log and a hidden tab, and "Slower" gives them 1.6 times the time.
 
 ## The stalker (tape 05)
 - `stalker`: from night `from`, every room entered and every `{ search: true }` step may bring it. Chance = `base[night]` + `perSearch` x searches that night (`heat`), up to `max`; 0 in a `safe` room until its night.

@@ -11,11 +11,13 @@ Web anthology of short analog-horror games (visual novel + point and click). One
 - One folder per game: `games/<id>/` with `CLAUDE.md`, `game.ts`, `text.ts`, `assets/`. The engine (`src/engine/`) is shared; never copy it into a game.
 - **Ask before building a new tape** (`systems/new-game.md`): answers into `games/<id>/CLAUDE.md` first, then `game.ts`. No sample, demo or drafted story. Always ask where the story takes place.
 - The plan of a tape lives in `games/<id>/CLAUDE.md`, kept short. No StoryFlow. Do not invent plot the plan already decides.
+- Questions to the user go out as a poll with options to pick (AskUserQuestion), never as a list of text to answer by typing.
 - Proposals never go against what the user chose; when a word could mean two things, ask.
 - New design: say the interpretation first, make one test picture, wait for the user's yes, then make the set.
 - Game rules (loop, puzzles, clock, endings, game over): `systems/game-rules.md`.
 - Story text: `systems/prompts/story-text.md`.
 - Pictures and sound are made with GeminiBridge, never with code. Prompts: `systems/prompts/` (rules, each tape's look, Entities, each tape's own prompts).
+- Spoken voice, in any language, is made with Gemini too (its video tool, sound only), never with Windows voices: `systems/prompts/voice.md`. One test line first.
 - A screenshot from the user is an example, not the whole job: fix every other place with the same problem.
 - Two languages: Thai first, English row in the same table; English is the default. Logic never reads text off the screen.
 - `npm run check` must pass before finishing.

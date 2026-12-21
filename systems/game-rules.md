@@ -5,7 +5,8 @@
 - The clock never moves while a puzzle is open, and wrong answers never cost time. Quick-time events and timed choices are timed on purpose.
 - Every clickable spot shows one clear, pulsing ring at its centre, only while exploring. Nothing else marks items: no glow, outline or sparkle.
 - Every important scene gets a full CG, and whoever speaks is shown on screen.
-- Every tape carries a difficulty label, easy or normal.
+- Every tape carries a difficulty label: easy, normal or story.
+- From tape 09 on every tape is a story tape (user, 2026-12-21): label `story`, `oneEnding` (one ending, or a game over), and the rest as before: puzzles, choices, items, exploring, game overs each with their own scene. The telling comes first.
 - Every game over shows its own CG and a short text of what happened (`systems/engine.md`).
 
 ## Endings

@@ -6,7 +6,7 @@
 |---|---|
 | Colour | Near-black `#0b0c0e`, paper `#e6dfcc` for stickers and primary buttons, one red `#c8371f` (REC, warnings), phosphor `#a9c4b3` (broadcast voice, found endings). Tokens in `src/styles/base.css` |
 | Type | Chakra Petch for titles and labels, IBM Plex Sans Thai for reading, VT323 for keypad digits and tape numbers on the shelf |
-| Card | Sleeve (3:4 cover, scan lines) on a paper rental sticker with a red top edge. One dot per ending = endings found. A boxed difficulty label (easy plain, normal inverted) sits by the length. Hover lifts the tape off the shelf |
+| Card | Sleeve (3:4 cover, scan lines) on a paper rental sticker with a red top edge. One dot per ending = endings found. A boxed difficulty label (easy plain, normal inverted, story red) sits by the length. Hover lifts the tape off the shelf |
 | Picture | Always 4:3, shown clean. Night label and clock, where a tape has them, are small plain pills in the corners |
 | Character | Anime visual-novel sprite (tapes 02 and 03 use photographs in an early-90s game look instead; tape 04 uses late-90s low-polygon figures with photographic textures; tape 05 has no sprites, only analog-horror frames from a 1997 camcorder: daylight for three days, then dark rooms under one lamp), centred, 86% of the stage height while talking; dimmed during narration. Text box: indigo `rgba(34,30,78,.88)` with a pale pink border and a pink name plate; a game's `theme` can replace these colours |
 | Light | Until the light item is held the picture is slightly dim; afterwards a soft circle follows the pointer |

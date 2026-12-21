@@ -144,7 +144,10 @@ function checkStructure(game: Game) {
     if (puzzle.kind === 'order') puzzle.cards.forEach((id) => used.add(id));
     if ((puzzle.kind === 'order' || puzzle.kind === 'code') && puzzle.art) files.push(puzzle.art);
     if (puzzle.kind === 'pieces') files.push(puzzle.art);
-    if (puzzle.kind === 'walk') files.push(...puzzle.art);
+    if (puzzle.kind === 'walk' || puzzle.kind === 'hold') files.push(...puzzle.art);
+    if ((puzzle.kind === 'tune' || puzzle.kind === 'care') && puzzle.art) files.push(puzzle.art);
+    if (puzzle.kind === 'tune' && !(puzzle.from < puzzle.at && puzzle.at < puzzle.to)) fail(where, `puzzle "${puzzle.id}" station is off the dial`);
+    if (puzzle.kind === 'care') puzzle.rounds.forEach((r) => [r.need, ...r.options].forEach((id) => used.add(id)));
     if (puzzle.kind === 'talk') {
       if (!steps.some((s) => 'solve' in s && s.solve === puzzle.id)) fail(where, `talk puzzle "${puzzle.id}" has no answer that solves it`);
       if (steps.some((s) => 'puzzle' in s && s.puzzle === puzzle.id)) fail(where, `talk puzzle "${puzzle.id}" cannot be opened as a puzzle`);

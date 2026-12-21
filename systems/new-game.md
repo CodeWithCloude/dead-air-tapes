@@ -6,13 +6,13 @@ Ask the user these before writing anything, and save the answers in `games/<id>/
 1. **Theme**: what kind of fear (being watched, the wrong house, a broadcast, a missing person)?
 2. **Characters**: who is the player, who else appears, who or what is the threat?
 3. **Setting**: which country and place, when (year), how many rooms? Ask for names too: never pick Thai names yourself.
-4. **Story shape**: opening, the twist, and how many endings (any number, decided per tape) and one sentence for each.
+4. **Story shape**: opening, the twist, and the endings, one sentence for each (tapes 01 to 08: any number; from tape 09 on: one ending, plus each game over).
 5. **Art**: drawing style for backgrounds and for the character sprites, palette, references. For an Entity, bring analog-horror references for its shape before designing it.
 6. **Sound**: room tone, key cues, any voice.
 7. **Items**: how many key items, and which one is a tool (light, key).
 8. **Puzzles**: how many, and where each clue is found. Keep them easy: the clue is close by and in plain sight, and the prompt says what to look for; the engine adds help after wrong tries.
 9. **Time**: a clock or none? Start and end, each deadline and what must be done by then. Without a clock, what wrong move is game over?
-10. **Difficulty** label (easy or normal), and whether there are routes, a stalker, quick-time events or timed choices (see "Routes" and "The stalker" in `systems/engine.md`).
+10. **Difficulty** label (`story` from tape 09 on; easy or normal before), and whether there are routes, a stalker, quick-time events or timed choices (see "Routes" and "The stalker" in `systems/engine.md`).
 11. **Content notes** to show before play.
 
 The box text (`tagline`, `synopsis`, `notes`) is what a player reads before playing: it sets up the premise and stops there. No twist, no later day, nothing an ending decides, and content notes name kinds of content (a child in danger, death), never who or how (user, 2026-12-19).
@@ -46,6 +46,7 @@ games/<id>/
 - Photographic tapes: one base room, then edit that same picture for every later version of it. Numbers on signs and buttons are printed by script afterwards. Generate the empty room first, ask Gemini to add the person to that same picture, then cut the changed rectangle with soft edges as the hotspot's `art`. Light, scale and legs then match the room.
 - Event pictures: 4:3 close-ups for the finds that matter, saved as `cg-<name>.webp` and shown with a `{ cg }` step. Keep numbers and dates out of them; Gemini draws them wrong.
 - Video (tape 05's ending recordings): ask Gemini to make a video from a still (about 8 seconds each), save it from the page's `<video>` source, then cut, join and stamp the date with `ffmpeg`. Keep each file small (720p or less, a few MB).
+- Voice: `systems/prompts/voice.md`.
 - Sound: ask Gemini to "create music" as a "sound pack" (about 1 minute each): one music loop, one ambience, one pack per kind of cue (voice, interface clicks). One track can serve many rooms, slowed and dulled by script. Save the track from the page's `<video>` source through the signed-in page (CDP port 9333; `download-track.mjs` does this by itself when the download button gives no file), cut with `ffmpeg` to `.ogg`, and list the files in `audio` with a volume each.
 
 ## 5. Finish

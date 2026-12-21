@@ -11,4 +11,5 @@ The player adds no video-recording look of its own (no scan lines, grain, vignet
 | 05 My Dog | Frames from a 1997 home camcorder: low resolution, burnt colour, crushed blacks; daylight for three days, then dark rooms under one lamp; no sprites. The ending recording is a real video and may carry a date stamp |
 | 06 Ajumma | As tapes 02 and 03 |
 | 07 The Hare and the Tortoise | A 1930s hand-inked cartoon that turns into grainy black-and-white night photographs with a hard flash; the cartoon characters stay drawn, in colour, on the photographs; no sprites |
+| 09 Water | As tape 02 but lighter (user, 2026-12-21): photographs of a 1986 rural Japanese house and street turned lightly into an early-1990s computer game look; faded warm colour, soft pixels; damper and darker by the day; no sprites |
 | 08 Shoulder | Frames from a handheld 1994 camcorder, colour, soft focus; the Entity's pictures: harsh direct flash, grain, colour almost gone, black beyond the light; no sprites |
