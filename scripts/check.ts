@@ -135,6 +135,12 @@ function checkStructure(game: Game) {
   } else if (steps.some((s) => 'qte' in s || 'search' in s)) fail(where, 'a qte or search step needs a stalker');
   if (!keyItems(game).length && !game.oneEnding) fail(where, 'no key items');
   if (!game.puzzles.length) fail(where, 'no puzzles');
+  if (game.difficulty === 'story') {
+    // The user's rule, broken more than once: narration runs on like somebody telling it, never a stack of clipped lines (systems/prompts/story-text.md).
+    const told = [...new Set(steps.flatMap((s) => ('say' in s && !s.who ? [s.say] : [])))].map((id) => game.text[id]?.th ?? '');
+    const clipped = told.filter((line) => line.length < 70).length;
+    if (clipped > told.length * 0.15) fail(where, `the narration is clipped: ${clipped} of ${told.length} lines are under 70 Thai letters (at most 15%)`);
+  }
 
   for (const item of game.items) [item.name, item.desc].flat().forEach((id) => used.add(id));
   for (const puzzle of game.puzzles) {
