@@ -1,6 +1,6 @@
 # Picture look of each tape
 
-The player adds no video-recording look of its own (no scan lines, grain, vignette or PLAY/REC overlay): the look is inside the pictures.
+The player adds no video-recording look of its own (no scan lines, grain, vignette or PLAY/REC overlay): the look is inside the pictures. A VHS / CRT layer was built and shown on tape 09, and the user turned it down (2026-12-21): do not offer it again.
 
 | Tape | Look, as prompt words |
 |---|---|
