@@ -2,7 +2,6 @@
 
 - [ ] Tape 09 "Water": user play-through and feedback on story, pictures, the mini-games (dial, holding breath, care)
 - [ ] Tape 09: user to listen to the 18 radio lines (Gemini wrote down what it hears and all match the script; nobody has listened) and the two house loops
-- [ ] Tape 09: water sound of days 5 to 7 (drips, pipes) could replace `a-still` when the video limit resets; cues (knock, door, static) are still the engine synth
 - [ ] Tape 09: play on a real phone (sizes only checked in an emulated one)
 
 - [ ] Tape 07: user to look at the nine redone Entity pictures (watchers, Samuel, Hoppy at the end) in play

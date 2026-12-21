@@ -17,6 +17,7 @@ Web anthology of short analog-horror games (visual novel + point and click). One
 - Game rules (loop, puzzles, clock, endings, game over): `systems/game-rules.md`.
 - Story text: `systems/prompts/story-text.md`.
 - Pictures and sound are made with GeminiBridge, never with code. Prompts: `systems/prompts/` (rules, each tape's look, Entities, each tape's own prompts).
+- Small sound effects (a knock, a door, static, a water drip) may be synthesized; voices, room sound and music still come from Gemini.
 - Spoken voice, in any language, is made with Gemini too (its video tool, sound only), never with Windows voices: `systems/prompts/voice.md`. One test line first.
 - A screenshot from the user is an example, not the whole job: fix every other place with the same problem.
 - Two languages: Thai first, English row in the same table; English is the default. Logic never reads text off the screen.

@@ -21,8 +21,8 @@ const spot = (id: string, at: Hotspot['at'], rules: Rule[], show?: Cond): Hotspo
 const day = (n: number): Cond => `night:${n}`;
 const all = (...c: Cond[]): Cond => ({ all: c });
 const no = (c: Cond): Cond => ({ not: c });
-/** No music: every room loops the sound of the place itself. From day 5 the birds are gone and only the river is left. */
-const AIR: Pick = [{ if: { any: [day(5), day(6), day(7)] }, file: 'a-still.ogg' }, { file: 'a-home.ogg' }];
+/** No music: every room loops the sound of the place itself. From day 5 the birds are gone and water drips and moves in the pipes. */
+const AIR: Pick = [{ if: { any: [day(5), day(6), day(7)] }, file: 'a-wet.ogg' }, { file: 'a-home.ogg' }];
 const go = (to: string): Rule[] => [{ do: [{ go: to }] }];
 
 /** Drinking from the tap after the town said not to. */
