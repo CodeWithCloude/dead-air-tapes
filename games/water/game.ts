@@ -348,7 +348,7 @@ const game: Game = {
       exits: [],
       hotspots: [
         spot('queue', [13, 49, 27, 18], [{ do: [cg('cg-queue'), ...say('pt.queue.1', 'pt.queue.2'), bare] }]),
-        spot('desk', [52, 58, 26, 14], [
+        spot('counter', [52, 58, 26, 14], [
           { if: 'solved:card', do: say('pt.desk.done') },
           { if: no('item:card'), do: say('pt.desk.need') },
           { do: [...say('pt.desk.1'), { puzzle: 'card' }] },

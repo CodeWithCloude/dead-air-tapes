@@ -37,6 +37,7 @@ games/<id>/
 - Bump `rev` when ids change after release.
 
 ## 4. Art and sound (GeminiBridge)
+- Run pictures and sound with the `gemini-media` skill.
 - Prompt rules, each tape's look, Entities and each tape's own prompts: `systems/prompts/`. Save a new tape's prompts there as `tape-<no>.md`.
 - The bridge was fixed on 2026-12-20 for the changed Gemini page (attach through the page's file input, clear the box and old attachments, bring the tab to the front before sending: a hidden Gemini tab takes no send at all, which was the cause of every "typed but not sent"): `gemini_send` with `attachments` works again. Run one picture job at a time.
 - Scene pictures 4:3 (1600x1200), cover 3:4 (900x1200), with no characters in them. The player adds no video effects.
@@ -49,5 +50,13 @@ games/<id>/
 - Voice: `systems/prompts/voice.md`.
 - Sound: ask Gemini to "create music" as a "sound pack" (about 1 minute each): one music loop, one ambience, one pack per kind of cue (voice, interface clicks). One track can serve many rooms, slowed and dulled by script. Save the track from the page's `<video>` source through the signed-in page (CDP port 9333; `download-track.mjs` does this by itself when the download button gives no file), cut with `ffmpeg` to `.ogg`, and list the files in `audio` with a volume each.
 
-## 5. Finish
+## 5. The bar (tape 09)
+- **Script**: told like somebody telling it, with small everyday details of the people in it; the truth comes from things found. Text and picture never disagree.
+- **Pictures**: one look, agreed on a test; a creature design agreed on its own test; every room drawn once and edited for later days, so the spots still fit.
+- **Sound**: changes as the story does (tape 09: the birds stop on day 5; the voice on the radio loses its static on day 7).
+- **Mini-games**: serve the scene, forgive the first mistake, say what went wrong, fit a phone without scrolling.
+- **Every way to lose** has its own scene, picture and text.
+- **Played**: start to ending, every mini-game wrong and right, every game over, Thai and English, phone size (`play-tape`).
+
+## 6. Finish
 `npm run check`, play every ending once in both languages, add the tape to the table in `systems/INDEX.md`.

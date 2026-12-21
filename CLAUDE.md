@@ -5,13 +5,18 @@ Web anthology of short analog-horror games (visual novel + point and click). One
 ## Start here
 - Read `systems/INDEX.md` first, then only the file it points to.
 - Stack: Vite + TypeScript, no framework. `npm run dev` (port 5183), `npm run build`, `npm run check`.
-- Skills in `.claude/skills/`: use `visual-novel` for script, routes, saves and reader tools; `game-ui-ux` for HUD and menus.
+- Skills in `.claude/skills/`: `visual-novel` for script, routes, saves and reader tools; `game-ui-ux` for HUD and menus; `gemini-media` to make pictures, voice and room sound; `play-tape` to play a tape through before calling it finished.
 
 ## Rules for every tape
 - One folder per game: `games/<id>/` with `CLAUDE.md`, `game.ts`, `text.ts`, `assets/`. The engine (`src/engine/`) is shared; never copy it into a game.
 - **Ask before building a new tape** (`systems/new-game.md`): answers into `games/<id>/CLAUDE.md` first, then `game.ts`. No sample, demo or drafted story. Always ask where the story takes place.
 - The plan of a tape lives in `games/<id>/CLAUDE.md`, kept short. No StoryFlow. Do not invent plot the plan already decides.
 - Questions to the user go out as a poll with options to pick (AskUserQuestion), never as a list of text to answer by typing.
+- Tape 09 is the quality bar (user, 2026-12-21). New tapes match it in script, pictures, sound and testing; what that means: `systems/new-game.md`, "The bar".
+- Read `systems/prompts/story-text.md` before writing a line and again after.
+- Look at every picture before it goes in. Sound cannot be heard by Claude: say so and send the user a sample.
+- Never say something works when only a script checked it: say what was played and what was not.
+- Commit and push only when the user says so; a push goes live, so check the site after it. A missing asset stops the whole shelf: no push without `npm run check`.
 - Proposals never go against what the user chose; when a word could mean two things, ask.
 - New design: say the interpretation first, make one test picture, wait for the user's yes, then make the set.
 - Game rules (loop, puzzles, clock, endings, game over): `systems/game-rules.md`.

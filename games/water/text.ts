@@ -53,6 +53,7 @@ export const text: TextTable = {
   'hs.futon': { th: 'นอนข้างลูก', en: 'Lie down beside her' },
   'hs.box': { th: 'กล่องยา', en: 'Medicine box' },
   'hs.desk': { th: 'โต๊ะเขียนหนังสือ', en: 'Her desk' },
+  'hs.counter': { th: 'โต๊ะเจ้าหน้าที่', en: 'The official\'s table' },
   'hs.mirror': { th: 'กระจก', en: 'The mirror' },
   'hs.tub': { th: 'อ่างอาบน้ำ', en: 'The bathtub' },
   'hs.mail': { th: 'ตู้จดหมาย', en: 'The mail slot' },

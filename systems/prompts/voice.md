@@ -1,6 +1,6 @@
 # Spoken voice from Gemini
 
-Gemini has no speech tool, but its video tool speaks, Japanese included (first line approved by the user, 2026-12-21, tape 09's radio). Make a video, keep only its sound.
+Gemini has no speech tool, but its video tool speaks, Japanese included (first line approved by the user, 2026-12-21, tape 09's radio). Make a video, keep only its sound. The `gemini-media` skill runs all of this.
 
 1. New chat, then `node pick-tool.mjs "สร้างวิดีโอ"` in GeminiBridge (`tools/gemini-mcp/`): the video tool must be picked again in every chat.
 2. `send` one prompt with no attachment. A clip is 10 seconds: one long line, or two short ones with "a full two seconds of silence" between them so they can be cut apart.
