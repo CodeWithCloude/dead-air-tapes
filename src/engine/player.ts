@@ -51,11 +51,11 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
   let puzzleStop: (() => void) | null = null;
 
   // ---- frame -------------------------------------------------------------
-  const art = h('img', { class: 'art', alt: '', draggable: 'false' });
+  const art = h('img', { decoding: 'sync', class: 'art', alt: '', draggable: 'false' });
   const hotspots = h('div', { class: 'hotspots' });
   const dark = h('div', { class: 'dark' });
-  const cg = h('img', { class: 'cg', alt: '', draggable: 'false', hidden: true });
-  const sprite = h('img', { class: 'sprite', alt: '', draggable: 'false', hidden: true });
+  const cg = h('img', { decoding: 'sync', class: 'cg', alt: '', draggable: 'false', hidden: true });
+  const sprite = h('img', { decoding: 'sync', class: 'sprite', alt: '', draggable: 'false', hidden: true });
   const osdState = h('span', { class: 'osd osd-tl' });
   const osdClock = h('span', { class: 'osd osd-tr', role: 'timer', 'aria-live': 'off' });
   const osdPlace = h('span', { class: 'osd osd-bl' });
@@ -135,6 +135,13 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     drawClock();
   }
 
+  /** Changes a picture. Until the new one has loaded nothing is shown: a browser would keep the old one up, under the new scene's spots. */
+  function swapPicture(img: HTMLImageElement, src: string) {
+    img.src = src;
+    img.classList.toggle('art-wait', !img.complete);
+    img.onload = img.onerror = () => img.classList.remove('art-wait');
+  }
+
   function drawScene() {
     const sc = scene();
     cg.hidden = !state.cg;
@@ -147,7 +154,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       if (state.cg) {
         const stills = strip.split('|').map((file) => asset(game, file));
         let at = 0;
-        cg.src = stills[0];
+        swapPicture(cg, stills[0]);
         if (stills.length > 1) frameTimer = window.setInterval(() => {
           at = state.cgLoop ? (at + 1) % stills.length : at + 1;
           cg.src = stills[at];
@@ -157,7 +164,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     }
     const src = asset(game, sceneArt(sc, state));
     if (art.getAttribute('src') !== src) {
-      art.src = src;
+      swapPicture(art, src);
       if (game.cuts) {
         // A cut to another room comes up out of black.
         art.classList.remove('art-in');
@@ -172,7 +179,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     const buttons = visibleHotspots(game, state).map((spot) => {
       const [x, y, w, hgt] = spot.at;
       const name = gt(game, spot.name);
-      const picture = spot.art ? h('img', { class: 'hotspot-art', alt: '', draggable: 'false', src: asset(game, byNight(spot.art, state)) }) : null;
+      const picture = spot.art ? h('img', { decoding: 'sync', class: 'hotspot-art', alt: '', draggable: 'false', src: asset(game, byNight(spot.art, state)) }) : null;
       return h(
         'button',
         {
@@ -281,20 +288,44 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
 
   /** Fetches the pictures of the script ahead, choices and puzzles included, so none of them comes up late. */
   const fetched = new Map<string, HTMLImageElement>();
-  function fetchAhead(steps: Step[]) {
+  function fetchPicture(file: string) {
+    if (fetched.has(file)) return;
+    const image = new Image();
+    image.src = asset(game, file);
+    fetched.set(file, image);
+  }
+  /** A scene and whatever stands in it. */
+  function fetchScene(id: string, s: State) {
+    const next = game.scenes.find((x) => x.id === id)!;
+    fetchPicture(sceneArt(next, s));
+    next.hotspots.forEach((spot) => spot.art && fetchPicture(byNight(spot.art, s)));
+  }
+  const fetchStalker = (s: State) => Object.values(stalker()?.kinds ?? {}).forEach((kind) => fetchPicture(byNight(kind.art, s)));
+  function fetchAhead(steps: Step[], s: State = state) {
     for (const step of steps) {
-      if ('choice' in step) step.choice.forEach((o) => fetchAhead(o.then));
-      if ('choice' in step && step.late) fetchAhead(step.late);
-      if ('when' in step) [step.then, step.else ?? []].forEach(fetchAhead);
+      // The hidden count picks the picture of the scene walked into, so it is followed along the way.
+      if ('level' in step) s = { ...s, level: Math.max(0, (s.level ?? 0) + step.level) };
+      if ('go' in step) fetchScene(step.go, s);
+      if ('say' in step && step.who && game.cast?.[step.who]) fetchPicture(byNight(game.cast[step.who], s));
+      if ('qte' in step) fetchStalker(s);
+      if ('sleep' in step && game.nights && s.night < game.nights.count) {
+        const morning = { ...s, night: s.night + 1, scene: game.start };
+        fetchScene(game.start, morning);
+        fetchAhead(game.nights.wake[morning.night - 2] ?? [], morning);
+      }
+      if ('end' in step) {
+        const cards = step.end === true ? (['good', 'normal', 'bad'] as const).map((kind) => endingOf(game, s, kind).card?.art) : [step.over ? game.overs?.[step.over]?.art : game.endings.gameover.art];
+        cards.forEach((file) => file && fetchPicture(file));
+      }
+      if ('choice' in step) step.choice.forEach((o) => fetchAhead(o.then, s));
+      if ('choice' in step && step.late) fetchAhead(step.late, s);
+      if ('when' in step) [step.then, step.else ?? []].forEach((part) => fetchAhead(part, s));
       const puzzle = 'puzzle' in step ? game.puzzles.find((p) => p.id === step.puzzle) : undefined;
       // What a puzzle leads to as well, so the picture after it is not late.
-      if (puzzle) [puzzle.solved, 'fail' in puzzle ? puzzle.fail : []].forEach(fetchAhead);
+      if (puzzle) [puzzle.solved, 'fail' in puzzle ? puzzle.fail : []].forEach((part) => fetchAhead(part, s));
       const file = 'cg' in step ? step.cg : puzzle && 'art' in puzzle && typeof puzzle.art === 'string' ? puzzle.art : null;
       for (const one of [file, ...('cg' in step ? (step.frames ?? []) : []), ...(puzzle?.kind === 'walk' ? puzzle.art : [])]) {
-        if (!one || fetched.has(one)) continue;
-        const image = new Image();
-        image.src = asset(game, one);
-        fetched.set(one, image);
+        if (one) fetchPicture(one);
       }
     }
   }
@@ -393,6 +424,10 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     setMode('explore');
     drawScene();
     drawTray();
+    // Every way out of here, so the next scene is ready before it is chosen.
+    scene().exits.forEach((exit) => fetchScene(exit.to, state));
+    visibleHotspots(game, state).forEach((spot) => fetchAhead(pickRule(spot, state)));
+    if (stalkChance(game, state) > 0) fetchStalker(state);
     if (rollDue && sign === null && Math.random() < stalkChance(game, state)) {
       sign = (game.stalker!.warn) * pace();
       play('sign');
@@ -519,7 +554,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     const pose = !drawn && step.who && game.cast?.[step.who];
     if (pose) {
       const src = asset(game, byNight(pose, state));
-      if (sprite.getAttribute('src') !== src) sprite.src = src;
+      if (sprite.getAttribute('src') !== src) swapPicture(sprite, src);
       sprite.hidden = false;
     }
     sprite.classList.toggle('aside', !pose);
@@ -618,7 +653,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     pad.append(key('⌫', () => press('back'), 'key-wide'), key('0', () => press('0')), key('OK', () => press('enter'), 'key-wide'));
     (pad.children[9] as HTMLElement).setAttribute('aria-label', t('puzzle.clear'));
     (pad.children[11] as HTMLElement).setAttribute('aria-label', t('puzzle.enter'));
-    const picture = puzzle.kind === 'code' && puzzle.art ? h('img', { class: 'puzzle-art', alt: '', draggable: 'false', src: asset(game, puzzle.art) }) : null;
+    const picture = puzzle.kind === 'code' && puzzle.art ? h('img', { decoding: 'sync', class: 'puzzle-art', alt: '', draggable: 'false', src: asset(game, puzzle.art) }) : null;
     puzzleBox.classList.toggle('puzzle-pictured', !!picture);
     puzzleBox.replaceChildren(...head, ...(picture ? [picture] : []), cells, pad, message, leave);
     drawCode();
@@ -722,7 +757,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     let you = 0;
     let warned = false;
     let since = 0;
-    const picture = h('img', { class: 'walk-art', alt: '', draggable: 'false' });
+    const picture = h('img', { decoding: 'sync', class: 'walk-art', alt: '', draggable: 'false' });
     const count = h('p', { class: 'walk-count', 'aria-live': 'polite' });
     const button = h('button', { class: 'qte-btn', type: 'button', onclick: () => step() }, t('walk.btn'));
     const draw = () => {
@@ -864,7 +899,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       wrong(undefined, gave ? 'puzzle.gaveCard' : fixed.size ? 'puzzle.keptCards' : undefined);
     };
     const ok = h('button', { class: 'key key-ok', type: 'button', onclick: check }, t('puzzle.enter'));
-    const picture = puzzle.art ? h('img', { class: 'puzzle-art', alt: '', draggable: 'false', src: asset(game, puzzle.art) }) : null;
+    const picture = puzzle.art ? h('img', { decoding: 'sync', class: 'puzzle-art', alt: '', draggable: 'false', src: asset(game, puzzle.art) }) : null;
     puzzleBox.classList.toggle('puzzle-pictured', !!picture);
     puzzleBox.replaceChildren(...head, ...(picture ? [picture] : []), list, ok, message, leave);
     draw();

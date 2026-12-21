@@ -34,7 +34,7 @@
 - `clock` can be left out: no time on screen, nothing runs, and the back of the box says so. Such a game has no deadlines. It may still have `nights` (days): they only end on a `sleep` step, and the last one ends with `{ end: true }`.
 - `{ unset: flag }` takes a flag away again (tape 05 uses one `rough` flag for whichever repair is today's).
 - `{ end: 'gameover' }` is a wrong move that ends the tape on the spot. `{ mark: true }` before it remembers the moment, and the game over card then offers to play on from there.
-- Event and puzzle pictures of the script ahead (inside choices too) are fetched early, so none comes up late.
+- Event and puzzle pictures of the script ahead (inside choices too) are fetched early, so none comes up late. So are the scenes every hotspot and exit here leads to (with what stands in them), speakers' sprites, the next morning, the stalker's pictures and the ending cards; a picture still loading shows black, never the one before it (`swapPicture`).
 - A choice option can carry `if`; it is offered only while that holds. Every choice needs one option without it.
 - `{ level: n }` moves the one hidden count of a tape (never below 0); `level:<n>` in a condition means "at least n". Nothing on screen shows it: the tape tells it through pictures and lines.
 - `{ when, then, else }` runs one script or the other, judged when it comes up.

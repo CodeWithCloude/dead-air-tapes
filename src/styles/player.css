@@ -104,6 +104,12 @@ body[data-page='play'] {
   object-fit: cover;
 }
 
+/* Still loading: black, never the picture before it. */
+.art-wait {
+  visibility: hidden;
+  animation: none !important; /* the fade in starts once it is there */
+}
+
 .dark {
   pointer-events: none;
 }
