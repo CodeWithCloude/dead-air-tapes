@@ -7,10 +7,10 @@ import type { TextTable } from '../../src/engine/types';
 
 export const text: TextTable = {
   title: { en: 'My Room', th: 'ห้องของฉัน' },
-  tagline: { en: 'Three nights of waking at two, in a house that is too quiet.', th: 'สามคืนที่ตื่นขึ้นมาตอนตีสอง ในบ้านที่เงียบเกินไป' },
+  tagline: { th: 'ตีสองแล้ว และยังนอนไม่หลับ', en: 'Two in the morning, and still awake.' },
   synopsis: {
-    en: 'Japan, 1996. You live with a little girl in a house that is quieter than it should be, and you have not slept through a night in two years. Three nights running you wake at two and wander the rooms until the medicine takes hold, and in a house you thought you knew in every corner there turn out to be things you do not remember ever having seen.',
-    th: 'ญี่ปุ่น ปี 1996 คุณอยู่กับเด็กหญิงคนหนึ่งในบ้านที่เงียบจนผิดปกติ และไม่ได้หลับสนิทมาสองปีแล้ว สามคืนติดกันที่คุณตื่นขึ้นมาตอนตีสองแล้วเดินวนไปตามห้องจนกว่ายาจะออกฤทธิ์ และในบ้านที่คุณคิดว่ารู้จักดีทุกซอกทุกมุม ก็กลับมีของบางอย่างที่คุณจำไม่ได้ว่าเคยเห็น',
+    th: 'ญี่ปุ่น ปี 1996 ในบ้านเดี่ยวย่านชานเมือง คุณดูแลเด็กหญิงคนหนึ่งอยู่ และเป็นคนนอนหลับยากมานานแล้ว คืนไหนตื่นขึ้นมาตอนตีสอง คุณก็จะลุกไปเดินตามห้องต่างๆ จนกว่ายาจะออกฤทธิ์',
+    en: 'Japan, 1996, a house in the suburbs. You look after a little girl there, and you have been a poor sleeper for a long time. On the nights you wake at two, you get up and walk through the rooms until the medicine takes hold.',
   },
   notes: {
     en: 'A child in danger, grief, mental illness, medication. Some disturbing images. No blood.',

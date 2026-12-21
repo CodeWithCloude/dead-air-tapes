@@ -6,14 +6,14 @@ import type { TextTable } from '../../src/engine/types';
 
 export const text: TextTable = {
   title: { en: 'The Lift', th: 'ลิฟต์' },
-  tagline: { en: 'Twenty-seven floors, and it goes on down past the first one.', th: 'ตึกมียี่สิบเจ็ดชั้น แต่ลิฟต์ยังลงต่อไปได้อีก' },
+  tagline: { th: 'ตึกยี่สิบเจ็ดชั้น มีลิฟต์ใช้ได้ตัวเดียว', en: 'Twenty-seven floors and one working elevator.' },
   synopsis: {
-    en: 'An apartment tower in America, some time in the eighties. You moved in three days ago and your things are still in their boxes. Late at night you get hungry and take the elevator down to the snack machine in the lobby. It goes down well enough. It is on the way back up that it does not stop at your floor, and when the doors do open, the corridor outside leads to your own apartment, and something has been moving your boxes.',
-    th: 'หอสูงแห่งหนึ่งในอเมริกา ช่วงยุคแปดสิบ คุณเพิ่งย้ายเข้ามาได้สามวันและของยังอยู่ในลังแทบทั้งหมด คืนหนึ่งคุณหิวขึ้นมาตอนดึกเลยลงลิฟต์ไปที่ตู้ขายขนมชั้นล่าง ขาลงไม่มีอะไร แต่ขากลับลิฟต์ไม่ยอมจอดที่ชั้นของคุณ และพอประตูเปิดออกในที่สุด ทางเดินข้างนอกก็พาไปถึงห้องของคุณเอง ที่มีใครบางคนมาขยับลังของคุณไปแล้ว',
+    th: 'หอสูงแห่งหนึ่งในอเมริกา ช่วงยุคแปดสิบ คุณเพิ่งย้ายเข้าห้อง 1904 มาได้สามวัน และของยังอยู่ในลังแทบทั้งหมด คืนนี้คุณหิวขึ้นมาตอนดึก ในห้องไม่มีอะไรกินเลย แต่ชั้นล่างมีตู้ขายขนมอยู่ตู้หนึ่ง',
+    en: 'An apartment tower in America, some time in the eighties. You moved into 1904 three days ago and nearly everything you own is still in boxes. Tonight you get hungry late, and there is nothing in the apartment to eat, but there is a snack machine down in the lobby.',
   },
   notes: {
-    en: 'Small closed spaces, darkness, missing people, talk of a death, a distorted face. No blood and no jump scares.',
-    th: 'ที่แคบและความมืด คนหาย มีการพูดถึงคนตาย ใบหน้าที่ผิดรูป ไม่มีเลือดและไม่มีฉากโผล่มาให้ตกใจ',
+    th: 'ที่แคบและความมืด ความตาย ใบหน้าที่ผิดรูป ไม่มีเลือดและไม่มีฉากโผล่มาให้ตกใจ',
+    en: 'Small closed spaces, darkness, death, a distorted face. No blood and no jump scares.',
   },
 
   'who.it': { en: 'It', th: 'มัน' },

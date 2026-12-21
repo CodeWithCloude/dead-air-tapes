@@ -7,14 +7,14 @@ import type { TextTable } from '../../src/engine/types';
 
 export const text: TextTable = {
   title: { en: 'At the Tone', th: 'เมื่อสิ้นเสียงสัญญาณ' },
-  tagline: { en: 'The night one o\'clock comes twice, and the time lady stays on the line.', th: 'คืนที่ตีหนึ่งมีสองรอบ กับผู้หญิงบอกเวลาที่ไม่ยอมวางสาย' },
+  tagline: { th: 'กะดึกที่ชุมสายโทรศัพท์ คืนที่ต้องหมุนนาฬิกากลับ', en: 'The night shift at the telephone exchange, on the night the clocks go back.' },
   synopsis: {
-    en: 'A small American town, October 1986. You work nights at the telephone exchange, and tonight the whole country puts its clocks back for the winter. At two they go back to one, so the hour after one will happen twice. There is not much to the job. You walk the rooms, pick up when somebody rings, and sit over coffee with the man you have worked beside for six years. But people have been writing in since January to say that the woman who tells the time has started making conversation, and that she gets better at it every month.',
-    th: 'เมืองเล็กๆ ในอเมริกา เดือนตุลาคม ปี 1986 คุณเป็นช่างกะดึกอยู่ที่ชุมสายโทรศัพท์ และคืนนี้เป็นคืนที่ทั้งประเทศปรับเวลาเข้าหน้าหนาว พอถึงตีสองต้องหมุนนาฬิกากลับไปเป็นตีหนึ่งใหม่ ชั่วโมงตีหนึ่งเลยมีอยู่สองรอบ งานไม่ได้มีอะไรมาก แค่เดินดูห้องให้ครบ รับโทรศัพท์ถ้ามีคนโทรมา แล้วก็นั่งกินกาแฟกับพี่ที่ทำงานด้วยกันมาหกปี แต่ตั้งแต่ต้นปีมีคนเขียนมาร้องเรียนเรื่อยๆ ว่าผู้หญิงในสายบอกเวลาเริ่มชวนคุย แล้วก็คุยเก่งขึ้นทุกเดือน',
+    th: 'เมืองเล็กๆ ในอเมริกา เดือนตุลาคม ปี 1986 คุณเป็นช่างกะดึกอยู่ที่ชุมสายโทรศัพท์ และคืนนี้ทั้งประเทศปรับเวลาเข้าหน้าหนาว พอถึงตีสองต้องหมุนนาฬิกากลับไปเป็นตีหนึ่งใหม่ งานไม่ได้มีอะไรมาก แค่เดินดูห้องให้ครบ รับโทรศัพท์ถ้ามีคนโทรมา แล้วก็นั่งกินกาแฟกับพี่ที่ทำงานด้วยกันมาหกปี',
+    en: 'A small American town, October 1986. You work nights at the telephone exchange, and tonight the whole country puts its clocks back for the winter. At two they go back to one. There is not much to the job. You walk the rooms, pick up when somebody rings, and sit over coffee with the man you have worked beside for six years.',
   },
   notes: {
-    en: 'Loss of a spouse, loneliness, unsettling voices on the line. No blood and no jump scares.',
-    th: 'การสูญเสียคู่ชีวิต ความโดดเดี่ยว เสียงในสายที่ชวนขนลุก ไม่มีเลือดและไม่มีฉากตกใจ',
+    th: 'ความสูญเสีย ความโดดเดี่ยว เสียงที่ชวนขนลุก ไม่มีเลือดและไม่มีฉากตกใจ',
+    en: 'Grief, loneliness, unsettling voices. No blood and no jump scares.',
   },
 
   'hour.1': { en: 'One o\'clock', th: 'ตีหนึ่ง' },

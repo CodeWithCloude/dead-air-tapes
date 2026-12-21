@@ -3,12 +3,15 @@ import type { TextTable } from '../../src/engine/types';
 
 export const text: TextTable = {
   title: { th: 'ไหล่ทาง', en: 'Shoulder' },
-  tagline: { th: 'เขาบอกว่าเดี๋ยววนกลับมารับ', en: 'He said he would come back around.' },
+  tagline: { th: 'ทางหลวงหมายเลข 9 แดดเหลืออีกราวชั่วโมง', en: 'County Route 9, with about an hour of daylight left.' },
   synopsis: {
-    th: 'ตุลาคม 1994 รถของคุณดับอยู่บนไหล่ทางของทางหลวงเคาน์ตี้หมายเลข 9 กลางเขาในเวสต์เวอร์จิเนีย ตอนที่แดดยังเหลืออีกราวชั่วโมง คนขับกระบะที่ผ่านมาบอกว่าของเต็มรถ ขอเอาไปลงก่อนแล้วจะวนกลับมารับ ระหว่างรอก็ไม่มีอะไรให้ทำนอกจากเดินดูรอบๆ',
-    en: 'October 1994. Your car has died on the shoulder of County Route 9, up in the mountains of West Virginia, with about an hour of daylight left. A man in a passing pickup says his truck is full, he will drop the load and come back around for you. Until then there is nothing to do but look around.',
+    th: 'ตุลาคม 1994 รถของคุณดับอยู่บนไหล่ทางของทางหลวงเคาน์ตี้หมายเลข 9 กลางเขาในเวสต์เวอร์จิเนีย ถนนเส้นนี้นานๆ จะมีรถผ่านมาสักคัน ระหว่างรอให้มีคนช่วยก็ไม่มีอะไรให้ทำนอกจากเดินดูรอบๆ',
+    en: 'October 1994. Your car has died on the shoulder of County Route 9, up in the mountains of West Virginia. Not many cars use this road. Until somebody can help there is nothing to do but look around.',
   },
-  notes: { th: 'ร่างกายและใบหน้าผิดรูป ความมืด เสียงดังกะทันหัน คนหาย', en: 'Distorted bodies and faces, darkness, sudden loud sounds, missing people.' },
+  notes: {
+    th: 'ร่างกายและใบหน้าผิดรูป ความมืด เสียงดังกะทันหัน',
+    en: 'Distorted bodies and faces, darkness, sudden loud sounds.',
+  },
   retry: { th: 'ย้อนกลับไปก่อนหน้านั้น', en: 'Back to just before' },
 
   'who.wade': { th: 'เวด', en: 'Wade' },

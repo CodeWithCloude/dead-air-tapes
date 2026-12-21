@@ -34,8 +34,8 @@ export const ui = {
     th: 'นาฬิกาที่มุมจอเดินตลอดเวลาที่สำรวจ เมื่อเวลาหมด คืนนั้นก็จบลง',
   },
   'brief.how2free': {
-    en: 'Nothing is timed. Read what is written on the walls before you move on.',
-    th: 'ไม่มีการจับเวลา แต่อ่านสิ่งที่เขียนไว้บนผนังก่อนไปต่อ',
+    en: 'There is no time limit. Look around for as long as you like.',
+    th: 'ไม่มีการจับเวลา จะเดินดูนานแค่ไหนก็ได้',
   },
   'brief.how3': {
     en: 'How the tape ends depends on the puzzles you solve and the things you find.',

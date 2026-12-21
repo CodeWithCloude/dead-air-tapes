@@ -5,8 +5,8 @@ export const text: TextTable = {
   title: { th: 'น้ำ', en: 'Water' },
   tagline: { th: 'ฟังประกาศ ทำตามกฎ อย่าดื่มน้ำจากก๊อก', en: 'Listen to the broadcasts. Keep to the rules. Do not drink from the tap.' },
   synopsis: {
-    th: 'ฤดูใบไม้ร่วง 1986 ที่มิซึซาวะ เมืองเล็กริมแม่น้ำในชนบทของญี่ปุ่น มีสารเคมีรั่วลงแม่น้ำที่เมืองใช้ทำน้ำประปา เคนจิอยู่บ้านกับยุย ลูกสาววัยเจ็ดขวบที่ตื่นมาพร้อมไข้สูง เขาเชื่อว่าลูกป่วยเพราะดื่มน้ำ ตอนนี้สิ่งเดียวที่เขาทำได้คือฟังประกาศของทางการจากวิทยุ ทำตามกฎทุกข้อ และดูแลลูกให้ผ่านไปทีละวัน ขณะที่เพื่อนบ้านในซอยเริ่มทำตัวไม่เหมือนเดิม',
-    en: 'Autumn 1986, Mizusawa, a small river town in rural Japan. A chemical spill has run into the river the town draws its tap water from. Kenji is at home with Yui, his seven-year-old daughter, who has woken with a high fever, and he believes she got sick from the water. All he can do now is listen to the official broadcasts on the radio, keep every rule, and get her through one day at a time, while the neighbours on his street start to act not quite like themselves.',
+    th: 'ฤดูใบไม้ร่วง 1986 ที่มิซึซาวะ เมืองเล็กริมแม่น้ำในชนบทของญี่ปุ่น มีสารเคมีรั่วลงแม่น้ำที่เมืองใช้ทำน้ำประปา ทางการให้ทุกบ้านงดดื่มน้ำจากก๊อกและคอยฟังประกาศทางวิทยุ เคนจิอยู่บ้านกับยุย ลูกสาววัยเจ็ดขวบที่ตื่นมาพร้อมไข้สูง',
+    en: 'Autumn 1986, Mizusawa, a small river town in rural Japan. A chemical spill has run into the river the town draws its tap water from, and every household has been told to stop drinking it and to listen to the radio. Kenji is at home with Yui, his seven-year-old daughter, who has woken with a high fever.',
   },
   notes: { th: 'เด็กป่วย ร่างกายผิดรูป เสียงดังกะทันหัน', en: 'A sick child, distorted bodies, sudden loud sounds.' },
   retry: { th: 'ย้อนกลับไปก่อนหน้านั้น', en: 'Back to just before' },

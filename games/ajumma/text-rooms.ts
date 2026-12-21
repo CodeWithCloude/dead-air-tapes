@@ -3,14 +3,14 @@ import type { TextTable } from '../../src/engine/types';
 
 export const rooms: TextTable = {
   title: { th: 'ป้า', en: 'Ajumma' },
-  tagline: { th: 'ตีสอง ถุงดำหนึ่งใบ กับป้าห้องตรงข้ามที่เหมือนไม่เคยหลับ', en: 'Two in the morning, one black bag, and the woman across the hall who never seems to sleep.' },
+  tagline: { th: 'ห้อง 302 กับป้าห้องตรงข้าม', en: 'Room 302, and the woman across the hall.' },
   synopsis: {
-    th: 'โซล ปลายปี 1996 เขตห้ามทิ้งขยะด้วยถุงดำมาได้ปีกว่าแล้ว แต่ผมยังมีถุงดำอยู่ห้าใบบนระเบียงหลังห้อง ผมถือลงบันไดได้ทีละใบ เลยต้องแอบเอาขึ้นไปทิ้งบนเนินคืนละใบจนกว่าจะหมด โดยไม่ให้ป้าห้อง 301 รู้ ซึ่งคงจะง่ายกว่านี้มาก ถ้าป้าเป็นคนที่หลับเป็นเวลาเหมือนคนอื่นเขา',
-    en: 'Seoul, late 1996. The district banned black rubbish bags more than a year ago, and I still have five of them on the back balcony. I can carry one down the stairs at a time, so it has to be one a night, up the hill, without the woman in 301 finding out, which would be a good deal simpler if she kept the hours other people keep.',
+    th: 'โซล ปลายปี 1996 เขตห้ามทิ้งขยะด้วยถุงดำมาได้ปีกว่าแล้ว แต่ผมยังมีถุงดำค้างอยู่บนระเบียงหลังห้อง เลยต้องรอให้ดึกแล้วค่อยหิ้วลงบันไดเอาไปทิ้งบนเนิน ส่วนป้าห้อง 301 เป็นคนช่างถาม และรู้เรื่องของทุกคนในตึก',
+    en: 'Seoul, late 1996. The district banned black rubbish bags more than a year ago, and I still have some on the back balcony, so I wait until it is late and carry them down the stairs and up the hill. The woman in 301 likes to ask questions, and she knows everybody\'s business in this building.',
   },
   notes: {
-    th: 'ถูกเฝ้ามองและถูกซักถาม มีภาพคนยืนนิ่งจ้องกล้อง มีตัวเลือกที่จับเวลา มีการพูดถึงความตายและความรุนแรง ไม่มีภาพเลือดหรือศพ',
-    en: 'Being watched and questioned, a figure standing still and staring at the camera, timed choices, talk of a death and of violence. No blood and no body is shown.',
+    th: 'มีตัวเลือกที่จับเวลา ภาพคนที่ชวนขนลุก มีการพูดถึงความตายและความรุนแรง ไม่มีภาพเลือด',
+    en: 'Timed choices, disturbing images of people, talk of death and of violence. No blood is shown.',
   },
   retry: { th: 'เริ่มคืนนี้ใหม่', en: 'This night again' },
   'who.aunt': { th: 'ป้า', en: 'Ajumma' },

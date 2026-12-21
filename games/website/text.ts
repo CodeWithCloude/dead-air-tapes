@@ -5,9 +5,9 @@ import { computer } from './text-computer';
 
 export const text: TextTable = {
   title: { th: 'เว็บไซต์', en: 'Website' },
-  tagline: { th: 'มีคนรู้ว่าคุณวางกล้องไว้ตรงไหน', en: "Somebody knows where you left your camera." },
-  synopsis: { th: 'ตุลาคม 2003 ในย่านชานเมืองของอเมริกา อีธานอายุสิบหก ชอบไล่อ่านเว็บแปลกๆ ตอนที่คนในบ้านเข้านอนกันหมดแล้ว คืนนี้ทั้งบอร์ดพูดถึงกลุ่มที่เรียกตัวเองว่า Open House ซึ่งบอกว่าไปเยี่ยมบ้านคนมาแล้วสองร้อยกว่าหลังโดยไม่เคยเคาะประตู เขาเข้าไปอ่านจนจบ แล้วก็มีคนทักเขามา', en: "October 2003, an American suburb. Ethan is sixteen and likes to read strange websites once everybody else has gone to bed. Tonight the whole board is talking about a group that calls itself Open House and claims to have been in more than two hundred homes without ever knocking. He reads their site to the end, and somebody says hello." },
-  notes: { th: 'ความรู้สึกถูกเฝ้าดู ร่างกายผิดรูป เด็กตกอยู่ในอันตราย เสียงดังกะทันหัน', en: 'Being watched, distorted bodies, a child in danger, sudden loud sounds.' },
+  tagline: { th: 'เน็ตจะใช้ได้ ตราบใดที่ไม่มีใครยกหูโทรศัพท์', en: 'The internet works as long as nobody picks up the phone.' },
+  synopsis: { th: 'ตุลาคม 2003 ในย่านชานเมืองของอเมริกา อีธานอายุสิบหก อยู่กับพ่อแม่และน้องสาว ในห้องมีคอมพิวเตอร์ของตัวเองหนึ่งเครื่อง เขาชอบไล่อ่านเว็บแปลกๆ ตอนที่คนในบ้านเข้านอนกันหมดแล้ว คืนนี้ในบอร์ดที่เขาเล่นประจำมีคนแปะลิงก์ไว้อันหนึ่ง', en: 'October 2003, an American suburb. Ethan is sixteen and lives with his parents and his little sister. He has a computer of his own in his room, and he likes to read strange websites once everybody else has gone to bed. Tonight somebody has posted a link on the board he always visits.' },
+  notes: { th: 'เด็กตกอยู่ในอันตราย ภาพร่างกายที่น่ากลัว เสียงดังกะทันหัน', en: 'A child in danger, disturbing images of bodies, sudden loud sounds.' },
   retry: { th: 'ย้อนกลับไปก่อนหน้านั้น', en: 'Back to just before' },
 
   'who.mom': { th: 'แม่', en: 'Mom' },

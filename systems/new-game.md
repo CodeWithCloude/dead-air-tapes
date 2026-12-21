@@ -15,7 +15,7 @@ Ask the user these before writing anything, and save the answers in `games/<id>/
 10. **Difficulty** label (`story` from tape 09 on; easy or normal before), and whether there are routes, a stalker, quick-time events or timed choices (see "Routes" and "The stalker" in `systems/engine.md`).
 11. **Content notes** to show before play.
 
-The box text (`tagline`, `synopsis`, `notes`) is what a player reads before playing: it sets up the premise and stops there. No twist, no later day, nothing an ending decides, and content notes name kinds of content (a child in danger, death), never who or how (user, 2026-12-19).
+The box text (`tagline`, `synopsis`, `notes`) is what a player reads before playing: it sets up the premise and stops there. No twist, no later day, nothing an ending decides, and content notes name kinds of content (a child in danger, death), never who or how (user, 2026-12-19). Say who, where, and what they are doing when the tape starts; the first strange thing belongs to the tape, not the box, and so does a line that sounds clever only because of the ending (user, 2026-12-22, all tapes).
 
 ## 2. Write the plan
 Plan with the `horror-director` skill, and give its verdict with the plan. No StoryFlow (user, 2026-12-20). Write the story plan under the answers in `games/<id>/CLAUDE.md`: scenes, story beats, items, puzzles, endings, short. Check every line against the answers before building.

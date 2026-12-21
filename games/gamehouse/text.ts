@@ -6,14 +6,14 @@ import type { TextTable } from '../../src/engine/types';
 
 export const text: TextTable = {
   title: { en: 'GameHouse', th: 'GameHouse' },
-  tagline: { en: 'The save on the card already has your name on it.', th: 'ในการ์ดมีเซฟชื่อคุณอยู่ก่อนแล้ว' },
+  tagline: { th: 'แผ่นเกมมือสอง ไม่มีปก ราคาสองดอลลาร์', en: 'A second-hand game disc, no cover, two dollars.' },
   synopsis: {
-    en: 'America, the end of the nineties. For two dollars you buy a game disc with no cover at a yard sale, because you have a feeling that you played it as a child. There is one save on the memory card, and it has your old nickname on it. Inside the game there is a house, and in the house there is an angel in white who teaches you how to play. She will explain anything you ask, except how to leave.',
-    th: 'อเมริกา ปลายยุคเก้าสิบ คุณซื้อแผ่นเกมไม่มีปกมาสองดอลลาร์จากบ้านที่เปิดโรงรถขายของเก่า เพราะรู้สึกเหมือนเคยเล่นมันตอนเด็ก ในเมมโมรี่การ์ดมีเซฟอยู่ช่องเดียว และบนนั้นเป็นชื่อเล่นตอนเด็กของคุณ ในเกมมีบ้านอยู่หลังหนึ่ง ในบ้านมีนางฟ้าชุดขาวคอยสอนเล่น เธอตอบได้ทุกเรื่อง ยกเว้นเรื่องที่ว่าจะออกไปได้ยังไง',
+    th: 'อเมริกา ปลายยุคเก้าสิบ คุณซื้อแผ่นเกมมาแผ่นหนึ่งจากบ้านที่เปิดโรงรถขายของเก่า มันไม่มีปก มีแค่คำว่า GameHouse เขียนด้วยปากกาลูกลื่น กับเมมโมรี่การ์ดที่ใครสักคนแปะเทปติดมาให้ คืนนี้คุณปิดไฟในห้อง แล้วลองเปิดเล่นดู',
+    en: 'America, the end of the nineties. You buy a game disc at a yard sale. It has no cover, only the word GameHouse in ballpoint, and somebody has taped a memory card to it. Tonight you turn off the light in your room and put it on.',
   },
   notes: {
-    en: 'A child in danger, distorted faces, the feeling that the world is not real. No blood and no jump scares.',
-    th: 'เด็กตกอยู่ในอันตราย ใบหน้าผิดรูป ความรู้สึกว่าโลกไม่จริง ไม่มีเลือดและไม่มีฉากโผล่มาให้ตกใจ',
+    th: 'เด็กตกอยู่ในอันตราย ใบหน้าผิดรูป ไม่มีเลือดและไม่มีฉากโผล่มาให้ตกใจ',
+    en: 'A child in danger, distorted faces. No blood and no jump scares.',
   },
   retry: { en: 'Before she asked', th: 'กลับไปก่อนที่เธอจะถาม' },
 
