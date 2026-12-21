@@ -18,7 +18,7 @@ Ask the user these before writing anything, and save the answers in `games/<id>/
 The box text (`tagline`, `synopsis`, `notes`) is what a player reads before playing: it sets up the premise and stops there. No twist, no later day, nothing an ending decides, and content notes name kinds of content (a child in danger, death), never who or how (user, 2026-12-19).
 
 ## 2. Write the plan
-No StoryFlow (user, 2026-12-20). Write the story plan under the answers in `games/<id>/CLAUDE.md`: scenes, story beats, items, puzzles, endings, short. Check every line against the answers before building.
+Plan with the `horror-director` skill, and give its verdict with the plan. No StoryFlow (user, 2026-12-20). Write the story plan under the answers in `games/<id>/CLAUDE.md`: scenes, story beats, items, puzzles, endings, short. Check every line against the answers before building.
 
 ## 3. Build the folder
 ```

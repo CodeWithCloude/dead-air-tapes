@@ -5,7 +5,7 @@ Web anthology of short analog-horror games (visual novel + point and click). One
 ## Start here
 - Read `systems/INDEX.md` first, then only the file it points to.
 - Stack: Vite + TypeScript, no framework. `npm run dev` (port 5183), `npm run build`, `npm run check`.
-- Skills in `.claude/skills/`: `visual-novel` for script, routes, saves and reader tools; `game-ui-ux` for HUD and menus; `gemini-media` to make pictures, voice and room sound; `play-tape` to play a tape through before calling it finished.
+- Skills in `.claude/skills/`: `horror-director` to plan a tape and judge ideas; `visual-novel` for script, routes, saves and reader tools; `game-ui-ux` for HUD and menus; `gemini-media` to make pictures, voice and room sound; `play-tape` to play a tape through before calling it finished.
 
 ## Rules for every tape
 - One folder per game: `games/<id>/` with `CLAUDE.md`, `game.ts`, `text.ts`, `assets/`. The engine (`src/engine/`) is shared; never copy it into a game.
