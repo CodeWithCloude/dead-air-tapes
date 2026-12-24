@@ -151,6 +151,14 @@ export type Puzzle = PuzzleBase &
      */
     | { kind: 'hold'; ms: number; art: string[]; sound: Sfx; fail: Step[] }
     /**
+     * Hold a look for exactly as long as told (tape 11): each round shows `art` first at rest, then held, with its `line`; the
+     * button is kept down for `ms` and let go. The seconds are counted on screen unless the round is `blind`. `good` is said after
+     * a right one, `again` after a miss. With `fail` the third miss loses; without it a miss only makes the next try easier.
+     * A round with `after` is led by somebody else: that many ms in, the picture turns to the second by itself for `ms`, and the
+     * button is to go down and up with it. A round with `open` has no right length: it ends at `ms`, or whenever the player lets go.
+     */
+    | { kind: 'pose'; button: string; rounds: { line: string; ms: number; blind?: true; after?: number; open?: true; art: [string, string] }[]; good: string; again: string; fail?: Step[] }
+    /**
      * Look after somebody in time (tape 09): each round shows what is wrong (`need`) and the options (the first is right,
      * shown shuffled), with `within` seconds to pick. A wrong pick or running out is a miss; the third runs `fail`.
      */

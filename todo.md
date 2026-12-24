@@ -1,5 +1,6 @@
 # To do
 
+- [ ] Tape 11 "A Normal Day" (`games/a-normal-day/CLAUDE.md`): live; user to say how the sounds and the hold timing feel, and try a real phone
 - [ ] Tape 10 "Website": user play-through and feedback on story, pictures, the chat and the mini-games
 - [ ] Tape 10: user to listen to the house loops (`a-home`, `a-tap`, `a-dead`, synthesized) and the made modem, alert, start-up and dripping sounds; nobody has listened
 - [ ] Tape 10: play on a real phone (sizes only checked in an emulated one)

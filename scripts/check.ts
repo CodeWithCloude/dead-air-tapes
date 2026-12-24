@@ -45,7 +45,7 @@ function stepsOf(game: Game): Step[] {
   for (const icon of game.desk?.icons ?? []) icon.rules.forEach((r) => walk(r.do));
   for (const page of game.desk?.pages ?? []) page.blocks.forEach((b) => b.kind === 'link' && walk(b.do));
   if (game.desk) walk(game.desk.leave.do);
-  game.puzzles.forEach((p) => [p.solved, 'fail' in p ? p.fail : []].forEach(walk));
+  game.puzzles.forEach((p) => [p.solved, ('fail' in p && p.fail) || []].forEach(walk));
   return out;
 }
 
@@ -167,6 +167,10 @@ function checkStructure(game: Game) {
       [...puzzle.labels, ...puzzle.diffs.map((d) => d.note)].forEach((id) => used.add(id));
       if (!puzzle.diffs.length) fail(where, `puzzle "${puzzle.id}" has nothing to spot`);
       for (const [x, y, w, h] of puzzle.diffs.flatMap((d) => [d.at, ...(d.also ? [d.also] : [])])) if (x < 0 || y < 0 || w <= 0 || h <= 0 || x + w > 100 || y + h > 100) fail(where, `puzzle "${puzzle.id}" has a difference off the picture`);
+    }
+    if (puzzle.kind === 'pose') {
+      files.push(...puzzle.rounds.flatMap((r) => r.art));
+      [puzzle.button, puzzle.good, puzzle.again, ...puzzle.rounds.map((r) => r.line)].forEach((id) => used.add(id));
     }
     if (puzzle.kind === 'care') puzzle.rounds.forEach((r) => [r.need, ...r.options].forEach((id) => used.add(id)));
     if (puzzle.kind === 'talk') {
@@ -313,7 +317,7 @@ function settle(game: Game, start: State): { rest: State[]; ends: Set<string> } 
         win.solved.push(puzzle.id);
         win.queue.unshift(...structuredClone(puzzle.solved));
         todo.push(win); // solved; the loop carries on as "stepped away"
-        if ('fail' in puzzle) todo.push({ ...structuredClone(s), queue: [...structuredClone(puzzle.fail), ...structuredClone(s.queue)] });
+        if ('fail' in puzzle && puzzle.fail) todo.push({ ...structuredClone(s), queue: [...structuredClone(puzzle.fail), ...structuredClone(s.queue)] });
       }
     }
     if (!branched) rest.push(s);
@@ -362,7 +366,7 @@ function flagsThatMatter(game: Game): Set<string> {
       flagsIn([leave.if]).forEach((f) => matter.add(f));
       effect(leave.do);
     }
-    [game.intro, ...forcedOf(game), ...(game.nights?.wake ?? []), ...game.puzzles.flatMap((p) => ('fail' in p ? [p.solved, p.fail] : [p.solved]))].forEach(effect);
+    [game.intro, ...forcedOf(game), ...(game.nights?.wake ?? []), ...game.puzzles.flatMap((p) => [p.solved, ('fail' in p && p.fail) || []])].forEach(effect);
     flagsIn(game.deadlines.map((d) => d.unless)).forEach((f) => matter.add(f));
   }
   return matter;

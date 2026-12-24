@@ -337,9 +337,9 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       if ('when' in step) [step.then, step.else ?? []].forEach((part) => fetchAhead(part, s));
       const puzzle = 'puzzle' in step ? game.puzzles.find((p) => p.id === step.puzzle) : undefined;
       // What a puzzle leads to as well, so the picture after it is not late.
-      if (puzzle) [puzzle.solved, 'fail' in puzzle ? puzzle.fail : []].forEach((part) => fetchAhead(part, s));
+      if (puzzle) [puzzle.solved, ('fail' in puzzle && puzzle.fail) || []].forEach((part) => fetchAhead(part, s));
       const file = 'cg' in step ? step.cg : puzzle && 'art' in puzzle && typeof puzzle.art === 'string' ? puzzle.art : null;
-      for (const one of [file, ...('cg' in step ? (step.frames ?? []) : []), ...(puzzle?.kind === 'walk' || puzzle?.kind === 'hold' || puzzle?.kind === 'spot' ? puzzle.art : [])]) {
+      for (const one of [file, ...('cg' in step ? (step.frames ?? []) : []), ...(puzzle?.kind === 'walk' || puzzle?.kind === 'hold' || puzzle?.kind === 'spot' ? puzzle.art : puzzle?.kind === 'pose' ? puzzle.rounds.flatMap((r) => r.art) : [])]) {
         if (one) fetchPicture(one);
       }
     }
@@ -706,6 +706,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     if (puzzle.kind === 'tune') return showTune(puzzle, head, message, leave);
     if (puzzle.kind === 'hold') return showHold(puzzle, head, message, leave);
     if (puzzle.kind === 'care') return showCare(puzzle, head, message, leave);
+    if (puzzle.kind === 'pose') return showPose(puzzle, head, message, leave);
     if (puzzle.kind === 'spot') return showSpot(game, puzzle, puzzleBox, head, message, leave, helpOf(puzzle).fixed, () => solve(puzzle));
     const cells = h('p', { class: 'code', 'aria-live': 'polite' });
     const key = (label: string, fn: () => void, cls = '') => h('button', { class: `key ${cls}`, type: 'button', onclick: fn }, label);
@@ -730,7 +731,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
   }
 
   /** A puzzle that can be lost: its `fail` script takes the place of the puzzle. */
-  function lose(puzzle: Extract<Puzzle, { fail: Step[] }>) {
+  function lose(puzzle: { fail: Step[] }) {
     state.queue.shift();
     state.queue.unshift(...structuredClone(puzzle.fail));
     activePuzzle = null;
@@ -939,6 +940,97 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     puzzleBox.replaceChildren(...head, picture, h('div', { class: 'tune-meter', 'aria-hidden': 'true' }, bar), button, message, leave);
     draw();
     button.focus({ preventScroll: true }); // Space holds it too, even for a player on the mouse
+  }
+
+  /** Hold a look for as long as told, then let go. A quick tap keeps it held until the next tap, for hands that cannot keep pressing. */
+  function showPose(puzzle: Extract<Puzzle, { kind: 'pose' }>, head: HTMLElement[], message: HTMLElement, leave: HTMLElement) {
+    let round = 0;
+    let misses = 0;
+    let from = 0; // when the look began; 0 while at rest
+    let latched = false;
+    let resting = false; // between two rounds
+    let next = 0;
+    let cue = 0; // when the other one begins, in a round that is led; 0 until it is set
+    const slack = () => (misses ? 750 : 500) * pace() + (puzzle.fail ? 0 : misses * 300);
+    const led = () => cue > 0 && performance.now() >= cue && performance.now() < cue + puzzle.rounds[round].ms;
+    const picture = h('img', { decoding: 'sync', class: 'walk-art', alt: '', draggable: 'false' });
+    const line = h('p', { class: 'pose-line', 'aria-live': 'polite' });
+    const count = h('p', { class: 'pose-count', 'aria-hidden': 'true' });
+    const button = h('button', { class: 'qte-btn hold-btn', type: 'button' }, gt(game, puzzle.button));
+    const draw = () => {
+      const r = puzzle.rounds[round];
+      picture.src = asset(game, r.art[(r.after ? led() : from) ? 1 : 0]);
+      line.textContent = gt(game, r.line);
+      count.textContent = '\u00a0';
+      button.classList.toggle('held', !!from);
+    };
+    const drop = () => ((from = 0), (latched = false), draw());
+    const miss = (why: 'short' | 'long' | 'early' | 'late') => {
+      cue = 0;
+      if (++misses >= 3 && puzzle.fail) return lose({ fail: puzzle.fail });
+      message.textContent = `${gt(game, puzzle.again)} ${t(`pose.${why}`)}`;
+    };
+    const end = () => {
+      const r = puzzle.rounds[round];
+      if (r.open) return solve(puzzle);
+      const began = r.after ? from - cue : 0;
+      const off = performance.now() - (r.after ? cue : from) - r.ms;
+      const ok = slack();
+      if (r.after && (!cue || began < -ok)) return drop(), miss('early');
+      drop();
+      if (Math.abs(off) <= ok) {
+        cue = 0;
+        message.textContent = gt(game, puzzle.good);
+        resting = true;
+        next = window.setTimeout(() => {
+          resting = false;
+          if (++round >= puzzle.rounds.length) return solve(puzzle);
+          message.textContent = '';
+          draw();
+        }, 1400);
+        return;
+      }
+      miss(off < 0 ? 'short' : 'long');
+    };
+    const press = () => {
+      if (paused() || resting || round >= puzzle.rounds.length) return;
+      if (from) return end(); // the second tap of a latched look
+      from = performance.now();
+      if (puzzle.rounds[round].after && (!cue || from < cue - slack())) return drop(), miss('early');
+      message.textContent = '';
+      draw();
+    };
+    const release = () => {
+      if (!from || latched) return;
+      if (performance.now() - from < 250) return void (latched = true);
+      end();
+    };
+    const timer = window.setInterval(() => {
+      const r = puzzle.rounds[round];
+      if (!r) return; // solved, on its way out
+      if (r.after && !resting) {
+        const now = performance.now();
+        if (paused()) cue = 0;
+        else if (!cue) cue = now + r.after + (message.textContent ? 1200 : 0); // time to read what went wrong
+        else if (!from && now > cue + slack()) miss('late');
+        else if (from && now > cue + r.ms + slack()) return drop(), miss('long');
+        const art = asset(game, r.art[led() ? 1 : 0]);
+        if (picture.getAttribute('src') !== art) picture.src = art;
+      }
+      if (!from) return;
+      if (paused()) return drop(); // under the pause menu nothing counts, not even as a miss
+      if (r.open && performance.now() - from >= r.ms) return solve(puzzle);
+      if (!r.blind) count.textContent = String(Math.floor((performance.now() - from) / 1000) || '\u00a0');
+    }, 50);
+    puzzleStop = () => (clearInterval(timer), clearTimeout(next));
+    button.addEventListener('pointerdown', (e) => (e.preventDefault(), button.setPointerCapture(e.pointerId), press()));
+    button.addEventListener('pointerup', release);
+    button.addEventListener('pointercancel', () => from && drop());
+    button.addEventListener('keydown', (e) => (e.key === ' ' || e.key === 'Enter') && (e.preventDefault(), !e.repeat && press()));
+    button.addEventListener('keyup', (e) => (e.key === ' ' || e.key === 'Enter') && release());
+    puzzleBox.replaceChildren(...head, picture, line, count, button, message, leave);
+    draw();
+    button.focus({ preventScroll: true });
   }
 
   /** Rounds of "what does she need now", each against a short bar. The third miss runs `fail`. */
