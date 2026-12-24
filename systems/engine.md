@@ -46,6 +46,7 @@
 - `audio.voice` maps "who|textId" ("|textId" for narration and endings) to a recording, `<name>-en.mp3` and `<name>-th.mp3`. A new line cuts the last one off; auto-advance and endings wait for it; skip is silent.
 - A scene's `music` (one file, or one per night) loops over the bed while that room is on screen; walking into another room fades it over. `audio.music` sets the volume, a scene's `bed` (0 to 1) how much of the bed is heard there.
 - `theme` gives a game its own text box colours.
+- Hotspot `art` with `light: { level, from }` puts one cut-out figure into the room's light: brightness, a dark far side and a shadow on the floor (tape 12). One file serves every room.
 - A line whose `who` is in `cast` shows that sprite (several speaker ids with the same name give one person several poses); narration in between dims it. A hotspot with `art` draws a character in the scene and hides it while the large sprite is up.
 - A `{ cg: file }` step puts an event picture over the scene and hides the hotspots; it stays until the script goes quiet or a `{ cg: null }` step.
 - A deadline whose `unless` is false when the clock reaches `at` gives game over. Going to bed (`end`) or the clock reaching `clock.end` asks `verdict()` for good / normal / bad.
@@ -87,7 +88,7 @@
 ## Story tapes and their mini-games (tape 09)
 - `difficulty: 'story'` with `oneEnding`: red label on the shelf, its own "how to play" line (`brief.how2story`).
 - Puzzle `tune`: a dial `from` to `to` (kHz), the station at `at`; static thins out near it, "Listen" on it solves, elsewhere it says higher or lower, and each miss widens the station.
-- Puzzle `hold`: keep the button (or Space) pressed for `ms` in all while `art` changes; letting go early is warned once, the next time runs `fail`.
+- Puzzle `hold`: keep the button (or Space) pressed for `ms` in all while `art` changes; letting go early is warned once, the next time runs `fail`. Optional text ids: `button`, `slip` (the warning) and `lines`, said one after another while it is held (tape 12).
 - Puzzle `care`: rounds of `need` with `options` (first is right, shown shuffled) against a `within` bar; a wrong pick or an empty bar is a miss, the third runs `fail`.
 - All three stop under the pause menu, the log and a hidden tab, and "Slower" gives them 1.6 times the time.
 
@@ -97,7 +98,7 @@
 - `{ chatbox: true }` opens the chat window (`'new'`: empty, for another conversation), `{ chat: '<text id>', who }` types one line (Ethan's letter by letter, the other side as "is typing"). A `choice` while it is open sits under it. The lines stay in `State.chat`; a `log` block on a page shows the conversation as the player had it.
 - `{ crash }`: `freeze` (the window leaves copies of itself), `off` (the picture shrinks away), `boot` (start-up lines and a bar), `wait` (the page stays up for a moment without words). A click or a key ends it.
 - A code puzzle opened from a page looks like one of its windows. No maker's logo, wallpaper or sounds.
-- Puzzle `spot`: two pictures of one room with `diffs` (a box in percent and what is said when it is found). Either picture can be tapped; arrows move a cross, Enter marks. It cannot be lost; after two wrong taps a dashed ring shows where to look.
+- Puzzle `spot`: two pictures of one room with `diffs` (a box in percent and what is said when it is found). Either picture can be tapped; arrows move a cross, Enter marks. It cannot be lost; after two wrong taps a dashed ring shows where to look. `done` names the last button (default "Lower the camera").
 
 ## The stalker (tape 05)
 - `stalker`: from night `from`, every room entered and every `{ search: true }` step may bring it. Chance = `base[night]` + `perSearch` x searches that night (`heat`), up to `max`; 0 in a `safe` room until its night.

@@ -79,6 +79,8 @@ export interface Hotspot {
   show?: Cond;
   /** Picture drawn inside the box, e.g. a character standing in the scene; a list gives one per night. */
   art?: Pick;
+  /** Sets `art` into the light of the room (tape 12): how bright it is (1 = as painted), which side the lamp is on, and a shadow under the feet. */
+  light?: { level: number; from: 'left' | 'right' | 'top' };
   /** The first rule whose condition holds runs. Keep a rule without `if` last. */
   rules: Rule[];
 }
@@ -149,7 +151,7 @@ export type Puzzle = PuzzleBase &
      * Keep still and quiet (tape 09): hold the button for `ms` in all while `art` changes, first to last, and the `sound`
      * cue comes now and then. Letting go early is warned once; the next time runs `fail`.
      */
-    | { kind: 'hold'; ms: number; art: string[]; sound: Sfx; fail: Step[] }
+    | { kind: 'hold'; ms: number; art: string[]; sound: Sfx; fail: Step[]; /** Text ids: the button, what is said when it slips once, and lines that come one after another while it is held. */ button?: string; slip?: string; lines?: string[] }
     /**
      * Hold a look for exactly as long as told (tape 11): each round shows `art` first at rest, then held, with its `line`; the
      * button is kept down for `ms` and let go. The seconds are counted on screen unless the round is `blind`. `good` is said after
@@ -167,7 +169,7 @@ export type Puzzle = PuzzleBase &
      * What is not the same in two pictures of one room (tape 10): `art` first and second with their `labels`; each
      * difference is a box in percent (`also`: a second place, for a thing that has moved) and what is said once it is found. It cannot be lost.
      */
-    | { kind: 'spot'; art: [string, string]; labels: [string, string]; diffs: { at: [number, number, number, number]; also?: [number, number, number, number]; note: string }[] }
+    | { kind: 'spot'; art: [string, string]; labels: [string, string]; /** Text id of the last button, instead of "Lower the camera". */ done?: string; diffs: { at: [number, number, number, number]; also?: [number, number, number, number]; note: string }[] }
   );
 
 /** One block of a page on the computer. Real text in both languages; `log` is the chat so far. */

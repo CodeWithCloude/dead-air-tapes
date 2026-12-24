@@ -169,7 +169,8 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       }
     }
     const src = asset(game, sceneArt(sc, state));
-    if (art.getAttribute('src') !== src) {
+    const entered = art.getAttribute('src') !== src;
+    if (entered) {
       swapPicture(art, src);
       if (game.cuts) {
         // A cut to another room comes up out of black.
@@ -186,7 +187,13 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     const buttons = visibleHotspots(game, state).map((spot) => {
       const [x, y, w, hgt] = spot.at;
       const name = gt(game, spot.name);
-      const picture = spot.art ? h('img', { decoding: 'sync', class: 'hotspot-art', alt: '', draggable: 'false', src: asset(game, byNight(spot.art, state)) }) : null;
+      const file = spot.art ? asset(game, byNight(spot.art, state)) : '';
+      const image = file ? h('img', { decoding: 'sync', class: 'hotspot-art', alt: '', draggable: 'false', src: file }) : null;
+      // Lit: the figure, the dark on its far side (cut to its outline) and the shadow on the floor, coming up with the room.
+      const picture =
+        image && spot.light
+          ? h('span', { class: `lit-figure from-${spot.light.from}${entered && game.cuts ? ' art-in' : ''}`, style: `--level:${spot.light.level};--figure:url("${file}")` }, h('i', { class: 'figure-shadow' }), image, h('i', { class: 'figure-shade' }))
+          : image;
       return h(
         'button',
         {
@@ -906,11 +913,15 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     let since = 0;
     const picture = h('img', { decoding: 'sync', class: 'walk-art', alt: '', draggable: 'false' });
     const bar = h('i', { class: 'hold-fill' });
-    const button = h('button', { class: 'qte-btn hold-btn', type: 'button' }, t('hold.btn'));
+    const button = h('button', { class: 'qte-btn hold-btn', type: 'button' }, puzzle.button ? gt(game, puzzle.button) : t('hold.btn'));
+    const line = puzzle.lines && h('p', { class: 'pose-line', 'aria-live': 'polite' }, '\u00a0');
     const draw = () => {
       const src = asset(game, puzzle.art[Math.min(puzzle.art.length - 1, Math.floor((held / puzzle.ms) * puzzle.art.length))]);
       if (picture.getAttribute('src') !== src) picture.src = src;
       bar.style.width = `${Math.min(100, (held / puzzle.ms) * 100)}%`;
+      if (!line || !held) return;
+      const said = gt(game, puzzle.lines![Math.min(puzzle.lines!.length - 1, Math.floor((held / puzzle.ms) * puzzle.lines!.length))]);
+      if (line.textContent !== said) line.textContent = said;
     };
     const press = (on: boolean) => {
       if (on === down || (on && paused())) return;
@@ -922,7 +933,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       if (warned) return lose(puzzle);
       warned = true;
       play('wrong');
-      message.textContent = t('hold.let');
+      message.textContent = puzzle.slip ? gt(game, puzzle.slip) : t('hold.let');
     };
     const timer = window.setInterval(() => {
       if (paused() || !down) return;
@@ -937,7 +948,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     button.addEventListener('pointercancel', () => press(false));
     button.addEventListener('keydown', (e) => (e.key === ' ' || e.key === 'Enter') && (e.preventDefault(), !e.repeat && press(true)));
     button.addEventListener('keyup', (e) => (e.key === ' ' || e.key === 'Enter') && press(false));
-    puzzleBox.replaceChildren(...head, picture, h('div', { class: 'tune-meter', 'aria-hidden': 'true' }, bar), button, message, leave);
+    puzzleBox.replaceChildren(...head, picture, ...(line ? [line] : []), h('div', { class: 'tune-meter', 'aria-hidden': 'true' }, bar), button, message, leave);
     draw();
     button.focus({ preventScroll: true }); // Space holds it too, even for a player on the mouse
   }
@@ -1527,6 +1538,11 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     }
   }, TICK_MS);
 
+  // A save left inside a puzzle: the room is drawn first, or the puzzle opens over black with nothing carried.
+  if (state.queue[0] && 'puzzle' in state.queue[0]) {
+    drawScene();
+    drawTray();
+  }
   pump();
 
   return () => {

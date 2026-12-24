@@ -152,6 +152,30 @@ body[data-page='play'] {
   visibility: hidden;
 }
 
+/* A figure in the light of its room (`light` on the hotspot). */
+.lit-figure { position: absolute; inset: 0; pointer-events: none; }
+.lit-figure .hotspot-art { position: relative; filter: brightness(var(--level)) sepia(0.18) saturate(0.95) blur(0.05cqw); }
+.figure-shade {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: var(--figure) top / 100% 100% no-repeat;
+  mask: var(--figure) top / 100% 100% no-repeat;
+  background: linear-gradient(to right, transparent 30%, rgba(10, 6, 8, 0.62) 88%), linear-gradient(transparent 45%, rgba(10, 6, 8, 0.5));
+}
+.from-right .figure-shade { background: linear-gradient(to left, transparent 30%, rgba(10, 6, 8, 0.62) 88%), linear-gradient(transparent 45%, rgba(10, 6, 8, 0.5)); }
+.from-top .figure-shade { background: linear-gradient(transparent 12%, rgba(6, 8, 12, 0.6)); }
+.figure-shadow {
+  position: absolute;
+  left: 8%;
+  bottom: -1.6%;
+  width: 118%;
+  height: 6%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.45) 45%, transparent);
+}
+.from-right .figure-shadow { left: -26%; }
+.from-top .figure-shadow { left: -6%; width: 112%; }
+
 /* Every clickable spot carries a clear ring in its middle (user, 2026-12-20), shown only while exploring. */
 .hotspot::after {
   content: '';
@@ -894,7 +918,8 @@ button.slot:hover {
 }
 
 /* ---- scene cuts (tape 05): rooms come up out of black, days open on a black card ---- */
-.art.art-in {
+.art.art-in,
+.lit-figure.art-in {
   animation: art-in 0.55s ease-out;
 }
 
@@ -926,7 +951,7 @@ button.slot:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .art.art-in, .cutcard, .cutcard p, .hotspot::after { animation: none; }
+  .art.art-in, .lit-figure.art-in, .cutcard, .cutcard p, .hotspot::after { animation: none; }
   .cutcard { transition: none; }
 }
 
@@ -1133,6 +1158,8 @@ button.slot:hover {
 .ending-art:is([src*="over-closet"], [src*="over-yard"]) { object-position: 50% 35%; }
 .ending-art[src*="over-table"] { object-position: 50% 28%; }
 .ending-art[src*="over-hall"] { object-position: 50% 0; }
+.ending-art[src*="over-well"] { object-position: 50% 0; }
+.ending-art:is([src*="over-door"], [src*="end-nora"]) { object-position: 50% 62%; }
 .tray[hidden] { display: none; }
 
 /* tape 09 on a phone: every option (and the hold button's warning) in view without scrolling, since time runs */

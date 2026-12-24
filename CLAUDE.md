@@ -15,6 +15,7 @@ Web anthology of short analog-horror games (visual novel + point and click). One
 - Tape 09 is the quality bar (user, 2026-12-21). New tapes match it in script, pictures, sound and testing; what that means: `systems/new-game.md`, "The bar".
 - We are the makers; the player does the interpreting. Place things and leave them: no line, character, note, menu or box text points at the twist, says what the threat is doing, or voices the question the player should be asking.
 - Read `systems/prompts/story-text.md` before writing a line and again after.
+- **Ask before generating pictures** (user, 2026-12-24: it wastes tokens): say how many and why, wait for the yes. A character who stands in several rooms is one cut-out placed by the engine (hotspot `art` + `light`), never a new picture per room.
 - Look at every picture before it goes in. Sound cannot be heard by Claude: say so and send the user a sample.
 - Never say something works when only a script checked it: say what was played and what was not.
 - Commit and push only when the user says so; a push goes live, so check the site after it. A missing asset stops the whole shelf: no push without `npm run check`.

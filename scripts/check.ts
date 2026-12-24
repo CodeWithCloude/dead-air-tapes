@@ -162,9 +162,10 @@ function checkStructure(game: Game) {
     if (puzzle.kind === 'walk' || puzzle.kind === 'hold') files.push(...puzzle.art);
     if ((puzzle.kind === 'tune' || puzzle.kind === 'care') && puzzle.art) files.push(puzzle.art);
     if (puzzle.kind === 'tune' && !(puzzle.from < puzzle.at && puzzle.at < puzzle.to)) fail(where, `puzzle "${puzzle.id}" station is off the dial`);
+    if (puzzle.kind === 'hold') [puzzle.button, puzzle.slip, ...(puzzle.lines ?? [])].forEach((id) => id && used.add(id));
     if (puzzle.kind === 'spot') {
       files.push(...puzzle.art);
-      [...puzzle.labels, ...puzzle.diffs.map((d) => d.note)].forEach((id) => used.add(id));
+      [...puzzle.labels, ...(puzzle.done ? [puzzle.done] : []), ...puzzle.diffs.map((d) => d.note)].forEach((id) => used.add(id));
       if (!puzzle.diffs.length) fail(where, `puzzle "${puzzle.id}" has nothing to spot`);
       for (const [x, y, w, h] of puzzle.diffs.flatMap((d) => [d.at, ...(d.also ? [d.also] : [])])) if (x < 0 || y < 0 || w <= 0 || h <= 0 || x + w > 100 || y + h > 100) fail(where, `puzzle "${puzzle.id}" has a difference off the picture`);
     }

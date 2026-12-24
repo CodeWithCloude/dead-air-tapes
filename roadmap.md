@@ -13,5 +13,6 @@
 11. **Tape 09 "Water"** (playable with final pictures, radio voice and house sound; waiting for the user to play): first story tape; from here on every tape has one ending or a game over, label `story`; adds the radio dial, holding still and care mini-games.
 12. **Tape 10 "Website"** (playable start to end, waiting for the user to play): a clickable computer with web pages and a chat whose lies change the house; adds spot the difference.
 13. **Tape 11 "A Normal Day"** (live): lesson tapes on how to be an ordinary person; the player holds and lets go of a button to smile in time.
-13. **More tapes**: one folder each; add puzzle kinds to the engine only when a story needs one (item combine, dial, sequence).
-14. **Shelf extras** once there are three or more tapes: sort, an endings gallery, a hidden tape unlocked by finishing the others.
+14. **Tape 12 "Stand Here"** (built): one night in a house museum with an audio guide; exploring from two viewpoints per room.
+15. **More tapes**: one folder each; add puzzle kinds to the engine only when a story needs one (item combine, dial, sequence).
+16. **Shelf extras** once there are three or more tapes: sort, an endings gallery, a hidden tape unlocked by finishing the others.

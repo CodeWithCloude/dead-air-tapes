@@ -1,0 +1,326 @@
+// Tape 12: every line, Thai written first. Read systems/prompts/story-text.md before and after touching this.
+// Keys follow the night: a = side A (round 1), b = side B (round 2), c = after the tape (round 3).
+// Mr. Lane never lies, never asks what he is not given, never touches or opens anything, and never looks at an exhibit.
+// Nora never remarks on which way he faces or how large he looks: the pictures show it, no line may.
+import type { TextTable } from '../../src/engine/types';
+
+export const text: TextTable = {
+  title: { th: 'ยืนตรงนี้', en: 'Stand Here' },
+  tagline: { th: 'บ้านพิพิธภัณฑ์ที่ปิดฤดูแล้ว กับเทปนำชมหนึ่งม้วน', en: 'A house museum closed for the winter, and one audio tour.' },
+  synopsis: {
+    th: 'รัฐเมน พฤศจิกายน 1988 นอรารับจ้างตรวจของในบ้านกัปตันเรือเก่าที่เปิดเป็นพิพิธภัณฑ์ ก่อนที่เขาจะปิดบ้านตลอดหน้าหนาว งานมีคืนเดียว ต้องเดินตามเทปนำชมไปทีละห้อง แล้วติ๊กบัญชีว่าของยังอยู่ครบไหม',
+    en: 'Maine, November 1988. An old sea captain\'s house, kept as a museum, is about to be shut up for the winter, and Nora has been hired to check what is in it. It is one night\'s work: follow the audio tour from room to room, and tick off each thing on the list.',
+  },
+  notes: { th: 'การถูกจ้องมอง ความสูง น้ำลึก ความโดดเดี่ยว ไม่มีเลือดและไม่มีฉากตกใจ', en: 'Being stared at, heights, deep water, loneliness. No blood and no jump scares.' },
+  retry: { th: 'กลับไปยืนที่เดิม', en: 'Back to where I stood' },
+
+  'who.lane': { th: 'คุณเลน', en: 'Mr. Lane' },
+  'who.tape': { th: 'เสียงในเทป', en: 'The tape' },
+
+  'round.1': { th: 'หน้า A', en: 'Side A' },
+  'round.2': { th: 'หน้า B', en: 'Side B' },
+  'round.3': { th: 'เทปหมดม้วน', en: 'End of the tape' },
+
+  'scene.hall': { th: 'โถงหน้า', en: 'The front hall' },
+  'scene.parlour': { th: 'ห้องรับแขก', en: 'The parlour' },
+  'scene.dining': { th: 'ห้องอาหาร', en: 'The dining room' },
+  'scene.chart': { th: 'ห้องแผนที่', en: 'The chart room' },
+  'scene.nursery': { th: 'ห้องเด็ก', en: 'The nursery' },
+  'scene.cupola': { th: 'หอดูเรือ', en: 'The lookout' },
+  'scene.cistern': { th: 'บ่อเก็บน้ำ', en: 'The cistern' },
+  'scene.kitchen': { th: 'ครัวหลังบ้าน', en: 'The back kitchen' },
+
+  // ---- spots ----
+  'hs.mark': { th: 'หมุดทองเหลือง', en: 'The brass marker' },
+  'hs.lane': { th: 'คุณเลน', en: 'Mr. Lane' },
+  'hs.aside': { th: 'เดินออกไปด้านข้าง', en: 'Walk round to the side' },
+  'hs.back': { th: 'กลับมาที่หมุด', en: 'Back to the marker' },
+  'hs.desk': { th: 'โต๊ะขายตั๋ว', en: 'The ticket desk' },
+  'hs.coat': { th: 'ที่แขวนเสื้อ', en: 'The coat stand' },
+  'hs.frontdoor': { th: 'ประตูหน้า', en: 'The front door' },
+  'hs.floor': { th: 'พื้น', en: 'The floor' },
+  'hs.guestbook': { th: 'สมุดเยี่ยม', en: 'The visitors\' book' },
+  'hs.portrait': { th: 'ภาพกัปตัน', en: 'The captain\'s portrait' },
+  'hs.ship': { th: 'เรือจำลอง', en: 'The model ship' },
+  'hs.armchair': { th: 'เก้าอี้นวม', en: 'The armchair' },
+  'hs.table': { th: 'โต๊ะอาหาร', en: 'The table' },
+  'hs.sideboard': { th: 'ตู้เครื่องเงิน', en: 'The sideboard' },
+  'hs.chart': { th: 'แผนที่อ่าว', en: 'The chart of the bay' },
+  'hs.keybox': { th: 'ตู้กุญแจ', en: 'The key cabinet' },
+  'hs.dolls': { th: 'ชั้นตุ๊กตา', en: 'The shelf of dolls' },
+  'hs.cot': { th: 'เตียงเด็ก', en: 'The small bed' },
+  'hs.rail': { th: 'ราวระเบียง', en: 'The railing' },
+  'hs.telescope': { th: 'กล้องส่องทางไกล', en: 'The telescope' },
+  'hs.bucket': { th: 'ถังไม้', en: 'The bucket' },
+  'hs.kitchentable': { th: 'โต๊ะในครัว', en: 'The kitchen table' },
+  'hs.backdoor': { th: 'ประตูหลังครัว', en: 'The back door' },
+
+  'go.hall': { th: 'ไปโถงหน้า', en: 'To the front hall' },
+  'go.parlour': { th: 'ไปห้องรับแขก', en: 'To the parlour' },
+  'go.dining': { th: 'ไปห้องอาหาร', en: 'To the dining room' },
+  'go.chart': { th: 'ไปห้องแผนที่', en: 'To the chart room' },
+  'go.nursery': { th: 'ไปห้องเด็ก', en: 'To the nursery' },
+  'go.cupola': { th: 'ขึ้นหอดูเรือ', en: 'Up to the lookout' },
+  'go.cistern': { th: 'ลงไปที่บ่อเก็บน้ำ', en: 'Down to the cistern' },
+  'go.kitchen': { th: 'ไปครัวหลังบ้าน', en: 'To the back kitchen' },
+
+  // ---- things carried ----
+  'it.player': { th: 'เครื่องเล่นเทป', en: 'Cassette player' },
+  'it.player.1': { th: 'เครื่องสีเทามีสายสะพายไหล่ ฟองน้ำที่หูฟังเปื่อยจนติดผม บนตลับเขียนด้วยปากกาว่าทัวร์บ้านทอลลิเวอร์ หน้า A', en: 'A grey one on a shoulder strap. The foam on the headphones is so old that it comes off in my hair. Somebody has written Tolliver House Tour, side A, on the cassette in pen.' },
+  'it.player.2': { th: 'ฉันพลิกตลับมาเป็นหน้า B แล้ว ฉลากด้านนี้ไม่มีใครเขียนอะไรไว้ แต่เทปก็เดินไปเรื่อยๆ', en: 'I have turned the cassette over to side B. Nobody has written on the label on this side, but there is tape on it and it is running.' },
+  'it.player.3': { th: 'ปุ่มเล่นเด้งขึ้นมาแล้ว ในช่องมองเห็นว่าเทปไปกองอยู่ฝั่งขวาหมด เครื่องไม่ได้หมุน', en: 'The play button has popped up. Through the little window I can see that all the tape is on the right-hand reel, and nothing is turning.' },
+  'it.list': { th: 'บัญชีของ', en: 'The inventory' },
+  'it.list.1': { th: 'กระดาษพิมพ์ดีดสิบเอ็ดหน้าหนีบอยู่บนแผ่นรอง แต่ละบรรทัดให้ติ๊กว่าของยังอยู่ไหม ของชิ้นสุดท้ายในบัญชีคือถังไม้ในห้องใต้ดิน เลขที่ 211', en: 'Eleven typed pages on a clipboard. Each line only asks whether the thing is there. The last item on the list is the wooden bucket in the cellar, number 211.' },
+  'it.list.2': { th: 'ครึ่งหลังของบัญชีให้ดูสภาพด้านข้างกับด้านหลังของทุกชิ้น เลยต้องปลดเชือกเข้าไปดูใกล้ๆ', en: 'The second half asks what the sides and backs are like, so I have to take the ropes down and go in close.' },
+  'it.leaflet': { th: 'แผ่นพับนำชม', en: 'The tour leaflet' },
+  'it.leaflet.d': { th: 'มีแผนที่บ้านกับจุดยืนเจ็ดจุด ตรงจุดที่สี่เขียนว่า กัปตันหยั่งน้ำตั้งแต่ปากอ่าวเข้ามาถึงท่า ได้เจ็ด สี่ เก้า แล้วก็สามฟาทอม', en: 'A map of the house with seven places to stand. Beside the fourth it says that the captain took soundings from the mouth of the bay in to the wharf, and found seven, four, nine and three fathoms.' },
+  'it.key': { th: 'กุญแจห้องใต้ดิน', en: 'Cellar key' },
+  'it.key.d': { th: 'กุญแจเหล็กดอกใหญ่ หนักจนกระเป๋าเสื้อถ่วงไปข้างหนึ่ง ป้ายกระดาษที่ผูกไว้เขียนว่าบ่อเก็บน้ำ', en: 'A big iron key, heavy enough to drag my pocket down on one side. The paper tag on it says Cistern.' },
+  'it.plan': { th: 'ผังบ้านฉบับแรก', en: 'The first floor plan' },
+  'it.plan.d': { th: 'เขียนด้วยหมึกสีน้ำตาล ลงวันที่ไว้ปี 1930 มีวงกลมแปดวง วงที่แปดอยู่ในโถง ติดกับด้านในของประตูหน้า', en: 'Drawn in brown ink and dated 1930. There are eight circles on it. The eighth is in the hall, just inside the front door.' },
+  'it.letter': { th: 'จดหมายหน้าที่สอง', en: 'Page two of the letter' },
+  'it.letter.d': { th: 'ลายมือคุณนายดไวเออร์ มุมล่างเป็นวงสีน้ำตาลเพราะโดนก้นกาทับไว้', en: 'Mrs. Dwyer\'s handwriting, with a brown ring on the corner where the kettle was standing on it.' },
+
+  // ==== side A ====
+  // ---- arriving ----
+  'in.1': { th: 'ฉันรับงานนี้เพราะค่าเช่าห้องค้างมาสองเดือนแล้ว อีกอย่างมันเป็นงานที่ไม่ต้องเจอใครเลย ก่อนหน้านั้นฉันเสิร์ฟอาหารอยู่สี่ปี วันๆ มีแต่คนมองว่าเมื่อไหร่จะเดินไปถึงโต๊ะเขาสักที พอได้ยินว่ามีงานให้นับช้อนอยู่ในบ้านเก่าคนเดียวทั้งคืน ฉันก็ตอบตกลงไปก่อนจะถามเรื่องเงินด้วยซ้ำ', en: 'I took the job because I was two months behind on the rent, and because there would be nobody to deal with. I had been waiting tables for four years, with people watching me all day long to see when I would get to them. When I heard that somebody wanted spoons counted in an old house, alone, all night, I said yes before I had even asked about the money.' },
+  'in.2': { th: 'คืนนั้นฝนตกตั้งแต่ออกจากเมืองบาธ ฮีตเตอร์ในรถเสียมาตั้งแต่ปีก่อน กว่าจะขับถึงเพลล์ฮาร์เบอร์มือฉันก็ชาไปหมด บ้านทอลลิเวอร์อยู่สุดถนนเลียบทะเล มองจากรถเห็นไฟในโถงเปิดอยู่ดวงเดียว', en: 'It rained that night all the way from Bath. The heater in my car had been broken since the year before, and by the time I got to Pell Harbor I could hardly feel my hands. Tolliver House was at the very end of the shore road. From the car I could see one light on, in the hall.' },
+  'in.3': { th: 'กุญแจอยู่ใต้กระถางตามที่คุณนายดไวเออร์บอกไว้ทางโทรศัพท์ ฉันไขเข้าไป เช็ดรองเท้า แล้วแขวนเสื้อกันฝนไว้ตรงที่แขวนข้างประตู กุญแจรถก็อยู่ในกระเป๋าเสื้อตัวนั้น', en: 'The key was under the flowerpot, just as Mrs. Dwyer had said on the telephone. I let myself in, wiped my shoes and hung my raincoat on the stand by the door, with the car keys still in the pocket.' },
+  'in.lane.1': { th: 'เปียกมาทั้งตัวเลยนะครับ เข้ามาก่อน ข้างในอุ่นกว่าเยอะ', en: 'You\'re wet through. Come in, come in. It\'s a good deal warmer in here.' },
+  'in.4': { th: 'ฉันตกใจจนเกือบทำกุญแจหล่น เพราะนึกว่าจะไม่มีใครอยู่ เขาเป็นผู้ชายอายุราวหกสิบ ใส่เสื้อคาร์ดิแกนสีน้ำตาล ยืนอยู่ตรงเชิงบันไดด้วยท่าทางเหมือนคนที่รอรับแขกมาทั้งชีวิต', en: 'I nearly dropped the key, since I had thought there would be nobody there. He was a man of about sixty in a brown cardigan, standing at the foot of the stairs like somebody who had been welcoming visitors all his life.' },
+  'in.5': { th: 'ฉันขอโทษเขาแล้วบอกว่าคุณนายดไวเออร์ไม่ได้บอกไว้ว่าจะมีคนอยู่ด้วย เขาไม่ได้ว่าอะไร แค่บอกว่าฝนตกหนักแบบนี้ ไม่น่าต้องเดินดูบ้านอยู่คนเดียว', en: 'I said I was sorry, and that Mrs. Dwyer had not mentioned anybody would be in. He did not seem to mind, and only said that nobody ought to have to go round the house alone on a night like this.' },
+  'in.lane.2': { th: 'เรียกผมว่าเลนก็ได้ครับ เดี๋ยวพอเปิดเทปคุณก็จำเสียงได้เอง ผมพาคนเดินบ้านนี้มานานแล้ว', en: 'Lane will do. You\'ll know the voice as soon as you start the tape. I\'ve been taking people round this house for a long time.' },
+  'in.6': { th: 'ฉันเลยเข้าใจว่าเขาเป็นอาสาสมัครของที่นี่ แถวบ้านแม่ฉันก็มีลุงแบบนี้คนหนึ่ง เกษียณแล้วไปนั่งเฝ้าห้องสมุดทุกวัน ใครเข้ามาก็ชวนคุย ฉันบอกเขาว่าฉันชื่อนอรา แล้วเขาก็พูดชื่อฉันซ้ำช้าๆ หนึ่งครั้งเหมือนกลัวจะลืม', en: 'So I took him for one of the volunteers. There was a man like that near my mother\'s, who retired and then sat in the library every day and talked to whoever came in. I told him my name was Nora, and he said it over once, slowly, as people do when they are afraid of forgetting it.' },
+
+  // ---- the hall ----
+  'a.desk.1': { th: 'บนโต๊ะขายตั๋วมีของวางเตรียมไว้ให้ครบ ทั้งเครื่องเล่นเทป แผ่นพับ บัญชีของ แล้วก็จดหมายจากคุณนายดไวเออร์ เขียนว่าให้เดินตามเทปไปทีละจุดได้เลย เพราะบัญชีเรียงตามลำดับเดียวกัน ของกินอยู่ในครัว ส่วนตัวเธอไปบ้านน้องสาวที่แบงกอร์จนถึงวันจันทร์', en: 'Everything had been laid out for me on the ticket desk: the cassette player, a leaflet, the inventory and a letter from Mrs. Dwyer. She said to follow the tape from stop to stop, since the list went in the same order. There was something to eat in the kitchen, and she would be at her sister\'s in Bangor until Monday.' },
+  'a.desk.2': { th: 'บรรทัดสุดท้ายเขียนว่า อ้อ มีอีกเรื่องหนึ่งเกี่ยวกับเทป แล้วก็หมดหน้ากระดาษพอดี ฉันพลิกดูข้างหลังแล้วรื้อหาบนโต๊ะอยู่พักหนึ่งก็ไม่เจอหน้าต่อไป', en: 'The last line said, Oh, and one more thing about the tape, and there the page ended. I looked on the back and then hunted about on the desk for a while, but I could not find the next one.' },
+  'a.desk.after': { th: 'บนโต๊ะเหลือแค่ม้วนตั๋วกับกระป๋องใส่เศษเหรียญ ตั๋วผู้ใหญ่ราคาสองดอลลาร์ เด็กเข้าฟรีถ้ามากับผู้ใหญ่', en: 'All that was left on the desk was a roll of tickets and a tin for change. Two dollars for grown-ups, and children free if somebody brought them.' },
+  'a.hall.tape.1': { th: 'ยินดีต้อนรับสู่บ้านทอลลิเวอร์ ก่อนเริ่มเดิน ขอให้มองหาหมุดทองเหลืองที่พื้น ในทุกห้องมีหมุดแบบนี้หนึ่งจุด ขอให้ยืนบนหมุด เพื่อให้เห็นได้ดีที่สุด', en: 'Welcome to Tolliver House. Before we begin, please look for the brass marker in the floor. There is one in every room. Please stand on the marker, for the best view.' },
+  'a.hall.tape.2': { th: 'ดีครับ เงยหน้าขึ้นนิดหนึ่ง โคมไฟเหนือศีรษะมาจากเรือลำแรกของกัปตัน จุดด้วยน้ำมันปลาวาฬจนถึงปี 1889', en: 'Good. Now lift your chin a little. The lamp above you came from the captain\'s first ship, and burned whale oil until 1889.' },
+  'a.hall.1': { th: 'ฉันยืนบนหมุดแล้วเงยหน้าดูโคมตามที่เทปบอก เสียงในหูเป็นเสียงคุณเลนจริงๆ แต่เรียบกว่าและช้ากว่าตอนคุยกัน ฟังแล้วเหมือนหมออ่านผลตรวจให้ฟัง ส่วนตัวเขายืนรออยู่ใกล้ๆ จนเทปพูดจบ', en: 'I stood on the marker and looked up at the lamp as I was told. It really was Mr. Lane\'s voice in my ears, only flatter and slower than when he talked, more like a doctor reading out your results. He himself stood close by and waited until it had finished.' },
+  'a.first': { th: 'คุณนายดไวเออร์บอกไว้ว่าของที่ต้องใช้วางอยู่บนโต๊ะขายตั๋ว ฉันควรไปหยิบให้ครบก่อนแล้วค่อยเริ่มเดิน', en: 'Mrs. Dwyer had told me that what I needed would be on the ticket desk. I had better go and get it before I started round.' },
+  'a.order': { th: 'เทปยังไม่ถึงห้องนี้ ถ้าข้ามจุดไปบัญชีก็จะเรียงไม่ตรงกัน ฉันกางแผ่นพับดูแล้วเดินย้อนกลับไปทำจุดก่อนหน้าให้เสร็จก่อน', en: 'The tape had not got to this room yet, and if I skipped a stop the list would be out of order. I looked at the leaflet and went back to do the one before it first.' },
+  'a.heard': { th: 'จุดนี้ฟังจบแล้วและติ๊กบัญชีไปแล้วด้วย ฉันดูแผ่นพับว่าจุดต่อไปอยู่ห้องไหน แล้วพับมันเก็บลงกระเป๋า', en: 'I had heard this stop and ticked it off. I looked in the leaflet to see which room came next, and put it back in my pocket.' },
+  'a.coat': { th: 'เสื้อกันฝนฉันแขวนอยู่ตัวเดียว น้ำหยดลงพื้นเป็นแอ่งเล็กๆ ฉันเลยเลื่อนถาดรองร่มมารองไว้ข้างใต้', en: 'My raincoat was the only thing on the stand, and it had made a small puddle on the floor. I pulled the umbrella tray across to catch the drips.' },
+  'a.frontdoor': { th: 'ฉันล็อกประตูหน้าไว้แล้วเพราะลมพัดจนมันกระพืออยู่ตลอด หน้าประตูมีพรมเช็ดเท้าผืนหนาวางอยู่ เหยียบแล้วรู้สึกว่าข้างใต้มีอะไรแข็งๆ นูนขึ้นมา คงเป็นหัวตะปู', en: 'I had locked the front door, because the wind kept rattling it. There was a thick mat in front of it, and when I trod on it I could feel something hard underneath, a nail head most likely.' },
+  'a.guestbook': { th: 'สมุดเยี่ยมเล่มหนาวางเปิดอยู่ที่หน้าสุดท้ายของฤดู มีเด็กคนหนึ่งเขียนว่าชอบตุ๊กตาแต่ไม่ชอบบ่อน้ำ แล้วพ่อเขาก็เขียนต่อข้างล่างว่าขอโทษเรื่องที่ลูกร้องไห้', en: 'The visitors\' book lay open at the last page of the season. A child had written that she liked the dolls but not the well, and underneath her father had written that he was sorry about the crying.' },
+  'a.lane.hall': { th: 'ไม่ต้องรีบนะครับ เทปมันรอเราได้ คนส่วนใหญ่เดินเร็วเกินไป แล้วก็ไม่ได้เห็นอะไรเลย', en: 'No need to hurry. The tape will wait for us. Most people go round much too fast, and then they haven\'t seen a thing.' },
+
+  // ---- the parlour ----
+  'a.par.tape.1': { th: 'จุดที่สอง ห้องรับแขก ขอให้ยืนบนหมุด หันหน้าไปทางผนังด้านใน กัปตันอีไลอัส ทอลลิเวอร์ วาดเมื่อปี 1851 ตอนอายุสี่สิบเจ็ด', en: 'Stop two, the parlour. Please stand on the marker and face the inner wall. Captain Elias Tolliver, painted in 1851, at the age of forty-seven.' },
+  'a.par.1': { th: 'กัปตันในรูปหน้าดุเหมือนคนที่เพิ่งโดนถามเรื่องเงิน ฉันลองเอนตัวไปทางซ้ายทีขวาที เขาก็ยังมองมาที่ฉันอยู่ดี แล้วก็ได้ยินคุณเลนหัวเราะ', en: 'The captain looked as cross as a man who has just been asked about money. I leaned to the left and then to the right, and either way he was still looking at me. Then I heard Mr. Lane laugh.' },
+  'a.par.lane.1': { th: 'ทุกคนทำแบบนี้หมดเลยครับ เด็กๆ นี่ถึงกับวิ่งข้ามห้องเพื่อหนีเขา', en: 'Everybody does that. The children run right across the room to get away from him.' },
+  'a.par.lane.2': { th: 'มันเป็นเพราะรูปมันแบนครับ ถ้าวาดให้มองตรงมาแล้ว คุณจะไปยืนตรงไหนมันก็มองตรงมาอยู่อย่างนั้น ถ้าเป็นคนจริงๆ พอคุณเดินอ้อมไปข้างๆ ก็ต้องเห็นหูเขาแล้ว', en: 'It\'s because a picture is flat. Paint a man looking straight at you, and he\'ll look straight at you wherever you go and stand. With a real person, you walk round to the side and you see his ear.' },
+  'a.par.2': { th: 'ฉันไม่เคยคิดเรื่องนี้มาก่อนเลย ทั้งที่บ้านแม่ก็มีรูปพระเยซูที่มองตามฉันไปถึงห้องน้ำ ฉันเล่าให้เขาฟัง เขาหัวเราะอีก แล้วเราก็ติ๊กของในห้องนั้นจนครบโดยคุยกันไปเรื่อยๆ', en: 'I had never thought about it before, though my mother has a picture of Jesus that used to watch me all the way to the bathroom. I told him about it and he laughed again, and we got through everything on the list for that room, talking as we went.' },
+  'a.portrait': { th: 'กรอบทองหนักมากจนต้องใช้ตะขอเรือยึดกับผนัง ในบัญชีเขียนว่ารูปนี้ไม่เคยถูกย้ายออกจากห้องเลย', en: 'The gilt frame was so heavy that it was held to the wall with ship\'s hooks. According to the list, the picture had never once been moved out of the room.' },
+  'a.ship': { th: 'เรือจำลองบนหิ้งเตาผิงทำละเอียดจนเห็นถังน้ำบนดาดฟ้า ใบบัญชีให้นับเสากระโดงด้วย ฉันนับได้สามเสา ครบตามที่เขียนไว้', en: 'The model ship on the mantelpiece was so finely made that there were water casks on the deck. The list even wanted the masts counted. I made it three, which was right.' },
+  'a.armchair': { th: 'เก้าอี้นวมบุหนังขึ้นเงาตรงที่วางแขนเพราะมีคนนั่งมาเป็นร้อยปี ตอนนี้มีป้ายห้ามนั่งเสียบอยู่ ฉันยืนมาทั้งวันแล้วเลยมองมันนานหน่อย', en: 'The arms of the leather chair had gone shiny from a hundred years of people sitting in it. Now there was a card on the seat asking you not to. I had been on my feet all day, and I looked at that chair for rather a long time.' },
+  'a.lane.parlour': { th: 'ถ้าเมื่อยก็พักก่อนได้นะครับ ยืนตรงนั้นแหละ แสงโคมกำลังดี', en: 'Do stop for a rest if your feet hurt. Just there is fine. The lamp\'s very good, just there.' },
+
+  // ---- the dining room ----
+  'a.din.tape.1': { th: 'จุดที่สาม ห้องอาหาร โต๊ะจัดไว้สำหรับหกคน เหมือนคืนวันที่ 12 พฤศจิกายน 1853 ซึ่งเป็นคืนสุดท้ายที่ครอบครัวนั่งกินข้าวพร้อมกัน ขอให้ยืนบนหมุด แล้ววางมือไว้ข้างตัว', en: 'Stop three, the dining room. The table is laid for six, as it was on the night of November the twelfth, 1853, the last time the family sat down together. Please stand on the marker, with your hands at your sides.' },
+  'a.din.1': { th: 'ฉันดูปฏิทินในหัวแล้วบอกคุณเลนว่าวันนี้ก็วันที่ 12 พฤศจิกายนพอดี เขาบอกว่าใช่ครับ แล้วถามว่าเย็นนี้ฉันกินอะไรมาหรือยัง ฉันกินแค่ขนมปังกรอบในรถ เขาเลยเล่าเรื่องซุปหอยที่คนแถวนี้ทำกัน ฟังแล้วท้องฉันร้องดังจนอายเขา', en: 'I worked out the date in my head and told Mr. Lane that today was the twelfth of November too. He said yes, it was, and asked if I had eaten. I had only had crackers in the car. So he told me about the chowder they make around there, and my stomach growled so loudly that I was embarrassed.' },
+  'a.din.lane.1': { th: 'ต้องใส่มันฝรั่งก่อนครับ แล้วค่อยใส่หอย ถ้าใส่พร้อมกันหอยจะเหนียว คนเขาบอกผมมาแบบนี้ทุกคนเลย', en: 'Potatoes first, and then the clams. Put them in together and the clams go tough. Everybody\'s always told me so.' },
+  'a.table': { th: 'จานหกใบ แก้วหกใบ เก้าอี้หกตัวเสียบเข้าโต๊ะเรียบร้อย มีเชือกกั้นไว้รอบโต๊ะ ฉันยืนนับจากตรงหมุดแล้วติ๊กไปทีละบรรทัด', en: 'Six plates, six glasses, and six chairs pushed in neatly. There was a rope all the way round, so I counted from the marker and ticked them off line by line.' },
+  'a.sideboard': { th: 'ในตู้มีช้อนส้อมเงินสามสิบหกชิ้น เรียงด้ามไปทางเดียวกันหมด ฉันนับสองรอบเพราะรอบแรกมัวแต่ฟังเรื่องซุป', en: 'There were thirty-six pieces of silver in the sideboard, all with their handles pointing the same way. I had to count them twice, because the first time I was listening to the soup.' },
+  'a.lane.dining': { th: 'แม่คุณทำกับข้าวเก่งไหมครับ เล่าให้ผมฟังหน่อยสิ ผมชอบฟัง', en: 'Is your mother a good cook? Tell me about it. I like to hear.' },
+
+  // ---- the chart room ----
+  'a.cha.tape.1': { th: 'จุดที่สี่ ห้องแผนที่ กัปตันใช้เวลาสิบเอ็ดปีหยั่งความลึกของอ่าวหน้าบ้าน ตัวเลขทุกตัวบนแผนที่คือเชือกหนึ่งเส้นที่หย่อนลงไปจนถึงก้นทะเล', en: 'Stop four, the chart room. The captain spent eleven years sounding the bay in front of this house. Every number on the chart is a line let down until it touched the bottom.' },
+  'a.cha.1': { th: 'บนแผนที่มีตัวเลขเล็กๆ เต็มไปหมดเหมือนมีคนทำเมล็ดพริกไทยหก ฉันนึกภาพผู้ชายคนหนึ่งนั่งเรือออกไปหย่อนเชือกทุกวันอยู่สิบเอ็ดปี แล้วก็คิดว่าเมียเขาคงมีเรื่องอยากบ่นเยอะ', en: 'The chart was covered in tiny numbers, as though somebody had spilled pepper on it. I thought about a man rowing out to let down a line every day for eleven years, and I thought his wife must have had a lot to say about it.' },
+  'a.chart': { th: 'ในบัญชีให้ดูแค่ว่ากระจกหน้าแผนที่แตกหรือเปล่า กระจกไม่แตก แต่มีรอยนิ้วมือเด็กอยู่ตรงกลางอ่าวพอดี ฉันเลยเอาแขนเสื้อเช็ดให้', en: 'The list only wanted to know if the glass over the chart was cracked. It was not, but there was a child\'s fingerprint right in the middle of the bay, and I rubbed it off with my sleeve.' },
+  'a.keybox.1': { th: 'ข้างแผนที่มีตู้กุญแจเหล็กใบเล็กที่ต้องหมุนเลขสี่ตัว มีคนแปะเทปกาวเขียนไว้ว่า ตัวเลขของกัปตัน ดูในแผ่นพับ', en: 'Next to the chart was a small iron key cabinet with four number wheels. Somebody had stuck a strip of tape on it that said, The captain\'s numbers, see leaflet.' },
+  'a.keybox.lane': { th: 'ตู้นั้นผมช่วยไม่ได้จริงๆ ครับ คุณต้องเปิดเอง', en: 'I\'m afraid I can\'t help you with that one. You\'ll have to open it yourself.' },
+  'a.keybox.open': { th: 'ตู้เปิดออก ข้างในมีกุญแจอยู่ดอกเดียว เป็นกุญแจห้องใต้ดินที่ฉันต้องใช้ตอนไปจุดสุดท้าย', en: 'The cabinet came open, and there was a single key inside. It was the one for the cellar, which I would need for the last stop.' },
+  'a.keybox.after': { th: 'ตู้กุญแจว่างแล้ว ฉันปิดฝาแล้วหมุนเลขทิ้งไว้ตามเดิม เพราะคนต่อไปที่มาตรวจก็คงต้องเปิดแบบเดียวกัน', en: 'The key cabinet was empty now. I shut it and spun the wheels, since whoever came to check it next would have to do the same.' },
+  'a.lane.chart': { th: 'ผมชอบห้องนี้ครับ ชอบตรงที่เขาอยากรู้ว่ามันลึกแค่ไหน แล้วก็หย่อนเชือกลงไปถามมันดีๆ', en: 'I\'m fond of this room. He wanted to know how deep it was, so he let down a line and asked it nicely.' },
+
+  // ---- the nursery ----
+  'a.nur.tape.1': { th: 'จุดที่ห้า ห้องเด็ก ลูกสาวของกัปตันมีตุ๊กตาเก้าตัว แต่ละตัวมีชื่อและมีที่ของตัวเอง ขอให้ยืนบนหมุด เท้าชิดกัน', en: 'Stop five, the nursery. The captain\'s daughter had nine dolls. Each had its name, and each had its place. Please stand on the marker, with your feet together.' },
+  'a.nur.1': { th: 'ห้องนี้เพดานเตี้ยและหนาวกว่าห้องข้างล่าง ฉันยืนเท้าชิดเหมือนตอนถ่ายรูปนักเรียน ฉันไม่ชอบถ่ายรูปมาตั้งแต่เด็กเพราะหลับตาทุกรูป แม่ต้องเขียนชื่อไว้ข้างหลังให้คนรู้ว่าคนไหนคือฉัน พอเล่าให้คุณเลนฟังเขาก็ตั้งใจฟังมาก', en: 'It had a low ceiling and was colder than the rooms downstairs. I stood with my feet together, the way you do for a school photograph. I have hated having my picture taken since I was small, because my eyes are shut in every one, and my mother had to write my name on the back so that people would know which was me. I told Mr. Lane about it, and he listened very carefully.' },
+  'a.nur.lane.1': { th: 'น่าเสียดายนะครับ หน้าอย่างคุณน่าจะมีรูปดีๆ สักรูปหนึ่ง', en: 'Now that\'s a pity. There ought to be one good one of a face like yours.' },
+  'a.dolls': { th: 'ตุ๊กตาเก้าตัวนั่งพิงกันอยู่บนชั้น ตัวหนึ่งไม่มีรองเท้า อีกตัวผมแหว่งเพราะโดนกรรไกร ฉันก็เคยตัดผมตุ๊กตาแบบนั้นเหมือนกันแล้วโดนตีมือ', en: 'Nine dolls sat leaning against each other on the shelf. One had lost its shoes, and another had a gap in its hair where somebody had been at it with scissors. I did that to a doll once and got my hand slapped.' },
+  'a.cot': { th: 'เตียงเล็กจนฉันคงนอนได้แค่ครึ่งตัว ผ้าห่มเย็บจากเศษผ้าเรือใบ บัญชีเขียนว่าสภาพดี ฉันก็เขียนตามว่าสภาพดี', en: 'The bed was so small that only half of me would have fitted in it. The quilt was made from scraps of sailcloth. The list said good condition, so I put good condition too.' },
+  'a.lane.nursery': { th: 'บันไดขึ้นหอดูเรืออยู่หลังประตูเล็กนั่นครับ ระวังขั้นที่สาม ใครๆ ก็สะดุดขั้นนั้น', en: 'The stairs to the lookout are behind that little door. Mind the third step. It catches everybody.' },
+
+  // ---- the lookout ----
+  'a.cup.tape.1': { th: 'จุดที่หก หอดูเรือ ภรรยากัปตันขึ้นมายืนตรงนี้ทุกเย็นเพื่อรอดูใบเรือ ขอให้ยืนบนหมุด หันหน้าออกทะเล ไม่ต้องรีบครับ', en: 'Stop six, the lookout. The captain\'s wife stood here every evening to watch for a sail. Please stand on the marker and face the sea. Take as long as you like.' },
+  'a.cup.1': { th: 'ข้างบนมีแค่ห้องกระจกแคบๆ กับประตูเปิดออกระเบียง หมอกลงจนมองไม่เห็นทะเลเลย ได้ยินแต่เสียงคลื่นอยู่ข้างล่าง คุณเลนขึ้นมาถึงก่อนฉันและยืนอยู่ตรงมุมระเบียง ฉันแซวว่าเขาเดินเร็วกว่าฉันอีก ส่วนฉันหอบจนพูดแทบไม่ออก', en: 'There was only a narrow glass room up there, and a door out to the balcony. The fog was so thick that I could not see the sea at all, only hear it down below. Mr. Lane had got there before me and was standing at the corner of the balcony. I told him he was quicker on his feet than I was. I was so out of breath I could hardly say it.' },
+  'a.rail': { th: 'ราวไม้สูงถึงอกฉันพอดี ในบัญชีให้ลองเขย่าดูด้วยว่าโยกไหม ฉันเขย่าแรงๆ สองทีมันก็ไม่ขยับ เลยเขียนลงไปว่าแน่นดี', en: 'The wooden rail came up to my chest. The list said to shake it and see if it was loose, so I gave it two good shakes. It did not move, and I wrote down that it was firm.' },
+  'a.telescope': { th: 'กล้องส่องทางไกลตั้งอยู่บนขา หันออกไปทางปากอ่าว ฉันลองก้มดูเห็นแต่หมอกสีเทา กับขนตาของตัวเอง', en: 'The telescope stood on its legs and pointed out at the mouth of the bay. I bent down and had a look, and saw grey fog and my own eyelashes.' },
+  'a.lane.cupola': { th: 'คืนที่ฟ้าเปิดมองจากตรงนี้สวยมากครับ เดี๋ยวดึกๆ หมอกก็คงไป', en: 'It\'s a wonderful sight from here on a clear night. I expect the fog will be gone later on.' },
+
+  // ---- the cistern ----
+  'a.cis.locked': { th: 'ประตูลงห้องใต้ดินล็อกอยู่ รูกุญแจใหญ่จนเอานิ้วก้อยสอดเข้าไปได้ มีลมเย็นๆ พัดออกมาจากข้างใน', en: 'The cellar door was locked. The keyhole was so big that I could have put my little finger in it, and there was cold air coming out.' },
+  'a.cis.tape.1': { th: 'จุดที่เจ็ด บ่อเก็บน้ำ ขุดลงไปในหินใต้บ้านเมื่อปี 1822 ไม่มีบันทึกว่าลึกเท่าไร ขอให้ยืนบนหมุด ก้มหน้าลงช้าๆ แล้วคุณจะเห็นตัวเอง', en: 'Stop seven, the cistern, cut into the rock beneath the house in 1822. There is no record of how deep it is. Please stand on the marker, lower your head slowly, and you will see yourself.' },
+  'a.cis.1': { th: 'ฉันส่องไฟฉายลงไป น้ำนิ่งมาก แต่แสงไฟฉายสะท้อนเข้าตาจนเห็นตัวเองเป็นแค่เงา ผมเปียกๆ ลู่ติดหัวหมดแล้ว ฉันเลยเอานิ้วสางผมไปด้วยเพราะไหนๆ ก็มีกระจกให้ใช้', en: 'I shone the flashlight down. The water was quite still, but the light shone back in my eyes and I was only a dark shape, with wet hair plastered to its head. I combed it out with my fingers a bit, since there was a mirror going.' },
+  'a.cis.tape.2': { th: 'จบการนำชมเพียงเท่านี้ ขอบคุณที่ยืนนิ่งๆ ให้เรา', en: 'This is the end of the tour. Thank you for standing so still for us.' },
+  'a.cis.2': { th: 'ปุ่มเล่นเด้งขึ้นมาดังแป๊ก ฉันติ๊กถังไม้เป็นชิ้นสุดท้าย เลขที่ 211 พอพลิกบัญชีดูถึงเห็นว่ายังมีอีกครึ่งเล่ม เป็นช่องให้กรอกสภาพด้านข้างกับด้านหลังของของทุกชิ้นที่เพิ่งติ๊กไป', en: 'The play button popped up with a clack. I ticked off the wooden bucket, the last thing on the list, number 211. Then I turned the page and found there was another half to go, with spaces for what the sides and back were like on every single thing I had just ticked.' },
+  'a.bucket': { th: 'ถังไม้ผุจนมองทะลุได้ เชือกที่ผูกไว้ยาวมาก ขดกองอยู่สูงเกือบถึงเข่าฉัน', en: 'The bucket was so rotten that you could see through it. The rope tied to it was very long, and lay coiled in a heap that came nearly up to my knee.' },
+  'a.lane.cistern': { th: 'เหนื่อยไหมครับ คุณทำได้ดีมากเลยนะ ยืนตรงทุกจุดเลย คนส่วนใหญ่เขาไม่ค่อยยอม', en: 'Are you tired? You did very well, you know. Right on the marker every time. Most people won\'t.' },
+
+  // ---- the kitchen, between the sides ----
+  'a.kit.closed': { th: 'หลังประตูบานนี้เป็นครัว ไม่ได้อยู่ในทัวร์ ฉันตั้งใจว่าเดินครบเจ็ดจุดแล้วค่อยมานั่งพัก', en: 'The kitchen was behind this door. It was not part of the tour, and I meant to get all seven stops done first and then come and sit down.' },
+  'a.kit.1': { th: 'ครัวหลังบ้านไม่ได้เปิดให้คนเข้าชม เลยมีของธรรมดาๆ อย่างปฏิทินธนาคารกับตู้เย็นที่ครางดังมาก พื้นเป็นเสื่อน้ำมันลายตาราง คุณเลนเดินมาส่งแค่หน้าประตู ฉันชวนเขาเข้ามากินชาด้วยกัน', en: 'The back kitchen was not open to visitors, so it had ordinary things in it, like a calendar from the bank and a refrigerator that hummed very loudly. The floor was checked linoleum. Mr. Lane came with me only as far as the door. I asked him in for a cup of tea.' },
+  'a.kit.lane.1': { th: 'เชิญเลยครับ ในนั้นไม่ใช่ที่ของผม เดี๋ยวคุณพักเสร็จแล้วเราค่อยไปต่อกัน', en: 'You go ahead. It\'s not my place, in there. We\'ll carry on when you\'ve had your rest.' },
+  'a.kit.2': { th: 'ในตู้เย็นมีแซนด์วิชไข่ห่อกระดาษไว้ให้หนึ่งชิ้น ฉันกินหมดภายในสามคำ ชงชาแล้วนั่งเหยียดขาบนเก้าอี้อีกตัว ข้างนอกฝนยังตกอยู่ ฉันนึกขึ้นได้ว่าไม่ได้คุยกับใครนานขนาดนี้มาหลายเดือนแล้ว', en: 'There was an egg sandwich in the refrigerator, wrapped in paper for me. I ate it in about three bites, made some tea and put my feet up on the other chair. It was still raining outside. It came to me that I had not talked to anybody for this long in months.' },
+  'a.kit.3': { th: 'ก่อนลุกไปทำต่อฉันพลิกตลับเทปดูเล่นๆ หน้า B ไม่มีใครเขียนอะไรไว้ แต่มองเห็นเนื้อเทปอยู่เต็มม้วน บ้านหลังใหญ่แบบนี้มีเสียงอะไรอยู่ในหูบ้างก็ยังดีกว่าเงียบๆ ฉันเลยใส่กลับเข้าไปแล้วกดเล่น', en: 'Before I got up I turned the cassette over, just to see. Nobody had written on side B, but the reel was full. In a house that size it is better to have something in your ears than nothing, so I put it back in and pressed play.' },
+
+  // ==== side B ====
+  'b.wake.1': { th: 'หน้า B เงียบอยู่นานจนฉันนึกว่าเป็นเทปเปล่า ฉันหนีบบัญชีเดินออกจากครัวมาถึงโถงแล้วถึงได้ยินเสียงเขา มันเริ่มที่จุดแรกใหม่เหมือนหน้า A', en: 'Side B was quiet for so long that I thought it was blank. I had tucked the list under my arm and got as far as the hall before I heard his voice. It started again from the first stop, just like side A.' },
+  'b.wake.2': { th: 'คราวนี้ฉันต้องเข้าไปดูของใกล้ๆ เลยปลดเชือกแดงออกทุกห้อง พาดไว้กับเสา จะได้เดินไปดูด้านข้างกับด้านหลังได้', en: 'This time I had to look at things close up, so in every room I took down the red rope and hung it over its post. That way I could get round to the sides and the backs.' },
+
+  // ---- hall b ----
+  'b.hall.tape': { th: 'จุดที่หนึ่ง ผู้มาเยือน สูงห้าฟุตหกนิ้ว ผมสีน้ำตาล ยังไม่แห้งดี ขอให้ลดไหล่ซ้ายลงนิดหนึ่งครับ สายสะพายเลื่อน', en: 'Stop one. Visitor, five feet six inches, brown hair, not quite dry. Please lower your left shoulder a little. The strap is slipping.' },
+  'b.hall.1': { th: 'ฉันจับสายเครื่องเล่นเทปบนไหล่ซ้ายดันขึ้นไปให้เข้าที่ นึกว่าคนที่นี่คงอัดไว้แกล้งคนมาทำงานใหม่ เลยหัวเราะออกมาคนเดียว แล้วก็เดินไปดูด้านหลังโต๊ะขายตั๋ว ในบัญชีให้ดูว่ามีปลวกหรือเปล่า', en: 'I took hold of the strap on my left shoulder and pushed it back up where it belonged. I supposed they had made this side to tease whoever was new, and I laughed out loud by myself. Then I went to look at the back of the ticket desk. The list wanted to know if there was any woodworm.' },
+  'b.floor': { th: 'พอก้มดูขาโต๊ะถึงเห็นว่าพื้นโถงมีฝุ่นจับอยู่เป็นแผ่น คงไม่มีใครกวาดตั้งแต่ปิดฤดู รอยรองเท้าฉันย่ำไปมาเต็มไปหมด จากประตูไปที่โต๊ะ จากโต๊ะไปที่หมุด แล้วก็ไปทุกห้อง ตรงเชิงบันไดฝุ่นยังเรียบอยู่เลย', en: 'When I bent down to see the legs I noticed that there was a whole skin of dust on the hall floor. I suppose nobody had swept since the season ended. My shoes had tramped all over it, from the door to the desk, from the desk to the marker, and off to every room. At the foot of the stairs the dust was still smooth.' },
+  'b.coat': { th: 'เสื้อกันฝนเกือบแห้งแล้ว น้ำในถาดรองร่มมีนิดเดียว ฉันล้วงดูว่ากุญแจรถยังอยู่ในกระเป๋า แล้วก็ปล่อยแขวนไว้ก่อน', en: 'My raincoat was nearly dry, and there was only a little water in the umbrella tray. I felt in the pocket to see that the car keys were there, and left it hanging for now.' },
+  'b.frontdoor': { th: 'ประตูหน้ายังล็อกอยู่ พรมเช็ดเท้าเลื่อนไปจากที่เดิมนิดหน่อย ฉันคงเตะโดนตอนเดินผ่าน เลยเอาเท้าเขี่ยให้มันกลับมาตรงประตู', en: 'The front door was still locked. The mat had moved a little from where it was, and I must have kicked it on my way past. I nudged it back in front of the door with my foot.' },
+  'b.guest.1': { th: 'บัญชีให้ดูสันสมุดเยี่ยมด้วย พอฉันยกขึ้นมาก็มีกระดาษเก่าหลุดออกมาสี่แผ่น เป็นหน้าที่ขาดจากเล่มก่อนๆ ต้องเรียงตามปีแล้วสอดคืนให้ถูกที่', en: 'The list asked about the spine of the visitors\' book as well. When I lifted it, four old sheets slid out, pages that had come loose from earlier volumes. I had to put them in order by year and tuck them back in.' },
+  'b.guest.2': { th: 'ฉันอ่านไปด้วยตอนสอดกลับเข้าไป แต่ละแผ่นลายมือไม่เหมือนกันเลย บางแผ่นหมึกจางจนต้องเอียงหาแสง แล้วก็ปิดสมุดวางไว้ตรงมุมโต๊ะตามเดิม', en: 'I read them as I put them back. They were all in different hands, and on some the ink was so faint that I had to tilt the page to the light. Then I shut the book and set it on the corner of the desk where it had been.' },
+  'b.guest.after': { th: 'สมุดเยี่ยมปิดอยู่ที่มุมโต๊ะ หน้าของปีนี้ยังว่างอีกครึ่งหน้า มีปากกาผูกเชือกวางไว้ให้ข้างๆ', en: 'The visitors\' book lay shut on the corner of the desk. Half of this year\'s page was still empty, and there was a pen on a string beside it.' },
+  'b.lane.hall': { th: 'คนเขาเขียนกันยาวๆ เลยนะครับ ผมอ่านเองไม่ได้หรอก แต่ก็อยากรู้อยู่เหมือนกันว่าเขาว่ายังไงบ้าง', en: 'They do write a lot, don\'t they? I can\'t read it for myself. But I\'ve always wondered what they say.' },
+
+  // ---- parlour b ----
+  'b.par.tape': { th: 'จุดที่สอง ผู้มาเยือน ยืนด้วยเท้าขวามากกว่าเท้าซ้าย ส้นรองเท้าข้างขวาสึก เคยมีรูปถ่ายดีๆ หรือเปล่า ไม่เคยมี', en: 'Stop two. Visitor, stands more on the right foot than the left. Right heel worn down. Has there ever been a good photograph? There has not.' },
+  'b.par.1': { th: 'ฉันถอดหูฟังลงข้างหนึ่งเพราะคุณเลนกำลังพูดด้วย เขาถามว่าชาอร่อยไหม ในหูอีกข้างเขาก็ยังพูดเรื่องรองเท้าฉันต่อไปเรื่อยๆ ฉันเลยตอบไม่ถูกว่าจะฟังเสียงไหนก่อน', en: 'I pulled one side of the headphones off, because Mr. Lane was talking to me. He was asking if the tea was all right. In my other ear he was still going on about my shoes, and I did not know which of the two to answer first.' },
+  'b.par.lane.1': { th: 'ชาในครัวนั้นเก่าแล้วนะครับ น่าจะตั้งแต่หน้าร้อน กินได้ใช่ไหม', en: 'That tea\'s rather old, you know. Since the summer, I should think. Was it drinkable?' },
+  'b.par.side.1': { th: 'ฉันเดินจากหมุดไปทางหน้าต่าง อ้อมหลังเก้าอี้นวมไปจนถึงข้างเตาผิง จะได้เห็นกรอบรูปจากด้านข้าง คุณเลนคุยเรื่องหน้าร้อนไปตลอดทาง ว่าปีนั้นคนมาเยอะจนต้องต่อแถวถึงถนน', en: 'I walked from the marker towards the window, and then round behind the armchair to the side of the fireplace, so that I could see the frame from the side. Mr. Lane talked about the summer the whole way round, and how there had been so many people one year that the line went out to the road.' },
+  'b.par.side.2': { th: 'ด้านข้างของกรอบทองมีรอยมอดนิดหน่อย มองจากตรงนี้กัปตันแบนเป็นแผ่นบางๆ จมูกหายไปครึ่งหนึ่ง ฉันจดลงไปว่ามีมอด แล้วเงยหน้าขึ้นมาเพราะคุณเลนถามว่าเห็นอะไรบ้าง', en: 'There was a little worm in the side of the gilt frame. From here the captain was only a thin flat strip, with half his nose gone. I wrote down the worm, and looked up because Mr. Lane was asking me what I could see.' },
+  'b.par.lane.2': { th: 'มองจากตรงนั้นเป็นยังไงบ้างครับ', en: 'And how does it look from over there?' },
+  'b.portrait': { th: 'ฉันลองเอามือสอดหลังกรอบดูตามที่บัญชีบอก ข้างหลังมีแต่ผนังกับใยแมงมุม ผ้าใบตึงดีไม่มีรอยขาด', en: 'I put my hand in behind the frame, as the list said to. There was only the wall back there, and cobwebs. The canvas was tight and had no tears in it.' },
+  'b.ship': { th: 'เมื่อหัวค่ำหัวเรือจำลองชี้ไปทางหน้าต่าง ตอนนี้มันชี้มาทางหมุด ฉันเห็นรอยในฝุ่นบนหิ้งเป็นเส้นโค้งๆ เลยเป่าฝุ่นออกแล้วจดว่าฐานหลวม', en: 'Earlier in the evening the bow of the model ship had been pointing at the window, and now it pointed at the marker. There was a curved line in the dust on the mantelpiece. I blew the dust off and wrote down that the base was loose.' },
+  'b.armchair': { th: 'ฉันพลิกเบาะเก้าอี้นวมขึ้นดูแล้วเจอกิ๊บติดผมกับเหรียญสิบเซนต์ปี 1944 เลยวางคืนไว้ที่เดิม เพราะไม่รู้ว่านับเป็นของในบ้านหรือเปล่า', en: 'I turned up the cushion of the armchair and found a hairpin and a dime from 1944. I put them back where they were, since I did not know whether they counted as part of the house.' },
+
+  // ---- dining b ----
+  'b.din.tape': { th: 'จุดที่สาม ผู้มาเยือน กินขนมปังกรอบกับแซนด์วิชไข่ วางมือไว้ข้างตัวอย่างที่ขอ เราชอบคนที่ฟัง', en: 'Stop three. Visitor has eaten crackers, and one egg sandwich. Hands at the sides, as asked. We like the ones who listen.' },
+  'b.din.1': { th: 'ในบัญชีหน้านี้มีรูปถ่ายห้องอาหารแนบไว้ด้วย เป็นรูปที่ถ่ายจากหมุดเมื่อต้นฤดู เขาให้เทียบดูว่าของแต่ละชิ้นยังวางอยู่เหมือนเดิมไหม', en: 'This page of the list had a photograph of the dining room clipped to it, taken from the marker at the start of the season. I was to compare the two and see if everything still stood as it did then.' },
+  'b.din.2': { th: 'ของอยู่ครบทุกชิ้น ฉันเลยเขียนในช่องหมายเหตุว่าครบ แต่วางไม่ตรงกับรูป แล้วก็ดันเก้าอี้ตัวใกล้ที่สุดกลับเข้าโต๊ะให้ พอเดินไปถึงประตูฉันหันกลับมาดู มันก็หันออกมาอีก', en: 'Nothing was missing, so I wrote in the notes that it was all there, but not placed as in the picture. I pushed the nearest chair back in under the table. When I got to the door I looked round, and it was turned out again.' },
+  'b.table': { th: 'เก้าอี้สามตัวด้านหน้าหันหลังให้โต๊ะแล้ว ฉันยืนอยู่บนหมุดก็เห็นหน้าเบาะครบทั้งสามตัว ผ้าปักรูปใบไม้ยังตึงอยู่เลย เหมือนไม่ค่อยมีใครได้นั่ง', en: 'The three chairs in front had their backs to the table. From the marker I could see all three seats. The embroidered leaves on them were still quite tight, as if hardly anybody had ever sat there.' },
+  'b.sideboard': { th: 'ช้อนส้อมสามสิบหกชิ้นยังอยู่ครบ ด้ามหันมาทางฉันทุกด้าม ฉันหยิบช้อนขึ้นมาดูตราหลังช้อนแล้ววางกลับลงไปเบาๆ', en: 'All thirty-six pieces of silver were still there, with every handle pointing at me. I picked up a spoon to see the stamp on the back, and laid it down again gently.' },
+  'b.lane.dining': { th: 'ครอบครัวเขาก็นั่งกันตรงนี้แหละครับ หกคนพอดี คืนนั้นไม่มีใครลุกจากโต๊ะเลย', en: 'This is where the family sat, all six of them. Nobody got up from the table that night.' },
+
+  // ---- chart b ----
+  'b.cha.tape': { th: 'จุดที่สี่ ผู้มาเยือน อายุสามสิบเอ็ดปี หายใจสิบหกครั้งต่อนาที เมื่อครู่นี้สิบสี่ครั้ง', en: 'Stop four. Visitor, thirty-one years of age. Breathes sixteen times in a minute. A little while ago it was fourteen.' },
+  'b.cha.1': { th: 'ฉันถามคุณเลนว่าเทปหน้านี้อัดไว้ให้ใครฟัง เขาบอกว่าให้คนที่ยืนอยู่ตรงนี้ครับ แล้วก็ถามต่อว่าตาฉันเคยออกเรือไหม ฉันเล่าว่าตาฉันกลัวน้ำจนไม่ยอมลงแม้แต่สระในโรงแรม', en: 'I asked Mr. Lane who this side of the tape had been made for. He said it was for whoever was standing here, and then he asked if my grandfather ever went to sea. I told him that my grandfather was so afraid of water he would not even get into a hotel pool.' },
+  'b.chart.1': { th: 'พอไม่มีเชือกกั้นฉันก็ก้มดูแผนที่ได้ใกล้จนจมูกเกือบชนกระจก ตัวเลขถี่ไปหมดทั้งอ่าว มีอยู่ที่เดียวที่ว่าง เป็นวงขนาดเท่าเหรียญ อยู่ริมฝั่งใต้ตัวบ้านพอดี รอบๆ วงนั้นกัปตันหยั่งไว้เกือบยี่สิบครั้ง', en: 'With the rope gone I could get so close to the chart that my nose nearly touched the glass. The numbers were packed in all over the bay, except in one place, a gap about the size of a coin, close to the shore and right under the house. He had let down his line nearly twenty times around the edge of it.' },
+  'b.chart.2': { th: 'ตรงกลางวงมีรอยดินสอเขียนไว้จางมาก เป็นคำว่า เชือกหมด แล้วก็ลงวันที่ไว้เดือนตุลาคม ปี 1853', en: 'In the middle of the gap there was some very faint pencil. It said, Out of line, and a date in October 1853.' },
+  'b.keybox': { th: 'ด้านหลังตู้กุญแจเป็นสนิมนิดหน่อย ฉันจดลงบัญชีแล้วเช็ดมือกับกางเกง', en: 'There was a bit of rust on the back of the key cabinet. I wrote it down and wiped my hands on my trousers.' },
+  'b.lane.chart': { th: 'ตาคุณไม่ลงน้ำเลยหรือครับ แล้วคุณล่ะ ว่ายน้ำเป็นไหม', en: 'So your grandfather never went in at all? And what about you? Can you swim?' },
+
+  // ---- nursery b ----
+  'b.nur.tape': { th: 'จุดที่ห้า ผู้มาเยือน เท้าชิดกัน ดีมาก ลืมตาไว้นะครับ ครั้งนี้เราจะได้รูปที่ลืมตา', en: 'Stop five. Visitor, feet together. Very good. Keep them open, please. This time we shall have one with the eyes open.' },
+  'b.nur.1': { th: 'ฉันกะพริบตาแล้วก็ขยับลงจากหมุด คุณเลนอยู่ตรงข้างเตียงเด็ก เขาถามว่าหนาวหรือเปล่า เพราะเห็นฉันเอาแขนกอดอก', en: 'I blinked, and stepped down off the marker. Mr. Lane was over by the little bed. He asked if I was cold, because he saw I had folded my arms.' },
+  'b.dolls.1': { th: 'ตุ๊กตาเก้าตัวที่เคยนั่งพิงกันตอนนี้ยืนเรียงห่างเท่าๆ กันหมด ฉันยกตัวที่ไม่มีรองเท้าขึ้นมา ใต้เท้ามันมีหมุดทองเหลืองเม็ดเล็กตอกไว้กับชั้น ขนาดราวหัวเข็มหมุด ทุกตัวมีเหมือนกันหมด', en: 'The nine dolls that had been leaning on each other were standing now, all the same distance apart. I lifted the one with no shoes. Under its feet there was a tiny brass marker set in the shelf, about the size of a pinhead. They each had one.' },
+  'b.dolls.2': { th: 'หลังตุ๊กตามีเศษกระดาษหนาๆ ยัดไว้หกชิ้น ขอบขาดเข้ากันได้ ฉันเอาออกมาวางบนเตียงเด็กแล้วค่อยๆ ต่อดู', en: 'Behind the dolls somebody had stuffed six pieces of stiff paper with torn edges that matched. I laid them on the little bed and started to fit them together.' },
+  'b.plan.1': { th: 'ต่อครบแล้วเป็นผังบ้านเขียนมือ ลงวันที่ปี 1930 ก่อนเปิดให้คนเข้าชมหนึ่งปี ทุกห้องมีวงกลมตรงที่ตอนนี้เป็นหมุด แล้วก็มีลูกศรลากจากผนัง จากเพดาน จากบ่อน้ำ หัวลูกศรทุกเส้นอยู่ที่วงกลม', en: 'Put together, it was a plan of the house, drawn by hand and dated 1930, the year before they let visitors in. In every room there was a circle where the marker is now. There were arrows drawn from the walls, from the ceiling and from the cistern, and the head of every arrow was at the circle.' },
+  'b.plan.2': { th: 'ฉันหยิบแผ่นพับมาเทียบดูทีละห้อง ในแผ่นพับมีเจ็ดจุด ในผังมีแปด วงที่แปดอยู่ในโถง ตรงที่มีพรมเช็ดเท้า ฉันพับผังเก็บใส่กระเป๋ามาด้วยเพราะมันไม่มีอยู่ในบัญชี', en: 'I got out the leaflet and went through it room by room. The leaflet had seven stops, and the plan had eight. The eighth was in the hall, where the doormat was. I folded the plan up and put it in my pocket, because it was not on the list.' },
+  'b.dolls.after': { th: 'ตุ๊กตายืนเรียงกันอยู่ที่เดิม ฉันวางตัวที่ไม่มีรองเท้ากลับลงไปแล้ว แต่วางให้นั่งแบบตอนหัวค่ำ', en: 'The dolls stood in their row. I had put back the one with no shoes, only I had sat it down, the way it was earlier in the evening.' },
+  'b.cot': { th: 'ข้างหลังหัวเตียงมีรอยขีดวัดส่วนสูงด้วยดินสอเจ็ดขีด แต่ละขีดเขียนวันที่ไว้ข้างๆ ทั้งเจ็ดขีดเป็นวันเดียวกัน', en: 'On the back of the headboard were seven pencil marks, the kind you make to see how a child is growing. Each had the date next to it. All seven were the same day.' },
+  'b.lane.nursery': { th: 'หมอกไปแล้วนะครับ ขึ้นไปดูกันไหม ฟ้าแบบนี้ไม่ได้มีบ่อยๆ', en: 'The fog\'s gone. Shall we go up and see? You don\'t often get a sky like this one.' },
+
+  // ---- lookout b ----
+  'b.cup.tape.1': { th: 'จุดที่หก ผู้มาเยือน ขอให้เงยหน้าครับ เงยอีกนิดหนึ่ง ไม่ต้องจับราวก็ได้', en: 'Stop six. Visitor, please look up. A little more. You need not hold the rail.' },
+  'b.cup.1': { th: 'หมอกหายไปหมดแล้ว แต่ฉันมองหาดาวไม่เจอสักดวง ทะเลกับฟ้าดำเท่ากันจนไม่รู้ว่าเส้นขอบอยู่ตรงไหน ราวไม้ที่เคยสูงถึงอกตอนนี้อยู่แค่เอว ฉันจับมันไว้ทั้งสองมือ แล้วรู้สึกว่าส้นเท้าเบาขึ้นเหมือนตอนลิฟต์เริ่มลง', en: 'The fog had gone completely, but I could not find a single star. The sea and the sky were the same black, and there was no telling where one stopped. The rail that had come up to my chest was only at my waist now. I held on to it with both hands, and my heels felt light, the way they do when an elevator starts down.' },
+  'b.cup.lane.1': { th: 'เห็นไหมครับ มันกว้างมากเลย ใครๆ ก็อยากดูให้ถึงข้างบนสุดกันทั้งนั้น', en: 'You see? There\'s such a lot of it. Everybody wants to look right to the top.' },
+  'b.cup.tape.2': { th: 'อีกนิดเดียวครับ', en: 'Just a little more.' },
+  'b.cup.opt.up': { th: 'เงยหน้าขึ้นไปอีก', en: 'Look up a little more' },
+  'b.cup.opt.down': { th: 'ก้มลงมองรองเท้าตัวเอง', en: 'Look down at my shoes' },
+  'b.cup.down': { th: 'ฉันก้มหน้ามองเชือกรองเท้า ข้างซ้ายหลุดอยู่พอดีเลยนั่งยองๆ ลงผูกมันใหม่ ผูกแน่นสองทบแบบที่พ่อสอน พอมือแตะพื้นไม้ฉันก็ไม่อยากลุกขึ้นยืนอีก เลยคลานถอยหลังกลับเข้าประตูไปทั้งอย่างนั้น', en: 'I looked down at my laces. The left one had come undone, so I squatted and tied it again, with a double knot the way my father taught me. Once my hands had touched the boards I did not want to stand up again, and I crawled backwards through the door just as I was.' },
+  'b.cup.after': { th: 'ฉันไม่ได้ออกไปที่ระเบียงอีก ในช่องสภาพราวฉันเขียนลงไปว่าเตี้ย แล้วก็ขีดเส้นใต้ไว้', en: 'I did not go out on the balcony again. In the space for the rail I wrote that it was low, and underlined it.' },
+  'b.telescope': { th: 'กล้องส่องทางไกลหันกลับเข้ามาในห้อง ปลายกล้องอยู่ระดับเดียวกับหน้าฉัน ฉันเอาฝาครอบปิดเลนส์ไว้ให้ ในบัญชีเขียนว่าฝาครอบเป็นชิ้นหนึ่งต่างหาก', en: 'The telescope had been swung round to point into the room, and the end of it was level with my face. I put the cap on the lens. The cap is a separate item on the list.' },
+
+  // ---- cistern b ----
+  'b.cis.tape.1': { th: 'จุดที่เจ็ด ผู้มาเยือน ขอให้ก้มหน้าลงช้าๆ ครับ แล้วเราจะเห็นคุณ', en: 'Stop seven. Visitor, please lower your head slowly, and we shall see you.' },
+  'b.cis.1': { th: 'ฉันลงมาดูขอบบ่อด้านหลังตามบัญชี คุณเลนไม่ได้ลงมาด้วย ฉันส่องไฟลงไปในน้ำ น้ำยังนิ่งเหมือนเดิม เขาอยู่ในนั้น ยืนเอามือแนบข้างตัว ข้างหลังเขาไม่มีอะไรนอกจากสีดำ มีแสงไฟฉายของฉันเป็นดวงเล็กๆ อยู่ตรงหัวเข่าเขา', en: 'I came down to look at the far side of the rim, as the list said. Mr. Lane had not come with me. I shone the flashlight on the water, and it was as still as before. He was in it, standing with his arms at his sides. There was nothing behind him but black, and my flashlight made one small spot of light by his knee.' },
+  'b.cis.2': { th: 'ฉันเอียงตัวไปทางซ้ายเพื่อหาหน้าตัวเอง แล้วก็เอียงไปทางขวา เห็นแต่ไฟฉายขยับตาม', en: 'I leaned to the left to find my own face, and then to the right. Only the flashlight moved.' },
+  'b.cis.tape.2': { th: 'ใกล้อีกนิดครับ ยังเห็นไม่ชัดเลย', en: 'A little closer, please. We can\'t quite make you out.' },
+  'b.cis.opt.near': { th: 'ก้มลงไปใกล้น้ำ', en: 'Bend down to the water' },
+  'b.cis.opt.off': { th: 'ปิดไฟฉาย', en: 'Switch off the flashlight' },
+  'b.cis.off': { th: 'ฉันกดปิดไฟฉาย ทุกอย่างมืดสนิท ได้ยินแต่เสียงหายใจของตัวเองก้องอยู่ในบ่อ ฉันถอยหลังทีละก้าวจนส้นเท้าชนบันไดขั้นแรก แล้วเดินขึ้นไปทั้งมืดๆ อย่างนั้นโดยเอามือไล่ไปตามผนัง', en: 'I switched the flashlight off and it went completely dark. All I could hear was my own breathing, coming back up out of the cistern. I stepped backwards until my heel hit the bottom stair, and then I climbed up in the dark with one hand on the wall.' },
+  'b.cis.after': { th: 'ฉันล็อกประตูห้องใต้ดินแล้วดึงดูอีกทีว่ามันล็อกจริง ของชิ้นที่ 211 ฉันกรอกไปว่าสภาพเหมือนเดิม', en: 'I locked the cellar door and pulled on it to be sure. For item 211 I put that the condition was unchanged.' },
+
+  // ---- kitchen b ----
+  'b.kit.early': { th: 'ฉันเพิ่งพักไปเมื่อกี้เอง ถ้านั่งลงอีกคงหลับคาโต๊ะแน่ เลยคิดว่าทำบัญชีให้เสร็จก่อนดีกว่า', en: 'I had only just had my rest, and if I sat down again I was sure to fall asleep at the table. I thought I had better get the list finished first.' },
+  'b.kit.1': { th: 'ฉันกลับเข้าครัวแล้วปิดประตู มือเย็นจนต้องต้มน้ำอีกรอบ พอยกกาขึ้นจากเตาก็มีกระดาษแผ่นหนึ่งติดก้นกาขึ้นมาด้วย เมื่อหัวค่ำฉันคงวางกาทับมันไว้เอง', en: 'I went back into the kitchen and shut the door. My hands were so cold that I put the water on again. When I lifted the kettle off the stove, a sheet of paper came up with it, stuck to the bottom. I must have set the kettle down on it myself, earlier on.' },
+  'b.letter.1': { th: 'เป็นจดหมายหน้าที่สอง คุณนายดไวเออร์เขียนว่า เรื่องเทป คนที่อัดให้เราคือมิสพาร์จากสถานีวิทยุพอร์ตแลนด์ เธอพูดเร็วไปหน่อยแต่เสียงเพราะมาก อัดไว้หน้าเดียว ถ้าฟังไม่ทันก็กรอกลับได้', en: 'It was page two of the letter. About the tape, Mrs. Dwyer had written: it was recorded for us by Miss Parr, from the radio station in Portland. She goes a little fast, but she has a lovely voice. There is only the one side. Do wind it back if you miss anything.' },
+  'b.letter.2': { th: 'บรรทัดต่อมาเขียนว่า คืนนี้ไม่มีใครอยู่ที่บ้านเลยนะ เข้ามาแล้วอย่าลืมล็อกประตู ถ้าจะออกทางหลังครัวก็ได้ ประตูฝืดหน่อยต้องใช้ไหล่ดัน', en: 'The next line said, There will be nobody at the house tonight, so do remember to lock the door behind you. You can go out by the kitchen if you like. That door sticks, and you have to put your shoulder to it.' },
+  'b.kit.2': { th: 'ฉันอ่านซ้ำอีกรอบแล้วถอดหูฟังวางลงบนโต๊ะ ปุ่มเล่นเด้งขึ้นมาแล้ว เทปหมดม้วนไปตั้งแต่เมื่อไหร่ก็ไม่รู้ ตู้เย็นหยุดคราง ข้างนอกฝนก็หยุดแล้วด้วย', en: 'I read it again, and then I took off the headphones and laid them on the table. The play button was up. I do not know how long ago the tape had run out. The refrigerator had stopped humming, and outside the rain had stopped as well.' },
+  'b.kit.tape': { th: 'ผู้มาเยือนอยู่ในครัว ตรงนั้นเราเห็นไม่ค่อยถนัด ขอเชิญที่โถงหน้าครับ', en: 'Visitor is in the kitchen. We do not see very well in there. Please come through to the front hall.' },
+
+  // ==== after the tape ====
+  'c.kit.1': { th: 'เครื่องเล่นเทปอยู่บนโต๊ะ หูฟังวางอยู่ข้างๆ ฉันไปดูประตูหลังครัว ลองเอาไหล่ดันแล้วมันก็ขยับ ออกไปได้แน่ แต่กุญแจรถอยู่ในเสื้อกันฝนที่โถงหน้า บ้านหลังใกล้ที่สุดต้องเดินไปอีกสี่ไมล์', en: 'The cassette player was on the table with the headphones beside it. I went to look at the back door, and when I put my shoulder to it, it gave. I could get out that way. But the car keys were in my raincoat in the front hall, and it was four miles to the nearest house.' },
+  'c.kit.door.no': { th: 'ประตูหลังเปิดได้แล้ว ลมเย็นลอดเข้ามาตามร่อง แต่ถ้าไม่มีกุญแจรถฉันก็ไปไหนไม่ได้อยู่ดี', en: 'The back door would open now, and cold air was coming in round the edge. But without the car keys there was nowhere I could go.' },
+  'c.kit.table': { th: 'เครื่องเล่นเทปไม่ได้หมุน ฉันแกะถ่านออกมาสองก้อนแล้ววางเรียงไว้ข้างแก้วชา', en: 'The cassette player was not turning. I took the two batteries out and stood them beside my teacup.' },
+  'c.din.1': { th: 'ในห้องอาหารไฟดับแล้ว เหลือแสงจากโถงส่องเข้ามา บนโต๊ะมีจานเจ็ดใบ ฉันเดินชิดผนังไปเรื่อยๆ เอามือแตะไม้กรุผนังไว้', en: 'The lights were off in the dining room, and there was only what came in from the hall. There were seven plates on the table. I kept close to the wall with my hand on the panelling.' },
+  'c.din.tape': { th: 'ผู้มาเยือนเดินชิดผนัง ไหล่ห่อ ขอให้ยืดตัวขึ้นหน่อยครับ', en: 'Visitor is walking close to the wall, shoulders rounded. Please stand up straight.' },
+  'c.par.1': { th: 'ห้องรับแขกเงียบมาก ในกรอบทองเป็นผ้าใบสีเข้ม ไม่มีกัปตัน คุณเลนยืนอยู่ระหว่างฉันกับประตูที่จะออกไปโถง', en: 'It was very quiet in the parlour. There was dark canvas in the gilt frame, and no captain. Mr. Lane was standing between me and the door to the hall.' },
+  'c.par.lane': { th: 'ดึกแล้วนะครับ ฝนก็หยุดแล้ว เดี๋ยวผมเดินไปส่งที่ประตู', en: 'It\'s got late. And look, the rain\'s stopped. I\'ll see you to the door.' },
+  'c.par.tape': { th: 'เหลืออีกจุดเดียวครับ', en: 'There is only one more stop.' },
+  'c.hall.1': { th: 'เสื้อกันฝนยังแขวนอยู่ที่เดิม ฉันหยิบมาแล้วกำกุญแจรถไว้ในมือ ประตูหน้าอยู่ห่างไปแค่สามก้าว ปลดล็อกไว้แล้ว แง้มอยู่นิดหนึ่งจนเห็นหลังคารถฉันจอดอยู่ข้างนอก พรมเช็ดเท้าถูกม้วนไปไว้ข้างๆ ตรงที่เคยมีพรมมีหมุดทองเหลือง', en: 'My raincoat was still on the stand. I took it down and closed my hand round the car keys. The front door was only three steps away. It had been unlocked and stood open a little, enough for me to see the roof of my car outside. The mat was rolled up to one side, and where it had been there was a brass marker.' },
+  'c.hall.tape': { th: 'จุดที่แปด ขอให้ยืนตรงนี้ครับ', en: 'Stop eight. Please stand here.' },
+  'c.hall.lane': { th: 'เชิญเลยครับ อีกก้าวเดียวเอง', en: 'After you. It\'s only one more step.' },
+  'c.hall.opt.front': { th: 'ออกทางประตูหน้า', en: 'Go out by the front door' },
+  'c.hall.opt.back': { th: 'หลับตา แล้วเดินกลับไปทางครัว', en: 'Shut my eyes and go back to the kitchen' },
+  'c.hall.back': { th: 'ฉันไม่เคยลืมตาทันในรูปไหนเลยตั้งแต่เกิดมา ฉันหลับตาลง หันหลังให้ประตู แล้วเอามือซ้ายแตะผนังไว้ จากตรงนี้ถึงครัวฉันเดินมาทั้งคืนแล้ว ผ่านกรอบประตูสามบานก็ถึงเสื่อน้ำมัน', en: 'I have never in my life managed to keep my eyes open for a picture. I shut them, turned my back on the door and put my left hand on the wall. I had been walking from here to the kitchen all night. It was three door frames, and then the linoleum.' },
+  'c.eyes.lane': { th: 'เดี๋ยวก็เดินชนอะไรเข้าหรอกครับ ลืมตาก่อนดีกว่า', en: 'You\'ll walk into something. Do open your eyes.' },
+  'c.eyes.count': { th: 'ผู้มาเยือนเดินมาแล้วสิบเอ็ดก้าว มือซ้ายอยู่บนผนัง', en: 'Visitor has taken eleven steps. Left hand on the wall.' },
+  'c.eyes.lane2': { th: 'ผมก็อยู่ตรงนี้ไงครับ มองหน่อยสิ', en: 'I\'m right here, you know. Have a look.' },
+  'c.eyes.tape': { th: 'ขอให้ลืมตาครับ', en: 'Eyes open, please.' },
+  'c.eyes.done': { th: 'พื้นใต้รองเท้าเปลี่ยนจากไม้เป็นเสื่อน้ำมัน ฉันได้กลิ่นชาแล้วถึงลืมตา ปิดประตูครัวตามหลัง แล้วเอาไหล่กระแทกประตูหลังจนมันเปิด', en: 'The floor under my shoes changed from boards to linoleum. I waited until I could smell the tea before I opened my eyes. Then I shut the kitchen door behind me and threw my shoulder at the back door until it opened.' },
+  'c.eyes.fail': { th: 'เสียงเขาอยู่ใกล้มาก ฉันลืมตา', en: 'His voice was very close. I opened my eyes.' },
+
+  // ---- the last thing told before a game over ----
+  'ov.door': { th: 'ฉันกำกุญแจรถไว้แน่นแล้วก้าวออกไปที่ประตู พื้นใต้รองเท้านูนขึ้นมานิดหนึ่ง ฉันรู้สึกถึงลมจากข้างนอกบนหน้า แล้วเสียงข้างหลังก็บอกว่าดีมากครับ', en: 'I held on tight to the car keys and stepped up to the door. The floor under my shoe rose a little. I could feel the air from outside on my face, and then the voice behind me said, Very good.' },
+  'ov.sky': { th: 'ฉันเงยหน้าขึ้นไปอีกจนตึงคอ มือปล่อยจากราวไปตอนไหนก็จำไม่ได้ ข้างบนไม่มีอะไรให้มองเลย แต่ฉันก็ยังอยากดูต่อ แล้วส้นเท้าก็ลอยขึ้นจากพื้นไม้', en: 'I tipped my head back until my neck pulled. I do not remember when I let go of the rail. There was nothing up there to look at, and still I wanted to go on looking, and then my heels came up off the boards.' },
+  'ov.well': { th: 'ฉันคุกเข่าลงที่ขอบบ่อแล้วก้มลงไปใกล้จนลมหายใจทำให้น้ำเป็นวง เขายังยืนอยู่ในนั้นเหมือนเดิม ปลายผมฉันแตะผิวน้ำ มันไม่เย็นอย่างที่คิด', en: 'I knelt at the rim and bent down until my breath made rings on the water. He was still standing in there just the same. The ends of my hair touched the surface, and it was not as cold as I had expected.' },
+
+  // ---- the ending ----
+  'e.1': { th: 'ตอนฉันออกมาถึงรถฟ้าเริ่มเป็นสีเทาแล้ว ฉันไม่ได้หันกลับไปมองบ้าน บัญชีกับกุญแจบ้านฉันทิ้งไว้บนโต๊ะในครัว รถสตาร์ตติดในครั้งที่สาม แล้วฉันก็ขับออกมาตามถนนเลียบทะเลโดยไม่ได้เปิดวิทยุ', en: 'It was getting grey by the time I reached the car. I did not look back at the house. I had left the list and the house key on the kitchen table. The engine caught on the third try, and I drove off along the shore road with the radio off.' },
+  'e.2': { th: 'พ้นตัวเมืองมาแล้วมีป้ายรถเมล์อยู่ไกลๆ ข้างหน้า มีคนใส่เสื้อคาร์ดิแกนสีน้ำตาลยืนรออยู่คนเดียว ฉันเร่งเครื่องผ่านไปแล้วมองกระจกหลังอยู่แวบหนึ่ง จากนั้นก็มองแต่ถนนไปจนถึงบาธ', en: 'Past the edge of town there was a bus stop, a good way ahead, with one person waiting at it in a brown cardigan. I put my foot down and went by, and looked in the mirror for a second. After that I looked at nothing but the road until I got to Bath.' },
+  'e.3': { th: 'ที่ห้องฉันทุกอย่างยังอยู่เหมือนตอนออกมา จานในอ่างก็ยังไม่ได้ล้าง แมวของห้องข้างๆ นอนขวางอยู่หน้าประตู ฉันเดินเปิดไฟดูทุกห้อง ดูหลังม่าน ดูในกระจกห้องน้ำ ไม่มีใครอยู่เลยนอกจากฉัน', en: 'My apartment was just as I had left it. The dishes were still in the sink, and next door\'s cat was asleep across my doorway. I put on the lights and went through every room. I looked behind the curtains and in the bathroom mirror, and there was nobody there but me.' },
+  'e.4': { th: 'พอสว่างดีฉันก็ชงกาแฟ ยืนรอน้ำเดือดอยู่ตรงหน้าเตา ตรงที่ฉันยืนทุกเช้ามาสามปีแล้ว แดดเข้ามาทางหน้าต่างพอดี ฉันหาวแล้วขยี้ตาไปด้วย', en: 'When it was properly light I made coffee. I stood in front of the stove and waited for the water to boil, where I have stood every morning for three years. The sun was just coming in at the window. I yawned and rubbed my eyes.' },
+  'e.tape.1': { th: 'หันมาทางนี้อีกนิดครับ', en: 'This way a little, please.' },
+  'e.tape.2': { th: 'ดีมาก ลืมตาด้วย', en: 'Very good. And the eyes are open.' },
+
+  // ---- puzzles ----
+  'pz.key': { th: 'ตู้กุญแจ', en: 'The key cabinet' },
+  'pz.key.p': { th: 'หมุนเลขความลึกสี่ตัวของกัปตัน จากปากอ่าวเข้ามาถึงท่า ตามที่เขียนไว้ในแผ่นพับจุดที่สี่', en: 'Set the captain\'s four soundings, from the mouth of the bay in to the wharf. They are in the leaflet, beside stop four.' },
+  'pz.key.near': { th: 'เลขถูกแล้วแต่กลับด้านกัน ต้องเริ่มจากปากอ่าวก่อน', en: 'Those are the right numbers, but the wrong way round. Start at the mouth of the bay.' },
+  'pz.spot': { th: 'เทียบกับรูปในบัญชี', en: 'Compare with the photograph' },
+  'pz.spot.p': { th: 'หาสามอย่างที่ไม่ได้วางเหมือนในรูป', en: 'Find three things that are not as they were in the photograph.' },
+  'pz.spot.a': { th: 'ต้นฤดู', en: 'Start of the season' },
+  'pz.spot.b': { th: 'คืนนี้', en: 'Tonight' },
+  'pz.spot.done': { th: 'เก็บรูปกลับเข้าบัญชี', en: 'Put the photograph back' },
+  'pz.spot.1': { th: 'เก้าอี้ด้านหน้าหันออกมา', en: 'The chairs in front are turned outward.' },
+  'pz.spot.2': { th: 'กรอบรูปเล็กบนตู้หันมาทางหมุด', en: 'The small picture frame is turned toward the marker.' },
+  'pz.spot.3': { th: 'เชิงเทียนเอนมาด้านหน้า', en: 'The candlestick is leaning forward.' },
+  'pz.plan': { th: 'กระดาษหกชิ้น', en: 'Six pieces of paper' },
+  'pz.plan.p': { th: 'สลับชิ้นกระดาษจนต่อกันเป็นแผ่นเดียว', en: 'Swap the pieces until they make one sheet.' },
+  'pz.guest': { th: 'หน้าที่หลุดจากสมุดเยี่ยม', en: 'Loose pages' },
+  'pz.guest.p': { th: 'เรียงจากปีเก่าที่สุดไปใหม่ที่สุด ปีเขียนไว้หน้าข้อความ', en: 'Put them in order, oldest first. The year is written at the start of each.' },
+  'pz.guest.1': { th: '1931 มากับสามี สุภาพบุรุษเสื้อไหมพรมสีน้ำตาลเดินเป็นเพื่อนเราทุกห้อง สุภาพมาก', en: '1931. Came with my husband. The gentleman in the brown cardigan kept us company in every room. Most polite.' },
+  'pz.guest.2': { th: '1946 ลูกชายเพิ่งปลดประจำการ เขาไม่ค่อยพูดกับใคร แต่คุยกับลุงเสื้อน้ำตาลอยู่ตั้งนาน', en: '1946. My boy is just out of the service and hardly speaks to anyone. He talked to the old fellow in brown for ever so long.' },
+  'pz.guest.3': { th: '1969 มาคนเดียว คนนำชมใจดีมาก เขาถามเรื่องของฉันแล้วจำได้ทุกอย่าง', en: '1969. Came on my own. The guide was so kind. He asked all about me and remembered everything.' },
+  'pz.guest.4': { th: '1987 มารอบที่สาม ชายเสื้อคาร์ดิแกนยังอยู่ เขาทักว่าฉันเปลี่ยนทรงผม', en: '1987. My third visit. The man in the cardigan is still here. He noticed I had changed my hair.' },
+  'pz.eyes': { th: 'หลับตา', en: 'Eyes shut' },
+  'pz.eyes.btn': { th: 'หลับตาไว้ (กดค้าง)', en: 'Keep them shut (hold it down)' },
+  'pz.eyes.slip': { th: 'ตาฉันหรี่ขึ้นมานิดหนึ่ง เห็นไหมพรมสีน้ำตาลอยู่ใกล้มาก ฉันหลับตาแน่นกว่าเดิม', en: 'My eyes came open a crack, and there was brown wool very close to them. I shut them tighter.' },
+  'pz.eyes.p': { th: 'กดค้างไว้เพื่อหลับตา จนกว่าจะเดินถึงครัว', en: 'Press and hold to keep your eyes shut until you reach the kitchen.' },
+
+  // ---- endings ----
+  'end.t': { th: 'จบการนำชม', en: 'End of the tour' },
+  'end.1': { th: 'บ้านทอลลิเวอร์เปิดให้เข้าชมอีกครั้งในเดือนพฤษภาคม', en: 'Tolliver House opened again in May.' },
+  'end.2': { th: 'แผ่นพับพิมพ์ใหม่ มีจุดให้ยืนแปดจุด', en: 'There was a new leaflet, with eight places to stand.' },
+  'end.over.t': { th: 'เพิ่มในบัญชี', en: 'Added to the inventory' },
+  'end.over.1': { th: 'รายการที่ 212', en: 'Item 212.' },
+  'over.door.1': { th: 'รายการที่ 212 หญิง ยืน หันหน้าเข้าหาโถง', en: 'Item 212. Woman, standing, facing the hall.' },
+  'over.door.2': { th: 'ในมือขวามีกุญแจรถ สภาพดี', en: 'Car keys in the right hand. Good condition.' },
+  'over.sky.1': { th: 'รายการที่ 212 หญิง ยืน เงยหน้า มองจากด้านบน', en: 'Item 212. Woman, standing, face raised. Seen from above.' },
+  'over.sky.2': { th: 'รองเท้าข้างซ้ายหายไป นอกนั้นสภาพดี', en: 'Left shoe missing. Otherwise good condition.' },
+  'over.well.1': { th: 'รายการที่ 212 หญิง ก้มหน้า มองจากด้านล่าง', en: 'Item 212. Woman, head lowered. Seen from below.' },
+  'over.well.2': { th: 'ผมเปียก ไฟฉายยังติดอยู่', en: 'Hair wet. Flashlight still lit.' },
+  'over.eyes.1': { th: 'รายการที่ 212 หญิง ยืน หน้าตรง', en: 'Item 212. Woman, standing, full face.' },
+  'over.eyes.2': { th: 'ลืมตา', en: 'Eyes open.' },
+};

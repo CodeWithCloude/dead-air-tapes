@@ -136,6 +136,8 @@
   .desk-page { padding: 0.8rem; }
   .desk-chat { inset: 0.3rem 0.3rem auto; width: auto; }
   .stage[data-mode='puzzle']:has(.puzzle[data-kind='spot']) { min-height: min(41rem, 100dvh - 8rem); }
+  /* Four cards or a held picture with its lines: nothing to scroll for. */
+  .stage[data-mode='puzzle']:has(.puzzle:is([data-kind='order'], [data-kind='hold'])) { min-height: min(38rem, 100dvh - 8rem); }
   .spot-pair { grid-template-columns: 1fr; gap: 0.3rem; }
   .spot-pic { width: min(100%, 33dvh); margin-inline: auto; }
 }

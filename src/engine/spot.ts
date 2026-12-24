@@ -51,7 +51,7 @@ export function showSpot(game: Game, puzzle: Spot, box: HTMLElement, head: HTMLE
   };
   /** All found: the last remark stays up until the player goes on. */
   const finish = () => {
-    const next = h('button', { class: 'key key-ok', type: 'button', onclick: solve }, t('spot.done'));
+    const next = h('button', { class: 'key key-ok', type: 'button', onclick: solve }, puzzle.done ? gt(game, puzzle.done) : t('spot.done'));
     leave.replaceWith(next);
     next.focus({ preventScroll: true });
   };

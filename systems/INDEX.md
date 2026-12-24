@@ -31,6 +31,7 @@
 | 09 | `games/water` | Water / น้ำ | Story tape (one ending or a game over). Script and rules written from the user's answers: 7 days without a clock, 9 scenes, 6 items, 6 puzzles (two radio dials, boiling order, holding your breath, house number, looking after Yui), 5 game overs. 45 pictures. No music: the house by the river, birds gone and water dripping from day 5; the radio speaks Japanese (Gemini), subtitled in both languages |
 | 10 | `games/website` | Website / เว็บไซต์ | Story tape, being built: 5 nights without a clock, 8 rooms and a clickable computer, 5 items, 6 puzzles (two codes, spot the difference, holding your breath in the closet or under the bed, and under the table), 4 game overs, three threats typed in the chat that change the house; the player is led to a wrong answer until night 4 (`games/website/CLAUDE.md`, "สองชั้น"). Final pictures, house sound synthesized, one recorded voice line |
 | 11 | `games/a-normal-day` | A Normal Day / วันธรรมดา | Story tape: 5 nights without a clock, 5 rooms, 2 items, 10 hold-and-let-go mini-games and faces to name, 4 game overs; prompts in `systems/prompts/tape-11.md` |
+| 12 | `games/stand-here` | Stand Here / ยืนตรงนี้ | Story tape, built and played start to end: one night in three rounds, 8 rooms, 6 items, 5 puzzles, 4 game overs |
 
 ## Scripts
 | Command | Job |

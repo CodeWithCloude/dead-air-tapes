@@ -1,5 +1,6 @@
 # To do
 
+- [ ] Tape 12 "Stand Here" (`games/stand-here/CLAUDE.md`): built and played start to end in English and Thai; phone only looked at in places. Left: a listen to the three sounds (nobody has heard them); a voice for the tape
 - [ ] Tape 11 "A Normal Day" (`games/a-normal-day/CLAUDE.md`): live; user to say how the sounds and the hold timing feel, and try a real phone
 - [ ] Tape 10 "Website": user play-through and feedback on story, pictures, the chat and the mini-games
 - [ ] Tape 10: user to listen to the house loops (`a-home`, `a-tap`, `a-dead`, synthesized) and the made modem, alert, start-up and dripping sounds; nobody has listened
