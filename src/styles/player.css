@@ -1159,6 +1159,8 @@ button.slot:hover {
 .ending-art[src*="over-table"] { object-position: 50% 28%; }
 .ending-art[src*="over-hall"] { object-position: 50% 0; }
 .ending-art[src*="over-well"] { object-position: 50% 0; }
+.ending-art[src*="over-answer"] { object-position: 50% 22%; }
+.ending-art[src*="over-run"] { object-position: 50% 100%; }
 .ending-art:is([src*="over-door"], [src*="end-nora"]) { object-position: 50% 62%; }
 .tray[hidden] { display: none; }
 

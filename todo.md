@@ -1,5 +1,6 @@
 # To do
 
+- [ ] Tape 13 "The Tree" (`games/the-tree/CLAUDE.md`): live. Left: the user to listen to the 16 voice clips and the made house sounds (Gemini wrote down the clips and every word matches; nobody has listened); a real phone; whether the local, uncommitted `games/retouch/` (rejected story) is deleted
 - [ ] Tape 12 "Stand Here" (`games/stand-here/CLAUDE.md`): built and played start to end in English and Thai; phone only looked at in places. Left: a listen to the three sounds (nobody has heard them); a voice for the tape
 - [ ] Tape 11 "A Normal Day" (`games/a-normal-day/CLAUDE.md`): live; user to say how the sounds and the hold timing feel, and try a real phone
 - [ ] Tape 10 "Website": user play-through and feedback on story, pictures, the chat and the mini-games

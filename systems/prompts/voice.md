@@ -1,6 +1,6 @@
 # Spoken voice
 
-**The video tool is banned** (user, 2026-12-21: too costly). Do not run the steps below or `gemini-job.mjs sound`; they only record how tape 09's radio was made. A tape without another source of speech shows its lines as text.
+**The video tool is banned** (user, 2026-12-21: too costly). **Tape 13 is the exception** (user, 2026-12-25: Gemini voices allowed; the user was told they come from the video tool and approved each test). For any other tape, do not run the steps below or `gemini-job.mjs sound`; they only record how tape 09's radio was made. A tape without another source of speech shows its lines as text.
 
 ## How tape 09's voice was made
 

@@ -32,7 +32,7 @@ node .claude/skills/gemini-media/gemini-job.mjs hear    <audio> <clips> <languag
 7. Where script and picture disagree, change the script.
 
 ## Voice and room sound
-**Do not use `sound` mode: it makes a video, and the user banned that (2026-12-21).** Synthesize room sound; speech: `systems/prompts/voice.md`. What follows is kept for old tapes only.
+**Do not use `sound` mode: it makes a video, and the user banned that (2026-12-21); tape 13's voice was the one exception they allowed.** Synthesize room sound; speech: `systems/prompts/voice.md`. What follows is kept for old tapes only.
 1. One test line, the user listens, then the rest.
 2. `hear` without giving it the script, compare line by line, redo what is wrong.
 3. Pauses for cutting: `ffmpeg -i x.mp4 -vn -af "highpass=f=200,silencedetect=n=-33dB:d=0.35" -f null -`

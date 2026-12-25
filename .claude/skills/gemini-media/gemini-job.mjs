@@ -27,10 +27,48 @@ async function image(prompt, attachments) {
   if (!r.images) throw new Error('no image: ' + (r.text || '').slice(0, 200));
 }
 
+// GeminiBridge's own pick-tool.mjs fails while Chrome lies behind other windows: the page counts as hidden and never draws the menu.
+async function pickTool(want) {
+  const p = await getPage();
+  await p.send('Emulation.setFocusEmulationEnabled', { enabled: true });
+  const draw = () => p.send('Page.captureScreenshot', { format: 'jpeg', quality: 20 });
+  await sleep(300);
+  const press = async (pt) => {
+    await p.send('Input.dispatchMouseEvent', { type: 'mouseMoved', ...pt });
+    await sleep(150);
+    await p.send('Input.dispatchMouseEvent', { type: 'mousePressed', ...pt, button: 'left', buttons: 1, clickCount: 1 });
+    await sleep(120);
+    await p.send('Input.dispatchMouseEvent', { type: 'mouseReleased', ...pt, button: 'left', buttons: 0, clickCount: 1 });
+    await draw();
+  };
+  const item = () => p.call((w) => {
+    const el = [...document.querySelectorAll('[role^="menuitem"], .cdk-overlay-container button')].find((e) => e.innerText.includes(w));
+    const r = el?.getBoundingClientRect();
+    return r?.width ? { x: r.x + r.width / 2, y: r.y + r.height / 2 } : null;
+  }, want);
+  for (let i = 0; i < 3; i++) {
+    let at = await item();
+    if (!at) {
+      const plus = await p.call(() => {
+        const r = [...document.querySelectorAll('button')].find((x) => /เลือกเครื่องมือ|อัปโหลดและเครื่องมือ|upload and tools/i.test(x.getAttribute('aria-label') || ''))?.getBoundingClientRect();
+        return r ? { x: r.x + r.width / 2, y: r.y + r.height / 2 } : null;
+      });
+      if (plus) await press(plus);
+      await sleep(1500);
+      await draw();
+      at = await item();
+    }
+    if (!at) continue;
+    await press(at);
+    await sleep(2000);
+    if (!await item()) return true;
+  }
+  return false;
+}
+
 async function clip(prompt, file) {
   // The video tool has to be picked again in every chat. It speaks any language and records a place; the music tool writes notes.
-  const picked = execFileSync('node', [join(BRIDGE, 'pick-tool.mjs'), 'สร้างวิดีโอ'], { timeout: 40000 }).toString();
-  if (!picked.includes('"picked"')) throw new Error('video tool not picked');
+  if (!await pickTool('สร้างวิดีโอ')) throw new Error('video tool not picked');
   let last = await g.send({ prompt, attachments: [], timeoutSec: 240 });
   const source = async () => (await getPage()).call(() => { const v = [...document.querySelectorAll('video')].filter((x) => x.currentSrc || x.src).pop(); return v ? v.currentSrc || v.src : null; });
   let url = null;

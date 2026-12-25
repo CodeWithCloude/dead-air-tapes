@@ -5,7 +5,7 @@ Web anthology of short analog-horror games (visual novel + point and click). One
 ## Start here
 - Read `systems/INDEX.md` first, then only the file it points to.
 - Stack: Vite + TypeScript, no framework. `npm run dev` (port 5183), `npm run build`, `npm run check`.
-- Skills in `.claude/skills/`: `horror-director` to plan a tape and judge ideas; `visual-novel` for script, routes, saves and reader tools; `game-ui-ux` for HUD and menus; `gemini-media` to make pictures, voice and room sound; `play-tape` to play a tape through before calling it finished.
+- Skills in `.claude/skills/`: `horror-director` to plan a tape and judge ideas; `entity-design` to design an Entity; `visual-novel` for script, routes, saves and reader tools; `game-ui-ux` for HUD and menus; `gemini-media` to make pictures, voice and room sound; `play-tape` to play a tape through before calling it finished.
 
 ## Rules for every tape
 - One folder per game: `games/<id>/` with `CLAUDE.md`, `game.ts`, `text.ts`, `assets/`. The engine (`src/engine/`) is shared; never copy it into a game.
@@ -16,6 +16,7 @@ Web anthology of short analog-horror games (visual novel + point and click). One
 - We are the makers; the player does the interpreting. Place things and leave them: no line, character, note, menu or box text points at the twist, says what the threat is doing, or voices the question the player should be asking.
 - Read `systems/prompts/story-text.md` before writing a line and again after.
 - **Ask before generating pictures** (user, 2026-12-24: it wastes tokens): say how many and why, wait for the yes. A character who stands in several rooms is one cut-out placed by the engine (hotspot `art` + `light`), never a new picture per room.
+- **Designing something new: never attach a picture to Gemini**, words only. It edits the attached picture instead of making a new one (user, 2026-12-25).
 - Look at every picture before it goes in. Sound cannot be heard by Claude: say so and send the user a sample.
 - Never say something works when only a script checked it: say what was played and what was not.
 - Commit and push only when the user says so; a push goes live, so check the site after it. A missing asset stops the whole shelf: no push without `npm run check`.
