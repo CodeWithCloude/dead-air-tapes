@@ -10,8 +10,6 @@ export const ui = {
   },
   'site.shelf': { en: 'On the shelf', th: 'บนชั้นวาง' },
   'site.count': { en: '{n} tape(s) in', th: 'มีเทป {n} ม้วน' },
-  'site.blank': { en: 'Not returned yet', th: 'ยังไม่มีคนเอามาคืน' },
-  'site.blankNote': { en: 'Tape {n} is still out.', th: 'ม้วนที่ {n} ยังไม่กลับมา' },
   'site.foot': {
     en: 'Best with headphones, in a dark room. Progress is kept in this browser only.',
     th: 'แนะนำให้ใส่หูฟังและเล่นในห้องมืด ความคืบหน้าเก็บไว้ในเบราว์เซอร์นี้เท่านั้น',

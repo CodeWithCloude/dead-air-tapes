@@ -15,6 +15,3 @@ export function asset(game: Game, file: string): string {
   if (!url) throw new Error(`Missing asset ${game.id}/assets/${file}`);
   return url;
 }
-
-/** Shelf slots shown after the real tapes, so the shelf reads as a collection in progress. */
-export const BLANK_SLOTS = 2;

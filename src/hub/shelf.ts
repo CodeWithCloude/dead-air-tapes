@@ -1,6 +1,6 @@
 // Home page: the shelf of tapes.
 import { h } from '../dom';
-import { asset, BLANK_SLOTS, games } from '../games';
+import { asset, games } from '../games';
 import { gt, t } from '../i18n';
 import { loadProgress, loadSave } from '../prefs';
 import { endingIds } from '../engine/core';
@@ -46,18 +46,7 @@ function tapeCard(game: Game): HTMLElement {
   );
 }
 
-function blankCard(no: number): HTMLElement {
-  return h(
-    'li',
-    { class: 'tape tape-blank', 'aria-label': t('site.blankNote', { n: pad(no) }) },
-    h('div', { class: 'sleeve' }, h('span', { class: 'sleeve-no' }, t('card.tape', { n: pad(no) }))),
-    h('div', { class: 'label' }, h('p', { class: 'label-tag' }, t('site.blank'))),
-  );
-}
-
 export function mountShelf(root: HTMLElement) {
-  const next = games.length ? games[games.length - 1].tapeNo + 1 : 1;
-  const blanks = Array.from({ length: BLANK_SLOTS }, (_, i) => blankCard(next + i));
   root.replaceChildren(
     h(
       'div',
@@ -71,7 +60,7 @@ export function mountShelf(root: HTMLElement) {
           'section',
           { class: 'shelf', 'aria-labelledby': 'shelf-title' },
           h('div', { class: 'shelf-head' }, h('h2', { id: 'shelf-title' }, t('site.shelf')), h('p', {}, t('site.count', { n: games.length }))),
-          h('ul', { class: 'shelf-row' }, ...games.map(tapeCard), ...blanks),
+          h('ul', { class: 'shelf-row' }, ...games.map(tapeCard)),
         ),
       ),
       siteFooter(),
