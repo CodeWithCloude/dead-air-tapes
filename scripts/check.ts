@@ -72,6 +72,7 @@ function condsOf(game: Game): Cond[] {
   }
   for (const pick of Object.values(game.cast ?? {})) out.push(...condsIn(pick));
   for (const step of stepsOf(game)) if ('when' in step) out.push(step.when);
+  for (const p of game.puzzles) if (p.kind === 'hold' && p.longer) out.push(p.longer.if);
   for (const e of Object.values(game.endings)) for (const part of e.report ?? []) if (part.if) out.push(part.if);
   for (const step of stepsOf(game)) if ('choice' in step) for (const option of step.choice) if (option.if) out.push(option.if);
   return out;

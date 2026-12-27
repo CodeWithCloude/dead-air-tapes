@@ -151,7 +151,7 @@ export type Puzzle = PuzzleBase &
      * Keep still and quiet (tape 09): hold the button for `ms` in all while `art` changes, first to last, and the `sound`
      * cue comes now and then. Letting go early is warned once; the next time runs `fail`.
      */
-    | { kind: 'hold'; ms: number; art: string[]; sound: Sfx; fail: Step[]; /** Text ids: the button, what is said when it slips once, and lines that come one after another while it is held. */ button?: string; slip?: string; lines?: string[]; /** Fills the whole stage, and cannot be stepped away from (tape 14: it is in the room). */ full?: true }
+    | { kind: 'hold'; ms: number; art: string[]; sound: Sfx; fail: Step[]; /** Text ids: the button, what is said when it slips once, and lines that come one after another while it is held. */ button?: string; slip?: string; lines?: string[]; /** Fills the whole stage, and cannot be stepped away from (tape 14: it is in the room). */ full?: true; /** Holds this long instead while `if` holds. */ longer?: { if: Cond; ms: number } }
     /**
      * Hold a look for exactly as long as told (tape 11): each round shows `art` first at rest, then held, with its `line`; the
      * button is kept down for `ms` and let go. The seconds are counted on screen unless the round is `blind`. `good` is said after

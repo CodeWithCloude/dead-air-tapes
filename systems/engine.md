@@ -93,6 +93,8 @@
 - `extra: <n>` on a game puts it on the Mirror World shelf at that place, and its box says "Extra 01" instead of its tape number.
 - Puzzle `scope` (tape 14): a round telescope view over one 4:3 picture, moved by dragging, arrow keys or two buttons. Each of `finds` is a point in percent, kept in the middle for a moment; its `note` is said and its `art`, if any, replaces the picture. Points must lie between 16 and 84 across, 21 and 79 down. It cannot be lost: after 14 seconds it says which way to look.
 - Puzzle `sweep` (tape 14): a searchlight turned from left to right over a dark picture, never back. Something stands at `at` (percent across) once the light has gone 21 past it; turning back shows it from `back`, drawn close. The first time is a warning, the second runs `fail`. The picture is always 4:3, so `at` can be measured on it.
+- `level` also moves every list that goes by night (pictures, music) one place on: a tape with `nights` that only wants to count answers uses flags instead (tape 14).
+- `hold` can last longer while a condition holds: `longer: { if, ms }`.
 - `hold` with `full: true` fills the stage and has no way to step away: for the one moment a tape is built towards.
 - Puzzle `hold`: keep the button (or Space) pressed for `ms` in all while `art` changes; letting go early is warned once, the next time runs `fail`. Optional text ids: `button`, `slip` (the warning) and `lines`, said one after another while it is held (tape 12).
 - Puzzle `care`: rounds of `need` with `options` (first is right, shown shuffled) against a `within` bar; a wrong pick or an empty bar is a miss, the third runs `fail`.

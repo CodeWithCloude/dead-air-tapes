@@ -912,6 +912,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
 
   /** Hold still until it passes. Letting go once is forgiven. */
   function showHold(puzzle: Extract<Puzzle, { kind: 'hold' }>, head: HTMLElement[], message: HTMLElement, leave: HTMLElement) {
+    const ms = puzzle.longer && test(puzzle.longer.if, state) ? puzzle.longer.ms : puzzle.ms;
     let held = 0;
     let down = false;
     let warned = false;
@@ -921,11 +922,11 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     const button = h('button', { class: 'qte-btn hold-btn', type: 'button' }, puzzle.button ? gt(game, puzzle.button) : t('hold.btn'));
     const line = puzzle.lines && h('p', { class: 'pose-line', 'aria-live': 'polite' }, '\u00a0');
     const draw = () => {
-      const src = asset(game, puzzle.art[Math.min(puzzle.art.length - 1, Math.floor((held / puzzle.ms) * puzzle.art.length))]);
+      const src = asset(game, puzzle.art[Math.min(puzzle.art.length - 1, Math.floor((held / ms) * puzzle.art.length))]);
       if (picture.getAttribute('src') !== src) picture.src = src;
-      bar.style.width = `${Math.min(100, (held / puzzle.ms) * 100)}%`;
+      bar.style.width = `${Math.min(100, (held / ms) * 100)}%`;
       if (!line || !held) return;
-      const said = gt(game, puzzle.lines![Math.min(puzzle.lines!.length - 1, Math.floor((held / puzzle.ms) * puzzle.lines!.length))]);
+      const said = gt(game, puzzle.lines![Math.min(puzzle.lines!.length - 1, Math.floor((held / ms) * puzzle.lines!.length))]);
       if (line.textContent !== said) line.textContent = said;
     };
     const press = (on: boolean) => {
@@ -934,7 +935,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       button.classList.toggle('held', on);
       if (paused()) return; // let go under the pause menu: no breath lost, press again to go on
       if (on) return void (message.textContent = '');
-      if (held >= puzzle.ms) return;
+      if (held >= ms) return;
       if (warned) return lose(puzzle);
       warned = true;
       play('wrong');
@@ -945,7 +946,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       held += 100 / pace();
       if ((since += 100) >= 2200) (since = 0), play(puzzle.sound);
       draw();
-      if (held >= puzzle.ms) solve(puzzle);
+      if (held >= ms) solve(puzzle);
     }, 100);
     puzzleStop = () => clearInterval(timer);
     button.addEventListener('pointerdown', (e) => (e.preventDefault(), button.setPointerCapture(e.pointerId), press(true)));

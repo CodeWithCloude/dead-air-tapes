@@ -11,6 +11,7 @@ const frank = as('frank');
 const below = as('below');
 const shore = as('shore');
 const log = as('log');
+const echo = as('echo');
 const cg = (name: string): Step => ({ cg: `${name}.webp`, drawn: true });
 /** A still with one small movement in it, going round. */
 const moving = (name: string, every = 800): Step => ({ cg: `${name}-1.webp`, drawn: true, frames: [`${name}-2.webp`, `${name}-1.webp`], every, loop: true });
@@ -23,21 +24,36 @@ const no = (c: Cond): Cond => ({ not: c });
 const [W1, W2, W3, W4, W5] = [1, 2, 3, 4, 5].map((n) => `night:${n}`);
 const early = any(W1, W2);
 const near = any(W4, W5);
+const told = (n: number): Cond => `flag:told-${n}`;
+/** Told her three times out of the four. */
+const often = any(...[1, 2, 3, 4].map((left) => all(...[1, 2, 3, 4].filter((n) => n !== left).map(told))));
 const spot = (id: string, at: Hotspot['at'], rules: Rule[], show?: Cond): Hotspot => ({ id, name: `hs.${id}`, at, rules, show });
 const way = (to: string, at: Hotspot['at']): Hotspot => ({ id: `go-${to}`, name: `go.${to}`, at, rules: [{ do: [{ go: to }] }] });
 /** The sound of the boat: the wind goes at ten, the engine at midnight, the waves at two; at four only the ice is left. */
 const AIR: Pick = ['a-1.ogg', 'a-2.ogg', 'a-3.ogg', 'a-4.ogg', 'a-5.ogg', 'a-6.ogg'];
 
-/** The call that ends a watch: Shore asks her one question, Owen answers, he reads his entry, and two hours go by. */
-const call = (n: number, answers: [string, string]): Step[] => [
+/**
+ * The call that ends a watch: Shore asks her one question, Owen answers, he reads his entry, and two hours go by.
+ * Telling her what he saw is remembered (`told-<n>`; not `level`, which also moves every list that goes by night): his own words come back at the next watch, and what he has to
+ * hold out against lasts longer. The last boat's log says to tell them only ice.
+ */
+const call = (n: number, seen: string, denied: string): Step[] => [
   { sfx: 'static' }, ...shore(`s.${n}`),
-  { choice: answers.map((a) => opt(a, [])) },
+  { choice: [opt(seen, [{ set: `told-${n}` }]), opt(denied, say(`q.${n}`))] },
   ...say(`w${n}.end`), cg('cg-log'), ...log(`g.${n}`), { sleep: true },
 ];
+const lastCall: Step[] = [
+  { sfx: 'static' }, ...shore('s.5'),
+  { choice: [opt('w5.o.nothing', []), opt('w5.o.silent', [])] },
+  ...say('w5.end'), cg('cg-log'), ...log('g.5'), { sleep: true },
+];
+/** What he told Shore last time, in his own voice. */
+const back = (n: number): Step => ({ when: told(n), then: [{ sfx: 'static' }, ...echo(`e.${n}`), ...say(`e.${n}b`)] });
 
 const arrive: Step[] = [
+  { go: 'bridge' }, ...say('w5.in'),
   cg('cg-rise'), ...say('w5.rise', 'w5.over', 'w5.rise2'),
-  { sfx: 'sting' }, cg('cg-behind'), ...say('w5.glass'),
+  { sfx: 'sting' }, cg('cg-behind'), ...say('w5.glass'), back(4),
   { mark: true }, { puzzle: 'still' },
 ];
 const morning: Step[] = [
@@ -71,20 +87,20 @@ const game: Game = {
     forced: [],
     labels: ['time.1', 'time.2', 'time.3', 'time.4', 'time.5', 'time.6'],
     wake: [
-      [{ mark: true }, { go: 'bridge' }, ...say('w2.1')],
-      [{ mark: true }, { go: 'bridge' }, ...say('w3.1'), ...frank('w3.f1')],
-      [{ mark: true }, { go: 'bridge' }, ...say('w4.1'), ...frank('w4.f1')],
-      [{ mark: true }, { go: 'bridge' }, ...say('w5.1')],
+      [{ mark: true }, { go: 'bridge' }, ...say('w2.1'), back(1)],
+      [{ mark: true }, { go: 'bridge' }, ...say('w3.1'), back(2), ...frank('w3.f1')],
+      [{ mark: true }, { go: 'bridge' }, ...say('w4.1'), ...frank('w4.f1'), back(3)],
+      [{ mark: true }, { go: 'bridge' }, ...say('w5.1', 'w5.go')],
       morning,
     ],
   },
   audio: {
     bed: [],
     music: 0.5,
-    voice: Object.fromEntries([1, 2, 3, 4, 5].flatMap((n) => [[`who.shore|s.${n}`, [`s${n}`, 1]], [`who.log|g.${n}`, [`g${n}`, 1]]])),
+    voice: Object.fromEntries([1, 2, 3, 4, 5].flatMap((n) => [[`who.shore|s.${n}`, [`s${n}`, 1]], [`who.log|g.${n}`, [`g${n}`, 1]], ...(n < 5 ? [[`who.echo|e.${n}`, [`e${n}`, 1]]] : [])])),
   },
   theme: { box: 'rgba(9, 13, 17, 0.9)', edge: '#4f6a78', plate: '#b9c9cf', ink: '#0c1216', text: '#e3e8e8' },
-  cast: { 'who.frank': 'frank.webp' },
+  cast: { 'who.frank': [{ if: early, file: 'frank.webp' }, { file: 'frank-2.webp' }] },
   items: [
     { id: 'cloth', name: 'it.cloth', desc: 'it.cloth.d', icon: 'M4 6c4-2 6 2 10 0s6 0 6 0v12c-4 2-6-2-10 0s-6 0-6 0z' },
     { id: 'key', name: 'it.key', desc: 'it.key.d', icon: 'M7 8a3 3 0 1 0 0.1 0z M10 11h11 M17 11v4 M20 11v3' },
@@ -97,7 +113,7 @@ const game: Game = {
     {
       id: 'bridge', name: 'scene.bridge', art: ['bridge.webp', 'bridge.webp', 'bridge.webp', 'bridge-near.webp', 'bridge-near.webp', 'bridge-day.webp'], music: AIR, exits: [],
       hotspots: [
-        { ...spot('frank', [36.5, 26, 27.7, 74], [{ if: W3, do: frank('w3.f2') }, { do: frank('w4.f1') }], any(W3, all(W4, no('solved:wall4')))), art: 'frank.webp', light: { from: 'right', level: 0.7 } },
+        { ...spot('frank', [36.5, 26, 27.7, 74], [{ if: W3, do: frank('w3.f2') }, { do: frank('w4.f1') }], any(W3, all(W4, no('solved:wall4')))), art: 'frank-2.webp', light: { from: 'right', level: 0.7 } },
         spot('card', [31.5, 35, 9, 15], [{ do: say('l.card') }]),
         spot('scope', [8, 50, 21, 21], [
           { if: all(W1, no('solved:lamp')), do: say('w1.dark') },
@@ -106,7 +122,9 @@ const game: Game = {
           { if: all(W2, no('solved:wall2')), do: [...say('w2.wipe'), { puzzle: 'wall2' }] },
           { if: W3, do: say('l.scope3') },
           { if: all(W4, no('solved:wall4')), do: [...say('w4.wipe'), { puzzle: 'wall4' }] },
-          { if: W5, do: arrive },
+          { if: all(W5, no('flag:trail-1')), do: say('w5.r.bunk') },
+          { if: all(W5, no('flag:trail-2')), do: say('w5.r.mess') },
+          { if: W5, do: say('w5.r.deck') },
           { do: say('l.scope') },
         ]),
         spot('log', [0, 71, 29, 15], [{ if: early, do: say('l.log') }, { do: say('l.log3') }]),
@@ -114,19 +132,21 @@ const game: Game = {
           { if: all(W1, no('item:key')), do: say('w1.r.frank') },
           { if: all(W1, no('solved:lamp')), do: say('w1.r.lamp') },
           { if: all(W1, no('solved:wall1')), do: say('r.look') },
-          { if: W1, do: call(1, ['w1.o.man', 'w1.o.ice']) },
+          { if: W1, do: call(1, 'w1.o.man', 'w1.o.ice') },
           { if: all(W2, no('flag:told')), do: say('w2.r.frank') },
           { if: all(W2, no('solved:wall2')), do: say('r.look') },
           { if: all(W2, no('item:old')), do: say('w2.r.drawer') },
           { if: all(W2, no('solved:sweep')), do: say('w2.r.water') },
-          { if: W2, do: call(2, ['w2.o.empty', 'w2.o.lights']) },
+          { if: W2, do: call(2, 'w2.o.lights', 'w2.o.empty') },
           { if: all(W3, no('item:coal')), do: say('w3.r.coal') },
           { if: all(W3, no('solved:head')), do: say('w3.r.lamp') },
-          { if: W3, do: call(3, ['w3.o.rail', 'w3.o.none']) },
+          { if: W3, do: call(3, 'w3.o.rail', 'w3.o.none') },
           { if: all(W4, no('solved:wall4')), do: say('r.look') },
           { if: all(W4, no('flag:bunk')), do: say('w4.r.frank') },
-          { if: W4, do: call(4, ['w4.o.two', 'w4.o.bed']) },
-          { do: say('r.look') },
+          { if: W4, do: call(4, 'w4.o.bed', 'w4.o.none') },
+          { if: no('flag:trail-1'), do: say('w5.r.bunk') },
+          { if: no('flag:trail-2'), do: say('w5.r.mess') },
+          { do: say('w5.r.deck') },
         ]),
         spot('wheel', [37, 54, 26, 32], [
           { if: all(W2, 'solved:wall2', no('flag:passed')), do: [
@@ -157,12 +177,13 @@ const game: Game = {
         ]),
         spot('sea', [4, 46, 26, 14], [
           { if: all(W2, 'solved:wall2', no('solved:sweep')), do: say('w2.sea') },
+          { if: all(W5, 'flag:trail-2'), do: [...say('w5.sea', 'w5.sea2', 'w5.trail'), { set: 'trail-3' }] },
           { if: early, do: say('l.sea') },
           { if: W3, do: say('l.sea3') },
           { do: say('l.sea4') },
         ]),
         spot('buoy', [77, 41, 20, 17], [{ if: near, do: say('l.buoy4') }, { do: say('l.buoy') }]),
-        way('bridge', [39, 86, 22, 14]),
+        { ...way('bridge', [39, 86, 22, 14]), rules: [{ if: all(W5, 'flag:trail-3'), do: arrive }, { do: [{ go: 'bridge' }] }] },
       ],
     },
     {
@@ -174,7 +195,7 @@ const game: Game = {
           { do: frank('l.frank') },
         ], early), art: 'frank.webp', light: { from: 'left', level: 0.8 } },
         spot('globe', [21, 24, 14, 18], [{ do: say('l.globe') }]),
-        spot('table', [21, 46, 34, 18], [{ if: near, do: say('l.table4') }, { do: say('l.table') }]),
+        spot('table', [21, 46, 34, 18], [{ if: all(W5, 'flag:trail-1', no('flag:trail-2')), do: [...say('w5.table', 'w5.table2'), { set: 'trail-2' }] }, { if: near, do: say('l.table4') }, { do: say('l.table') }]),
         spot('stove', [72, 43, 16, 45], [{ do: say('l.stove') }]),
         way('bridge', [21, 86, 18, 14]),
         way('engine', [42, 86, 18, 14]),
@@ -188,7 +209,7 @@ const game: Game = {
             ...say('w4.bunk'), { mark: true },
             { choice: [opt('w4.o.pull', over('bunk')), opt('w4.o.back', [...say('w4.back'), { go: 'bridge' }, { set: 'bunk' }])] },
           ] },
-          { if: any(W5, 'flag:bunk'), do: say('l.bunkb5') },
+          { if: W5, do: [...say('w5.bunk', 'w5.bunk2'), { set: 'trail-1' }] },
           { do: say('l.bunkb') },
         ]),
         spot('bunk', [23, 58, 55, 19], [{ do: say('l.bunk') }]),
@@ -230,7 +251,7 @@ const game: Game = {
       solved: [moving('cg-water', 1300), ...say('w2.water'), bare], fail: over('back') },
     { id: 'map', name: 'pz.map', prompt: 'pz.map.p', kind: 'pieces', art: 'map.webp', cols: 3, rows: 3, solved: [cg('map'), ...say('w2.map'), bare] },
     { id: 'lock', name: 'pz.lock', prompt: 'pz.lock.p', kind: 'code', answer: '4471', solved: [{ sfx: 'lock' }, { give: 'coal' }, ...say('w3.coal'), { sfx: 'drip' }] },
-    { id: 'head', name: 'pz.head', prompt: 'pz.head.p', kind: 'hold', ms: 13000, art: ['head-1.webp'], sound: 'key',
+    { id: 'head', name: 'pz.head', prompt: 'pz.head.p', kind: 'hold', ms: 13000, longer: { if: all(told(1), told(2)), ms: 20000 }, art: ['head-1.webp'], sound: 'key',
       button: 'pz.head.b', slip: 'pz.head.slip', lines: ['w3.h1', 'w3.h2', 'w3.h3'],
       solved: [{ sfx: 'sting' }, cg('cg-rail'), ...say('w3.rail'), bare, { sfx: 'sign' }, ...say('w3.rail2')], fail: over('sky') },
     { id: 'wall4', name: 'pz.scope', prompt: 'pz.scope.p', kind: 'scope', art: 'wall-4.webp',
@@ -239,9 +260,9 @@ const game: Game = {
         ...below('w4.b1'), ...say('w4.call'), ...below('w4.b2'), { mark: true },
         { choice: [opt('w4.o.go', over('below')), opt('w4.o.stay', [{ sfx: 'door' }, ...say('w4.shut', 'w4.nofrank')])] },
       ] },
-    { id: 'still', name: 'pz.still', prompt: 'pz.still.p', kind: 'hold', ms: 16000, art: ['face-1.webp', 'face-2.webp', 'face-3.webp'], sound: 'drip',
+    { id: 'still', name: 'pz.still', prompt: 'pz.still.p', kind: 'hold', ms: 16000, longer: { if: often, ms: 26000 }, art: ['face-1.webp', 'face-2.webp', 'face-3.webp'], sound: 'drip',
       full: true, button: 'pz.still.b', slip: 'pz.still.slip', lines: ['w5.h1', 'w5.h2', 'w5.h3'],
-      solved: [{ sfx: 'sign' }, ...say('w5.pass'), ...call(5, ['w5.o.nothing', 'w5.o.silent'])], fail: over('face') },
+      solved: [{ sfx: 'sign' }, ...say('w5.pass'), ...lastCall], fail: over('face') },
   ],
 
   deadlines: [],
