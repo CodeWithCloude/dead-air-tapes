@@ -121,7 +121,7 @@
 
 /* The searchlight: the picture almost dark, and a round patch of it lit. */
 /* Always 4:3, never cropped: where the light falls is counted on the picture. */
-.sweep-view { position: relative; flex: none; width: min(100%, (100cqh - 8.5rem) * 4 / 3); margin: auto; aspect-ratio: 4 / 3; overflow: hidden; background: #000; cursor: ew-resize; touch-action: none; }
+.sweep-view { position: relative; flex: none; width: min(100%, (100cqh - 9.5rem) * 4 / 3); margin: auto; aspect-ratio: 4 / 3; overflow: hidden; background: #000; cursor: ew-resize; touch-action: none; }
 .sweep-view:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
 .sweep-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .sweep-dark { filter: brightness(0.16); }
@@ -134,7 +134,7 @@
 .puzzle[data-kind='sweep'] .puzzle-msg { min-height: 2.8em; font-size: 0.95rem; color: var(--paper); }
 
 /* A held picture that fills the stage (`full`): nothing else is in the room. */
-.puzzle.puzzle-full { inset: 0; top: 0; left: 0; display: flex; flex-direction: column; width: 100%; height: 100%; max-height: none; padding: 0; overflow: hidden; transform: none; background: #000; border: 0; }
+.puzzle.puzzle-full { container-type: size; inset: 0; top: 0; left: 0; display: flex; flex-direction: column; width: 100%; height: 100%; max-height: none; padding: 0; overflow: hidden; transform: none; background: #000; border: 0; }
 .puzzle.puzzle-full .walk-art { flex: 1; min-height: 0; width: 100%; max-height: none; margin: 0; aspect-ratio: auto; object-fit: contain; }
 .full-foot { flex: none; padding: 0 1rem 0.8rem; }
 .full-foot .puzzle-msg { margin-top: 0.2rem; }
