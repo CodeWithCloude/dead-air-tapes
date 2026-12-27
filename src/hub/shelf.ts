@@ -1,13 +1,11 @@
 // Home page: the shelf of tapes.
 import { h } from '../dom';
-import { asset, games } from '../games';
+import { asset, games, tapeLabel } from '../games';
 import { gt, t } from '../i18n';
 import { loadProgress, loadSave } from '../prefs';
 import { endingIds } from '../engine/core';
 import type { Game } from '../engine/types';
 import { siteFooter, siteHeader } from './chrome';
-
-const pad = (n: number) => String(n).padStart(2, '0');
 
 function tapeCard(game: Game): HTMLElement {
   const all = endingIds(game);
@@ -25,7 +23,7 @@ function tapeCard(game: Game): HTMLElement {
         'div',
         { class: 'sleeve' },
         h('img', { src: asset(game, game.cover), alt: '', loading: 'lazy' }),
-        h('span', { class: 'sleeve-no' }, t('card.tape', { n: pad(game.tapeNo) })),
+        h('span', { class: 'sleeve-no' }, tapeLabel(game)),
         paused && h('span', { class: 'sleeve-flag' }, t('card.resume')),
       ),
       h(
@@ -46,7 +44,18 @@ function tapeCard(game: Game): HTMLElement {
   );
 }
 
+function shelfPart(id: string, title: string, tapes: Game[], line: string): HTMLElement {
+  return h(
+    'section',
+    { class: 'shelf', 'aria-labelledby': id },
+    h('div', { class: 'shelf-head' }, h('h2', { id }, title), h('p', {}, line)),
+    h('ul', { class: 'shelf-row' }, ...tapes.map(tapeCard)),
+  );
+}
+
 export function mountShelf(root: HTMLElement) {
+  const main = games.filter((g) => !g.extra);
+  const extra = games.filter((g) => g.extra).sort((a, b) => a.extra! - b.extra!);
   root.replaceChildren(
     h(
       'div',
@@ -56,12 +65,8 @@ export function mountShelf(root: HTMLElement) {
         'main',
         {},
         h('section', { class: 'intro' }, h('h1', {}, 'Dead Air Tapes'), h('p', {}, t('site.lede'))),
-        h(
-          'section',
-          { class: 'shelf', 'aria-labelledby': 'shelf-title' },
-          h('div', { class: 'shelf-head' }, h('h2', { id: 'shelf-title' }, t('site.shelf')), h('p', {}, t('site.count', { n: games.length }))),
-          h('ul', { class: 'shelf-row' }, ...games.map(tapeCard)),
-        ),
+        shelfPart('shelf-title', t('site.shelf'), main, t('site.count', { n: main.length })),
+        extra.length > 0 && shelfPart('extra-title', t('site.extra'), extra, t('site.extra.line')),
       ),
       siteFooter(),
     ),

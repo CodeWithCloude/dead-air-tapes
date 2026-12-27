@@ -169,6 +169,13 @@ function checkStructure(game: Game) {
       if (!puzzle.diffs.length) fail(where, `puzzle "${puzzle.id}" has nothing to spot`);
       for (const [x, y, w, h] of puzzle.diffs.flatMap((d) => [d.at, ...(d.also ? [d.also] : [])])) if (x < 0 || y < 0 || w <= 0 || h <= 0 || x + w > 100 || y + h > 100) fail(where, `puzzle "${puzzle.id}" has a difference off the picture`);
     }
+    if (puzzle.kind === 'scope') {
+      files.push(puzzle.art, ...puzzle.finds.flatMap((f) => f.art ?? []));
+      puzzle.finds.forEach((f) => used.add(f.note));
+      if (!puzzle.finds.length) fail(where, `puzzle "${puzzle.id}" has nothing to find`);
+      // The view stops at the edges of the picture (REACH in src/engine/scope.ts).
+      for (const { at: [x, y] } of puzzle.finds) if (x < 16 || x > 84 || y < 21 || y > 79) fail(where, `puzzle "${puzzle.id}" has a find the telescope cannot reach`);
+    }
     if (puzzle.kind === 'pose') {
       files.push(...puzzle.rounds.flatMap((r) => r.art));
       [puzzle.button, puzzle.good, puzzle.again, ...puzzle.rounds.map((r) => r.line)].forEach((id) => used.add(id));

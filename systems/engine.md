@@ -16,6 +16,7 @@
 | `src/engine/player.ts` | Stages a game as a visual novel: scene, character sprite, name plate and text box, choices, puzzles (code, pieces, order, clap, walk, tune, hold, care, spot, pose), clock, tray, pause menu, log, the stalker's sign and quick-time events, ending recording and card |
 | `src/engine/desk.ts` | The computer screen of a tape: desktop, windows with pages, chat window, crash and start-up (tape 10) |
 | `src/engine/spot.ts` | Spot-the-difference puzzle |
+| `src/engine/scope.ts` | Telescope puzzle |
 | `src/engine/typewriter.ts` | Letter reveal by grapheme without re-wrapping |
 | `src/engine/audio.ts` | Plays a game's recorded files (`audio.bed` loops, `audio.sfx` cues; `bed: []` means silent rooms); anything missing or undecodable falls back to the built-in synth |
 | `src/games.ts` | Finds every `games/*/game.ts` and resolves asset URLs |
@@ -88,6 +89,8 @@
 ## Story tapes and their mini-games (tape 09)
 - `difficulty: 'story'` with `oneEnding`: red label on the shelf, its own "how to play" line (`brief.how2story`).
 - Puzzle `tune`: a dial `from` to `to` (kHz), the station at `at`; static thins out near it, "Listen" on it solves, elsewhere it says higher or lower, and each miss widens the station.
+- `extra: <n>` on a game puts it on the Mirror World shelf at that place, and its box says "Extra 01" instead of its tape number.
+- Puzzle `scope` (tape 14): a round telescope view over one 4:3 picture, moved by dragging, arrow keys or two buttons. Each of `finds` is a point in percent, kept in the middle for a moment; its `note` is said and its `art`, if any, replaces the picture. Points must lie between 16 and 84 across, 21 and 79 down. It cannot be lost: after 14 seconds it says which way to look.
 - Puzzle `hold`: keep the button (or Space) pressed for `ms` in all while `art` changes; letting go early is warned once, the next time runs `fail`. Optional text ids: `button`, `slip` (the warning) and `lines`, said one after another while it is held (tape 12).
 - Puzzle `care`: rounds of `need` with `options` (first is right, shown shuffled) against a `within` bar; a wrong pick or an empty bar is a miss, the third runs `fail`.
 - All three stop under the pause menu, the log and a hidden tab, and "Slower" gives them 1.6 times the time.

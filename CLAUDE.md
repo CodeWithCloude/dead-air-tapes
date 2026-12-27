@@ -10,6 +10,7 @@ Web anthology of short analog-horror games (visual novel + point and click). One
 ## Rules for every tape
 - One folder per game: `games/<id>/` with `CLAUDE.md`, `game.ts`, `text.ts`, `assets/`. The engine (`src/engine/`) is shared; never copy it into a game.
 - **Ask before building a new tape** (`systems/new-game.md`): answers into `games/<id>/CLAUDE.md` first, then `game.ts`. No sample, demo or drafted story. Always ask where the story takes place.
+- **Synopsis first** (user, 2026-12-27, every tape): send the user a short synopsis in chat, start to ending, and wait for the yes before writing the script, making pictures or voices; the same again whenever the story changes. Say which parts are your own idea (length, number of nights, names).
 - The plan of a tape lives in `games/<id>/CLAUDE.md`, kept short. No StoryFlow. Do not invent plot the plan already decides.
 - Questions to the user go out as a poll with options to pick (AskUserQuestion), never as a list of text to answer by typing.
 - Tape 09 is the quality bar (user, 2026-12-21). New tapes match it in script, pictures, sound and testing; what that means: `systems/new-game.md`, "The bar".

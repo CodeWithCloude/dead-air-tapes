@@ -83,6 +83,7 @@ const game: Game = {
   id: 'the-tree',
   rev: 1,
   tapeNo: 13,
+  extra: 1,
   minutes: 35,
   title: 'title',
   tagline: 'tagline',

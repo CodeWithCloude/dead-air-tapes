@@ -170,6 +170,11 @@ export type Puzzle = PuzzleBase &
      * difference is a box in percent (`also`: a second place, for a thing that has moved) and what is said once it is found. It cannot be lost.
      */
     | { kind: 'spot'; art: [string, string]; labels: [string, string]; /** Text id of the last button, instead of "Lower the camera". */ done?: string; diffs: { at: [number, number, number, number]; also?: [number, number, number, number]; note: string }[] }
+    /**
+     * A telescope over one picture (tape 14): each find is a point in percent of the picture, kept in the middle of the view for a
+     * moment; `note` is said then, and `art` replaces the picture (somebody on the wall has turned round). It cannot be lost.
+     */
+    | { kind: 'scope'; art: string; finds: { at: [number, number]; note: string; art?: string }[] }
   );
 
 /** One block of a page on the computer. Real text in both languages; `log` is the chat so far. */
@@ -270,6 +275,8 @@ export interface Game {
   /** Bump when scenes, items or script ids change; older saves are dropped. */
   rev: number;
   tapeNo: number;
+  /** Stands on the Mirror World shelf, in this place: tapes set in one world, in the order they happen. */
+  extra?: number;
   minutes: number;
   title: string;
   tagline: string;

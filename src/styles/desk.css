@@ -109,6 +109,16 @@
 .stage.has-desk .puzzle-msg { color: #8c2a1c; }
 .stage.has-desk .puzzle .key { border-color: #8f8a7c; background: #ece9df; }
 
+/* ---- telescope (tape 14) ---- */
+.puzzle[data-kind='scope'] { width: min(98%, 40rem); padding: 0.8rem; }
+.scope-row { display: flex; align-items: center; justify-content: center; gap: 0.6rem; margin-top: 0.3rem; }
+.scope-view { position: relative; flex: none; width: min(66%, 46dvh); aspect-ratio: 1; overflow: hidden; border-radius: 50%; background: #000; border: 0.4rem solid #17130c; cursor: grab; touch-action: none; }
+.scope-view:active { cursor: grabbing; }
+.scope-view:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+.scope-view img { position: absolute; width: 320%; height: 240%; max-width: none; object-fit: cover; pointer-events: none; }
+.puzzle[data-kind='scope'] .puzzle-msg { color: var(--paper); }
+.scope-turn { flex: none; min-width: 44px; min-height: 44px; }
+
 /* ---- spot the difference ---- */
 .puzzle[data-kind='spot'] { width: min(98%, 66rem); padding: 0.8rem; }
 .spot-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.3rem; }
@@ -136,6 +146,7 @@
   .desk-page { padding: 0.8rem; }
   .desk-chat { inset: 0.3rem 0.3rem auto; width: auto; }
   .stage[data-mode='puzzle']:has(.puzzle[data-kind='spot']) { min-height: min(41rem, 100dvh - 8rem); }
+  .stage[data-mode='puzzle']:has(.puzzle[data-kind='scope']) { min-height: min(38rem, 100dvh - 8rem); }
   /* Four cards or a held picture with its lines: nothing to scroll for. */
   .stage[data-mode='puzzle']:has(.puzzle:is([data-kind='order'], [data-kind='hold'])) { min-height: min(38rem, 100dvh - 8rem); }
   .spot-pair { grid-template-columns: 1fr; gap: 0.3rem; }

@@ -15,5 +15,6 @@
 13. **Tape 11 "A Normal Day"** (live): lesson tapes on how to be an ordinary person; the player holds and lets go of a button to smile in time.
 14. **Tape 12 "Stand Here"** (built): one night in a house museum with an audio guide; exploring from two viewpoints per room.
 15. **Tape 13 "The Tree"** (live): the last tape; one night in an Ohio lodging house, one demon kneeling in the bedroom, spoken voice, 2-3 frame movement.
-16. **More tapes**: one folder each; add puzzle kinds to the engine only when a story needs one (item combine, dial, sequence).
-17. **Shelf extras** once there are three or more tapes: sort, an endings gallery, a hidden tape unlocked by finishing the others.
+16. **Tape 14 "The Wall"** (live): one night on a patrol boat; adds a telescope mini-game and a narrator with a voice.
+17. **More tapes**: one folder each; add puzzle kinds to the engine only when a story needs one (item combine, dial, sequence).
+18. **Shelf extras** once there are three or more tapes: sort, an endings gallery, a hidden tape unlocked by finishing the others.

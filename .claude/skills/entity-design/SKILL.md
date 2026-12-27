@@ -24,6 +24,14 @@ Words only, nothing attached: Gemini edits an attached picture instead of design
 - The body, its wrongness, colour, size against the walls, then the face and the eyes.
 - `The picture is a worn copy of a copy: grain, faded colour, murky blacks. Deeply unsettling, wrong and sad rather than gory. No blood, no wounds, no text or numbers.`
 
+## Second approved look: the face out of the black
+Approved by the user on 2026-12-27 (tape 14) with "remember this style". Offer it for a new Entity beside the painted one above. Picture: `art-refs/tape-14/entity-face-1.webp`; full prompt: `systems/prompts/tape-14.md`, `entity-face`.
+- Nearly the whole frame is pure black, almost no colour. Clothes melt into it; only the face, a strip of throat and one hand show.
+- A long, narrow, flat, grey-white face with a thin straight nose. Eyes: deep black holes, not level, one tiny point of light in each.
+- The one wrongness is the mouth: the jaw dragged straight down onto the chest, the upper corners pulled up into the cheeks, the skin at the sides in thin cords, dim teeth in long upright strips. Here the grin is wanted.
+- Painted by hand, then photographed badly: soft smeared edges, grain, crushed blacks. The first test came out sharper than the user's references: ask for more blur and less light.
+- Keep it for close views, and show the whole face once, late. From far away it is only a black hooded outline.
+
 ## Check before showing
 - Funny? A caricature of a man laughing is; dim the light, or lose the teeth.
 - Pasted on? A face lit more than its body looks cut out: say the face is in the room's light.

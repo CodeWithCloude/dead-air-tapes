@@ -17,3 +17,5 @@ The user's references: `art-refs/entity/` (seven pictures, not in git). A librar
 | ref 7 | long straight dark hair, hollow ringed eyes, mouth too wide, grey skin |
 
 How to design one, with the prompt that works: `.claude/skills/entity-design/SKILL.md`.
+
+Two looks the user has approved: the painted creature in an old photograph (tape 13) and the long pale face out of pure black (tape 14, 2026-12-27, to be kept for later tapes). Both are in the skill.

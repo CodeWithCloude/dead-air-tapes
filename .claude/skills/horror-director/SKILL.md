@@ -10,7 +10,7 @@ description: >
 
 # Directing a tape
 
-From the user's own brief (2026-12-21). The project's rules win where they differ: ask before building, never go against what the user chose, each tape is one closed story with no shared universe, the look is inside the pictures and never an effect laid over them.
+From the user's own brief (2026-12-21). The project's rules win where they differ: ask before building, never go against what the user chose, each tape is one closed story with no shared universe (except the Extra Tape part: `systems/extra-tape.md`), the look is inside the pictures and never an effect laid over them.
 
 ## Order of work
 Idea, rules of this world, story, play, rooms, picture and sound, build, test. Do not start a step while the one before it is still vague. At each step say what you decided and why, creative and technical apart, and what the engine cannot do.

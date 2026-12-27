@@ -1,7 +1,7 @@
 // Back of the box: synopsis and facts for one tape, before the player starts.
 import { h } from '../dom';
 import { endingCard, endingIds, formatClock, keyItems, runPuzzles } from '../engine/core';
-import { asset, findGame } from '../games';
+import { asset, findGame, tapeLabel } from '../games';
 import { gt, t } from '../i18n';
 import { loadProgress, loadSave } from '../prefs';
 import { siteFooter, siteHeader } from './chrome';
@@ -38,7 +38,7 @@ export function mountBrief(root: HTMLElement, id: string) {
         h(
           'div',
           { class: 'brief-grid' },
-          h('div', { class: 'sleeve sleeve-big' }, h('img', { src: asset(game, game.cover), alt: '' }), h('span', { class: 'sleeve-no' }, t('card.tape', { n: String(game.tapeNo).padStart(2, '0') }))),
+          h('div', { class: 'sleeve sleeve-big' }, h('img', { src: asset(game, game.cover), alt: '' }), h('span', { class: 'sleeve-no' }, tapeLabel(game))),
           h(
             'article',
             { class: 'box-back' },

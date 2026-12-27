@@ -1,13 +1,14 @@
 // The tape player: draws one game and runs its script. All rules live in core.ts;
 // this file only stages them (scene, caption, choices, keypad, clock, endings).
 import { h, icon } from '../dom';
-import { asset } from '../games';
+import { asset, tapeLabel } from '../games';
 import { gt, lang, setLang, t } from '../i18n';
 import { clearSave, loadProgress, loadSave, prefs, saveProgress, setPref, writeSave, type TextSpeed } from '../prefs';
 import { hush, play, setBedLevel, setMusic, speak, startBed, stopBed, useSounds } from './audio';
 import { applyInstant, branch, byNight, clockStands, endingOf, forcedSteps, formatClock, keyItems, missedDeadline, newState, nextRoute, openOptions, pickRule, rewind, sceneArt, shuffled, sleep, stalkChance, tally, test, verdict, visibleHotspots } from './core';
 import { mountDesk } from './desk';
 import { showSpot } from './spot';
+import { showScope } from './scope';
 import { type, type Typing } from './typewriter';
 import type { EndingId, Game, Puzzle, QteKind, State, Step } from './types';
 
@@ -104,7 +105,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     'header',
     { class: 'deck' },
     h('button', { class: 'deck-btn deck-menu', type: 'button', onclick: () => openMenu() }, '❚❚ ', t('play.menu')),
-    h('p', { class: 'deck-title' }, h('span', {}, t('card.tape', { n: pad(game.tapeNo) })), gt(game, game.title)),
+    h('p', { class: 'deck-title' }, h('span', {}, tapeLabel(game)), gt(game, game.title)),
     h('div', { class: 'deck-tools' }, h('button', { class: 'deck-btn', type: 'button', onclick: openLog }, t('play.log')), autoBtn, skipBtn),
   );
 
@@ -346,7 +347,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       // What a puzzle leads to as well, so the picture after it is not late.
       if (puzzle) [puzzle.solved, ('fail' in puzzle && puzzle.fail) || []].forEach((part) => fetchAhead(part, s));
       const file = 'cg' in step ? step.cg : puzzle && 'art' in puzzle && typeof puzzle.art === 'string' ? puzzle.art : null;
-      for (const one of [file, ...('cg' in step ? (step.frames ?? []) : []), ...(puzzle?.kind === 'walk' || puzzle?.kind === 'hold' || puzzle?.kind === 'spot' ? puzzle.art : puzzle?.kind === 'pose' ? puzzle.rounds.flatMap((r) => r.art) : [])]) {
+      for (const one of [file, ...('cg' in step ? (step.frames ?? []) : []), ...(puzzle?.kind === 'walk' || puzzle?.kind === 'hold' || puzzle?.kind === 'spot' ? puzzle.art : puzzle?.kind === 'pose' ? puzzle.rounds.flatMap((r) => r.art) : puzzle?.kind === 'scope' ? puzzle.finds.flatMap((f) => f.art ?? []) : [])]) {
         if (one) fetchPicture(one);
       }
     }
@@ -714,6 +715,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     if (puzzle.kind === 'hold') return showHold(puzzle, head, message, leave);
     if (puzzle.kind === 'care') return showCare(puzzle, head, message, leave);
     if (puzzle.kind === 'pose') return showPose(puzzle, head, message, leave);
+    if (puzzle.kind === 'scope') return void (puzzleStop = showScope(game, puzzle, puzzleBox, head, message, leave, helpOf(puzzle).fixed, paused, () => solve(puzzle)));
     if (puzzle.kind === 'spot') return showSpot(game, puzzle, puzzleBox, head, message, leave, helpOf(puzzle).fixed, () => solve(puzzle));
     const cells = h('p', { class: 'code', 'aria-live': 'polite' });
     const key = (label: string, fn: () => void, cls = '') => h('button', { class: `key ${cls}`, type: 'button', onclick: fn }, label);
@@ -1566,4 +1568,3 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
   };
 }
 
-const pad = (n: number) => String(n).padStart(2, '0');

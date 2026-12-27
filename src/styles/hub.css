@@ -64,6 +64,8 @@
   color: var(--dim);
 }
 
+.shelf + .shelf { margin-top: 3.5rem; }
+
 .shelf-head {
   display: flex;
   align-items: baseline;
