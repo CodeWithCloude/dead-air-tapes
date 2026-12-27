@@ -141,6 +141,7 @@ export const ui = {
   'scope.up': { en: 'There is still something higher up.', th: 'ยังมีอีกอย่างอยู่สูงขึ้นไป' },
   'scope.down': { en: 'There is still something lower down.', th: 'ยังมีอีกอย่างอยู่ต่ำลงมา' },
   'scope.done': { en: 'Leave the telescope', th: 'ละจากกล้อง' },
+  'sweep.keys': { en: 'Drag to the right, hold the button, or use the arrow keys.', th: 'ลากไปทางขวา กดปุ่มค้าง หรือใช้ปุ่มลูกศร' },
   'care.miss': { en: 'Not that. Try again.', th: 'ไม่ใช่อย่างนั้น ลองใหม่' },
   'care.last': { en: 'It is getting worse. One more mistake is too many.', th: 'อาการแย่ลง พลาดอีกครั้งเดียวก็เกินไปแล้ว' },
   'walk.btn': { en: 'Step', th: 'ก้าว' },

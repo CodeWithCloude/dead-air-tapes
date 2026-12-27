@@ -34,7 +34,7 @@
 | 11 | `games/a-normal-day` | A Normal Day / วันธรรมดา | Story tape: 5 nights without a clock, 5 rooms, 2 items, 10 hold-and-let-go mini-games and faces to name, 4 game overs; prompts in `systems/prompts/tape-11.md` |
 | 12 | `games/stand-here` | Stand Here / ยืนตรงนี้ | Story tape, built and played start to end: one night in three rounds, 8 rooms, 6 items, 5 puzzles, 4 game overs |
 | 13 | `games/the-tree` | The Tree / คืนเดียว | Extra Tape 01. Story tape, built and played start to end in both languages, live: one night in five parts and the day after, 6 scenes, 5 items, 4 puzzles, 4 game overs, one demon in 3 frames, 8 spoken lines in both languages. |
-| 14 | `games/the-wall` | The Wall / กำแพง | Extra Tape 02. Story tape: built and played start to end, live: one night in five watches and the morning, off Tasmania in a world that went flat, 5 scenes, 5 items, 8 puzzles, 6 game overs |
+| 14 | `games/the-wall` | The Wall / กำแพง | Extra Tape 02. Story tape: built and played start to end, live: one night in five watches and the morning, off Tasmania in a world that went flat, 5 scenes, 5 items, 9 puzzles, 7 game overs |
 
 ## Scripts
 | Command | Job |

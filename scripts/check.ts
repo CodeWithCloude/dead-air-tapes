@@ -169,6 +169,11 @@ function checkStructure(game: Game) {
       if (!puzzle.diffs.length) fail(where, `puzzle "${puzzle.id}" has nothing to spot`);
       for (const [x, y, w, h] of puzzle.diffs.flatMap((d) => [d.at, ...(d.also ? [d.also] : [])])) if (x < 0 || y < 0 || w <= 0 || h <= 0 || x + w > 100 || y + h > 100) fail(where, `puzzle "${puzzle.id}" has a difference off the picture`);
     }
+    if (puzzle.kind === 'sweep') {
+      files.push(puzzle.art, puzzle.back);
+      [puzzle.lure, puzzle.seen, puzzle.stop].forEach((id) => used.add(id));
+      if (puzzle.at < 25 || puzzle.at > 65) fail(where, `puzzle "${puzzle.id}" needs room on both sides of what stands there`);
+    }
     if (puzzle.kind === 'scope') {
       files.push(puzzle.art, ...puzzle.finds.flatMap((f) => f.art ?? []));
       puzzle.finds.forEach((f) => used.add(f.note));

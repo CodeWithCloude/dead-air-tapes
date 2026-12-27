@@ -1152,6 +1152,7 @@ button.slot:hover {
 .ending-art[src*="cg-out"] { object-position: 50% 18%; }
 /* tape 14: the lights along the top of the wall */
 .ending-art[src*="over-signal"] { object-position: 50% 10%; }
+.ending-art[src*="over-back"] { object-position: 50% 14%; }
 /* tape 09: keep heads, hands and water in the band */
 .ending-art[src*="over-tap"] { object-position: 50% 0; }
 .ending-art[src*="end-417"], .ending-art[src*="over-fake"] { object-position: 50% 35%; }

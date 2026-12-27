@@ -18,6 +18,7 @@ Web anthology of short analog-horror games (visual novel + point and click). One
 - Read `systems/prompts/story-text.md` before writing a line and again after.
 - **Ask before generating pictures** (user, 2026-12-24: it wastes tokens): say how many and why, wait for the yes. A character who stands in several rooms is one cut-out placed by the engine (hotspot `art` + `light`), never a new picture per room.
 - **Designing something new: never attach a picture to Gemini**, words only. It edits the attached picture instead of making a new one (user, 2026-12-25).
+- **Criticise your own work before handing it over** (user, 2026-12-28): play it, write down what is weak in order of importance, fix what can be fixed without the user, and only then send it, saying what is still not good.
 - Look at every picture before it goes in. Sound cannot be heard by Claude: say so and send the user a sample.
 - Never say something works when only a script checked it: say what was played and what was not.
 - Commit and push only when the user says so; a push goes live, so check the site after it. A missing asset stops the whole shelf: no push without `npm run check`.

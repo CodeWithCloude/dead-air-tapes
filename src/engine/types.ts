@@ -151,7 +151,7 @@ export type Puzzle = PuzzleBase &
      * Keep still and quiet (tape 09): hold the button for `ms` in all while `art` changes, first to last, and the `sound`
      * cue comes now and then. Letting go early is warned once; the next time runs `fail`.
      */
-    | { kind: 'hold'; ms: number; art: string[]; sound: Sfx; fail: Step[]; /** Text ids: the button, what is said when it slips once, and lines that come one after another while it is held. */ button?: string; slip?: string; lines?: string[] }
+    | { kind: 'hold'; ms: number; art: string[]; sound: Sfx; fail: Step[]; /** Text ids: the button, what is said when it slips once, and lines that come one after another while it is held. */ button?: string; slip?: string; lines?: string[]; /** Fills the whole stage, and cannot be stepped away from (tape 14: it is in the room). */ full?: true }
     /**
      * Hold a look for exactly as long as told (tape 11): each round shows `art` first at rest, then held, with its `line`; the
      * button is kept down for `ms` and let go. The seconds are counted on screen unless the round is `blind`. `good` is said after
@@ -175,6 +175,12 @@ export type Puzzle = PuzzleBase &
      * moment; `note` is said then, and `art` replaces the picture (somebody on the wall has turned round). It cannot be lost.
      */
     | { kind: 'scope'; art: string; finds: { at: [number, number]; note: string; art?: string }[] }
+    /**
+     * Turn a searchlight from left to right and never back (tape 14). `at` is where, in percent across, something stands once the light
+     * has gone past it: `lure` is said then, `seen` when the light is turned back on it (picture `back`), `stop` when the player turns
+     * back before that. The second time it is seen runs `fail`.
+     */
+    | { kind: 'sweep'; art: string; back: string; at: number; lure: string; seen: string; stop: string; fail: Step[] }
   );
 
 /** One block of a page on the computer. Real text in both languages; `log` is the chat so far. */

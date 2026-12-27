@@ -1,6 +1,7 @@
 # To do
 
 - [ ] Tape 14 "The Wall" (`games/the-wall/CLAUDE.md`): live; user play-through and feedback
+- [ ] Tape 14, still weak by our own judgement: the answers to Shore change nothing; four o'clock is over in one click; Frank smiles at midnight
 - [ ] Tape 14: user to listen to Shore (one sentence, five steps from a person to ice) and the new log lines; a real phone
 - [ ] Tape 13 "The Tree" (`games/the-tree/CLAUDE.md`): live. Left: the user to listen to the 16 voice clips and the made house sounds (Gemini wrote down the clips and every word matches; nobody has listened); a real phone
 - [ ] Tape 12 "Stand Here" (`games/stand-here/CLAUDE.md`): built and played start to end in English and Thai; phone only looked at in places. Left: a listen to the three sounds (nobody has heard them); a voice for the tape

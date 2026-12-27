@@ -119,6 +119,26 @@
 .puzzle[data-kind='scope'] .puzzle-msg { color: var(--paper); }
 .scope-turn { flex: none; min-width: 44px; min-height: 44px; }
 
+/* The searchlight: the picture almost dark, and a round patch of it lit. */
+/* Always 4:3, never cropped: where the light falls is counted on the picture. */
+.sweep-view { position: relative; flex: none; width: min(100%, (100cqh - 8.5rem) * 4 / 3); margin: auto; aspect-ratio: 4 / 3; overflow: hidden; background: #000; cursor: ew-resize; touch-action: none; }
+.sweep-view:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+.sweep-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.sweep-dark { filter: brightness(0.16); }
+.sweep-lit { filter: brightness(1.35); mask-image: radial-gradient(ellipse 13% 21% at var(--x) 72%, #000 55%, transparent); }
+/* Seen: the eye goes to it, all at once. */
+.sweep-seen img { transform: scale(2.6); transform-origin: var(--at) 74%; }
+.sweep-seen .sweep-lit { filter: brightness(2.6) contrast(1.05); }
+.sweep-turns { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 0.4rem; }
+.sweep-turns .scope-turn { min-width: 5rem; }
+.puzzle[data-kind='sweep'] .puzzle-msg { min-height: 2.8em; font-size: 0.95rem; color: var(--paper); }
+
+/* A held picture that fills the stage (`full`): nothing else is in the room. */
+.puzzle.puzzle-full { inset: 0; top: 0; left: 0; display: flex; flex-direction: column; width: 100%; height: 100%; max-height: none; padding: 0; overflow: hidden; transform: none; background: #000; border: 0; }
+.puzzle.puzzle-full .walk-art { flex: 1; min-height: 0; width: 100%; max-height: none; margin: 0; aspect-ratio: auto; object-fit: contain; }
+.full-foot { flex: none; padding: 0 1rem 0.8rem; }
+.full-foot .puzzle-msg { margin-top: 0.2rem; }
+
 /* ---- spot the difference ---- */
 .puzzle[data-kind='spot'] { width: min(98%, 66rem); padding: 0.8rem; }
 .spot-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.3rem; }
@@ -146,6 +166,7 @@
   .desk-page { padding: 0.8rem; }
   .desk-chat { inset: 0.3rem 0.3rem auto; width: auto; }
   .stage[data-mode='puzzle']:has(.puzzle[data-kind='spot']) { min-height: min(41rem, 100dvh - 8rem); }
+  .stage[data-mode='puzzle']:has(.puzzle:is([data-kind='sweep'], .puzzle-full)) { min-height: min(34rem, 100dvh - 8rem); }
   .stage[data-mode='puzzle']:has(.puzzle[data-kind='scope']) { min-height: min(38rem, 100dvh - 8rem); }
   /* Four cards or a held picture with its lines: nothing to scroll for. */
   .stage[data-mode='puzzle']:has(.puzzle:is([data-kind='order'], [data-kind='hold'])) { min-height: min(38rem, 100dvh - 8rem); }

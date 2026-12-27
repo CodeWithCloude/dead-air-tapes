@@ -9,6 +9,7 @@ import { applyInstant, branch, byNight, clockStands, endingOf, forcedSteps, form
 import { mountDesk } from './desk';
 import { showSpot } from './spot';
 import { showScope } from './scope';
+import { showSweep } from './sweep';
 import { type, type Typing } from './typewriter';
 import type { EndingId, Game, Puzzle, QteKind, State, Step } from './types';
 
@@ -347,7 +348,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
       // What a puzzle leads to as well, so the picture after it is not late.
       if (puzzle) [puzzle.solved, ('fail' in puzzle && puzzle.fail) || []].forEach((part) => fetchAhead(part, s));
       const file = 'cg' in step ? step.cg : puzzle && 'art' in puzzle && typeof puzzle.art === 'string' ? puzzle.art : null;
-      for (const one of [file, ...('cg' in step ? (step.frames ?? []) : []), ...(puzzle?.kind === 'walk' || puzzle?.kind === 'hold' || puzzle?.kind === 'spot' ? puzzle.art : puzzle?.kind === 'pose' ? puzzle.rounds.flatMap((r) => r.art) : puzzle?.kind === 'scope' ? puzzle.finds.flatMap((f) => f.art ?? []) : [])]) {
+      for (const one of [file, ...('cg' in step ? (step.frames ?? []) : []), ...(puzzle?.kind === 'walk' || puzzle?.kind === 'hold' || puzzle?.kind === 'spot' ? puzzle.art : puzzle?.kind === 'pose' ? puzzle.rounds.flatMap((r) => r.art) : puzzle?.kind === 'sweep' ? [puzzle.back] : puzzle?.kind === 'scope' ? puzzle.finds.flatMap((f) => f.art ?? []) : [])]) {
         if (one) fetchPicture(one);
       }
     }
@@ -704,6 +705,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     save();
     puzzleBox.dataset.kind = puzzle.kind;
     puzzleBox.classList.remove('puzzle-pictured');
+    puzzleBox.classList.toggle('puzzle-full', puzzle.kind === 'sweep' || (puzzle.kind === 'hold' && !!puzzle.full));
     const message = h('p', { class: 'puzzle-msg', role: 'status' });
     const head = [h('p', { class: 'puzzle-name' }, gt(game, puzzle.name)), h('p', { class: 'puzzle-prompt' }, gt(game, puzzle.prompt))];
     const leave = h('button', { class: 'puzzle-leave', type: 'button', onclick: leavePuzzle }, t('puzzle.leave'));
@@ -716,6 +718,7 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     if (puzzle.kind === 'care') return showCare(puzzle, head, message, leave);
     if (puzzle.kind === 'pose') return showPose(puzzle, head, message, leave);
     if (puzzle.kind === 'scope') return void (puzzleStop = showScope(game, puzzle, puzzleBox, head, message, leave, helpOf(puzzle).fixed, paused, () => solve(puzzle)));
+    if (puzzle.kind === 'sweep') return void (puzzleStop = showSweep(game, puzzle, puzzleBox, message, leave, paused, () => solve(puzzle), () => lose(puzzle)));
     if (puzzle.kind === 'spot') return showSpot(game, puzzle, puzzleBox, head, message, leave, helpOf(puzzle).fixed, () => solve(puzzle));
     const cells = h('p', { class: 'code', 'aria-live': 'polite' });
     const key = (label: string, fn: () => void, cls = '') => h('button', { class: `key ${cls}`, type: 'button', onclick: fn }, label);
@@ -950,7 +953,11 @@ export function mountPlayer(root: HTMLElement, game: Game, fresh: boolean): () =
     button.addEventListener('pointercancel', () => press(false));
     button.addEventListener('keydown', (e) => (e.key === ' ' || e.key === 'Enter') && (e.preventDefault(), !e.repeat && press(true)));
     button.addEventListener('keyup', (e) => (e.key === ' ' || e.key === 'Enter') && press(false));
-    puzzleBox.replaceChildren(...head, picture, ...(line ? [line] : []), h('div', { class: 'tune-meter', 'aria-hidden': 'true' }, bar), button, message, leave);
+    const meter = h('div', { class: 'tune-meter', 'aria-hidden': 'true' }, bar);
+    if (puzzle.full) {
+      if (line) line.textContent = gt(game, puzzle.prompt);
+      puzzleBox.replaceChildren(picture, h('div', { class: 'full-foot' }, ...(line ? [line] : []), message, meter, button));
+    } else puzzleBox.replaceChildren(...head, picture, ...(line ? [line] : []), meter, button, message, leave);
     draw();
     button.focus({ preventScroll: true }); // Space holds it too, even for a player on the mouse
   }
